@@ -21,7 +21,7 @@ The path is relative to your config folder (``~`` works too), so the line above 
 
 Two details on that line caught me when I wrote my first tab, so check them before anything else:
 
-1. **Keep the trailing slash.** Write ``user_tabs/``, not ``user_tabs``. Probe Basic builds the path of each tab with ``os.path.dirname(USER_TABS_PATH)``, and ``os.path.dirname("user_tabs")`` is an empty string, so without the slash it ends up looking for your tab in the config root and fails.
+1. **Keep the trailing slash.** Write ``user_tabs/``, not ``user_tabs``. This one is easy to miss because Probe Basic does find your folders without it, and then fails anyway. It lists the folders with ``os.listdir(USER_TABS_PATH)``, which works either way, but it builds the path of each ``.py`` with ``os.path.dirname(USER_TABS_PATH)``. ``os.path.dirname("user_tabs/")`` is ``user_tabs``, while ``os.path.dirname("user_tabs")`` is an empty string, so without the slash it looks for ``my_tab/my_tab.py`` in the config root instead of ``user_tabs/my_tab/my_tab.py``. What you see is Probe Basic not starting, with a ``FileNotFoundError`` for a path that is missing the ``user_tabs`` part. If you get that error, look at the slash first.
 2. **No comment at the end of the line.** The sim configs ship with ``#USER_TABS_PATH = user_tabs/`` commented out, and it's easy to remove the first ``#`` and leave a note behind it. The LinuxCNC INI reader doesn't strip comments at the end of a line, so the note becomes part of the path. Put your comments on their own line:
 
    .. code-block:: ini
