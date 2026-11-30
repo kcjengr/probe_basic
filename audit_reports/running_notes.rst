@@ -41,6 +41,31 @@ Files
    - relative/path/to/file.py
 
 
+2026-11-30
+----------
+
+Area
+   Documentation: User Tabs
+
+Summary
+   Wrote the User Tabs page, which was only a TODO. It explains how to enable
+   ``USER_TABS_PATH``, the folder and file naming Probe Basic expects, the
+   ``UserTab`` class, main tab vs sidebar, the templates and the usual pitfalls.
+
+Changes
+   - Replaced the TODO in ``docs_src/source/user_tabs.rst`` with the full guide.
+   - Documented the two ``.ini`` pitfalls: trailing slash and inline comments.
+
+Validation
+   - Checked every statement against ``load_user_tabs()`` in ``probe_basic.py``
+     and the templates in ``configs/probe_basic/user_tabs/``.
+   - The page builds with Sphinx without warnings.
+
+Files
+   - docs_src/source/user_tabs.rst
+   - audit_reports/running_notes.rst
+
+
 2026-02-20
 ----------
 
