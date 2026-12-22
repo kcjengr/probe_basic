@@ -8,7 +8,7 @@ import importlib.util
 
 import linuxcnc
 
-from qtpyvcp.widgets.display_widgets.vtk_backplot.vtk_backplot import VTKBackPlot
+from qtpyvcp.widgets.display_widgets.qtquick3d_backplot.qtquick3d_backplot import Qt3D0
 from PySide6.QtCore import Slot, QRegularExpression, Qt, QObject, QTimer, QFile
 from PySide6.QtGui import QFontDatabase, QRegularExpressionValidator, QTextCursor, QPalette, QAction
 from PySide6.QtWidgets import QAbstractButton, QApplication, QButtonGroup
@@ -212,14 +212,14 @@ class ProbeBasic(VCPMainWindow):
             LOG.info("[ATC] Loading rack ATC")
             self.load_rack_atc()
 
-        # Ensure the VTK backplot widget is present before using it
+        # Ensure the Qt3D0 backplot widget is present before using it
         vtk_candidates = [obj for obj in self.findChildren(QObject) if "vtk" in (obj.objectName() or "").lower()]
-        LOG.debug("VTK candidates by name: %s", [obj.objectName() for obj in vtk_candidates])
+        LOG.debug("Backplot candidates by name: %s", [obj.objectName() for obj in vtk_candidates])
 
-        # Prefer an existing VTKBackPlot; fall back to any widget named "vtk".
+        # Prefer an existing Qt3D0; fall back to any widget named "vtk".
         self.vtk = (
             getattr(self, "vtk", None)
-            or self.findChild(VTKBackPlot)
+            or self.findChild(Qt3D0)
             or self.findChild(QWidget, "vtk")
         )
 
@@ -227,9 +227,9 @@ class ProbeBasic(VCPMainWindow):
             try:
                 self.vtk.setViewMachine()
             except Exception:
-                LOG.exception("VTK widget 'vtk' found but failed to initialize")
+                LOG.exception("Qt3D0 widget 'vtk' found but failed to initialize")
         else:
-            LOG.critical("VTK widget 'vtk' not found in UI; backplot disabled")
+            LOG.critical("Qt3D0 widget 'vtk' not found in UI; backplot disabled")
 
         if (getSetting("spindle-rpm-display.calculated-rpm").getValue()):
             self.spindle_rpm_source_widget.setCurrentIndex(self.spindle_calculated_rpm_button.property('page'))
