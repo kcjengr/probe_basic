@@ -197,6 +197,10 @@ class ProbeBasicLathe(VCPMainWindow):
         self.load_user_dros()
         self.load_offset_dro()
 
+        # Lock tabs/docks/toolbars/splitters after all user tabs and DROs are
+        # in place so the operator layout cannot be dragged/reordered.
+        self.lockUiLayout()
+
         # The rest of the post-UI wiring can still wait for the event loop.
         QTimer.singleShot(100, self._finish_ui_setup)
 

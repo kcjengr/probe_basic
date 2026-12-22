@@ -41,6 +41,105 @@ Files
    - relative/path/to/file.py
 
 
+2026-12-22
+----------
+
+Area
+   Keep native tab pages embedded under X11/XWayland (COSMIC)
+
+Summary
+   Switching away from a tab with a native QWindow (the MAIN tab page holds
+   the VTK widget) caused Qt's synthetic X11 UnmapNotify to be picked up by
+   COSMIC's XWM, which promoted the hidden page to a standalone top-level
+   window when switched back. The extra top-level window coincided with a
+   cosmic-comp panic ("Custom Shaders not initialized"). Restoring the native
+   QWindow parent for hidden tab pages keeps the page embedded in the main
+   window on every tab switch.
+
+Changes
+   - Added `VCPMainWindow._restoreHiddenNativeTabWindows()` and connected each
+     QTabWidget's `currentChanged` signal to run it on the next event-loop turn
+     while the native page is hidden.
+
+Validation
+   - Reproduced the detached MAIN tab window by sending simulated tab clicks
+     on X11/XWayland; verified repeated FILE -> MAIN switches keep the tab page
+     parented under the main window and leave only one app window.
+
+Files
+   - qtpyvcp/src/qtpyvcp/widgets/form_widgets/main_window.py
+   - audit_reports/running_notes.rst
+
+
+2026-12-22
+----------
+
+Area
+   Backplot parse crash with newer LinuxCNC tool-table protocol
+
+Summary
+   Loading an NC program from the FILE tab after updating LinuxCNC triggered
+   `TypeError: get_tool: expected a tool table entry with named fields
+   (rs274.interpret.Tool)` in both the C++ and Python backplot parsers. The
+   unhandled exception opened the global ErrorDialog over the UI. Canon
+   `get_tool()` implementations now return named Tool entries compatible with
+   the new gcode.parse() protocol, and backplot parse failures no longer escape
+   into the excepthook dialog.
+
+Changes
+   - Added `Tool` namedtuple and tool-table normalization/update helpers in
+     `base_canon.py`; updated `BaseCanon`/`StatCanon` `get_tool()` and added
+     new tool protocol methods (`get_tool_in_spindle`, `get_selected_tool`,
+     `set_tool_number`, `set_tool_table_entry`).
+   - Updated the native C++ canon `get_tool()` to return a registered
+     `NativeToolEntry` with named fields, and rebuilt `_backplot_cpp`.
+   - Wrapped Python backplot `gcode.parse()` calls so failures log instead of
+     showing the ErrorDialog.
+
+Validation
+   - Parsed `qtpyvcp.ngc` through `PropertiesCanon`, `StatCanon`, and the
+     rebuilt `NativeCanon`; all returned success and produced backplot data.
+   - Verified `gcode.parse` no longer raises the named-fields TypeError and no
+     ErrorDialog is triggered.
+
+Files
+   - qtpyvcp/src/qtpyvcp/widgets/display_widgets/vtk_backplot/base_canon.py
+   - qtpyvcp/src/qtpyvcp/widgets/display_widgets/vtk_backplot/vtk_backplot.py
+   - qtpyvcp/src/qtpyvcp/widgets/display_widgets/vtk_backplot/base_backplot.py
+   - qtpyvcp/src/qtpyvcp/native/backplot_cpp/backplot_bridge_pybind.cpp
+   - audit_reports/running_notes.rst
+
+
+2026-12-22
+----------
+
+Area
+   Locked UI layout / tab drag prevention
+
+Summary
+   Prevented Probe Basic (mill and lathe) tabs and layout containers from being
+   dragged out of place. Tab widgets are explicitly non-movable/non-closable,
+   tab-bar drag and drop events are filtered, and dock widgets/toolbars/splitters
+   are locked against floating or collapsing.
+
+Changes
+   - Added `VCPMainWindow.lockUiLayout()` with a tab-bar event filter that blocks
+     drag/drop gestures while keeping normal tab clicks working.
+   - Called `lockUiLayout()` from Probe Basic and Probe Basic Lathe after user
+     tabs, ATC widgets and DROs have been loaded.
+
+Validation
+   - Verified with an offscreen Qt test that tab drags do not reorder tabs or
+     create top-level windows, normal tab clicks still change pages, and dock,
+     toolbar and splitter settings are locked.
+
+Files
+   - src/probe_basic/probe_basic.py
+   - src/probe_basic_lathe/probe_basic_lathe.py
+   - qtpyvcp/src/qtpyvcp/widgets/form_widgets/main_window.py
+   - audit_reports/running_notes.rst
+
+
 2026-03-13
 ----------
 
