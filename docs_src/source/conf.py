@@ -145,6 +145,9 @@ html_theme_options = {}
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
+# The theme keeps table text on one line, which hides the right hand columns
+html_css_files = ['tables.css']
+
 # Custom sidebar templates, must be a dictionary that maps document names
 # to template names.
 #

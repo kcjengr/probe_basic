@@ -30,6 +30,27 @@ LIGHT_STYLESHEET_FILE = "probe_basic_light.qss"
 DARK_STYLESHEET_FILE = "probe_basic_dark.qss"
 
 
+# FIND M6: a comment -- ( ... ) to its close, or to the line's end when it has
+# none, and ; to the line's end -- and a #<named> parameter or o<name> word,
+# none of which holds a tool change
+_GCODE_COMMENT = re.compile(r'\([^)]*\)?|;.*')
+_GCODE_NAME = re.compile(r'<[^>]*>')
+# An M word whose value is 6, leading zeros allowed (M6, M06); not M60-M68
+_M6_WORD = re.compile(r'M0*6(?![0-9.])')
+
+
+def m6_line_numbers(text):
+    """The 1-based numbers of the program's lines that change the tool: a real
+    M6 word (M6, M06, M 6 -- spaces inside a word are ignored, as LinuxCNC
+    ignores them), not one in a comment or a name, and not M60-M68."""
+    lines = []
+    for line_num, line in enumerate(text.split('\n'), start=1):
+        code = _GCODE_NAME.sub('', _GCODE_COMMENT.sub('', line))
+        if _M6_WORD.search(''.join(code.split()).upper()):
+            lines.append(line_num)
+    return lines
+
+
 def _load_ui(ui_path, parent):
     return load_runtime_ui(ui_path, parent)
 
@@ -145,7 +166,12 @@ class ProbeBasic(VCPMainWindow):
         # M6 finder initialization
         self.m6_lines = []
         self.current_m6_index = 0
+        # The program the index belongs to: a program loaded restarts it
+        self._m6_program = None
         self.find_m6_button.clicked.connect(self._find_m6_clicked)
+        status = getPlugin('status')
+        if status is not None:
+            status.file.notify(self._restart_find_m6)
 
         # Tool table Save button: color its text to flag unsaved edits.
         # probe_basic's tool_table is MillToolTable (the mill flavor of
@@ -989,10 +1015,8 @@ class ProbeBasic(VCPMainWindow):
                 LOG.warning("No G-code loaded in editor")
                 return m6_lines
             
-            for line_num, line in enumerate(text.split('\n'), start=1):
-                # Search for M6 (tool change command) - case insensitive
-                if 'M6' in line.upper():
-                    m6_lines.append(line_num)
+            # Real M6 words only: not in a comment or a name, not M60-M68
+            m6_lines = m6_line_numbers(text)
             
             LOG.info(f"Found {len(m6_lines)} M6 commands in G-code")
         except Exception as e:
@@ -1037,6 +1061,14 @@ class ProbeBasic(VCPMainWindow):
             LOG.warning("No M6 commands found in G-code file")
             self.run_from_line_Num.setText("")
             return
+
+        # A new program -- loaded, or its text changed since the last click --
+        # starts again from its first M6
+        editor = self._resolve_m6_editor()
+        program = editor.toPlainText() if editor is not None else None
+        if program != self._m6_program or self.current_m6_index >= len(self.m6_lines):
+            self.current_m6_index = 0
+        self._m6_program = program
         
         # Display the current M6 line number
         line_num = self.m6_lines[self.current_m6_index]
@@ -1048,6 +1080,11 @@ class ProbeBasic(VCPMainWindow):
         
         # Advance to next M6 for next button click (wrap around at end)
         self.current_m6_index = (self.current_m6_index + 1) % len(self.m6_lines)
+
+    def _restart_find_m6(self, *_args):
+        """A program loaded: FIND M6 starts again from its first M6."""
+        self._m6_program = None
+        self.current_m6_index = 0
 
     def scroll_to_line_in_gcode(self, line_num):
         """Scroll and highlight a specific line in the G-code text editor."""

@@ -1,13 +1,13 @@
 (author: Chris P)
-(version: 0.4)
-(date: 07/16/26)
+(version: 0.5)
+(date: 09/22/26)
 
 (load tool in spindle safety macro)
 ; This is called form the Tool page
 ; Parameter #3991 is used to track the current tool loaded it in the spindle (persistently)
 ; Parameters #4001 to #4024 are used to track which tool is in which pocket (persistently)
 ; Parameter #4000 is not populated just used in the maths to calculate the above numbers
-; #<number_of_pockets>: The number of pockets the ATC platter has, This is user set in the INI file via #<_ini[atc]pockets>
+; #<number_of_pockets>: The number of pockets the ATC platter has, set on the ATC setup page (parameter #3973)
 
 o<load_spindle_safety_2> sub
 (PRINT, o<load_spindle_safety_2>)
@@ -15,9 +15,10 @@ o<load_spindle_safety_2> sub
 #<load_spindle_tool_number_2> = #1 ; this is the value form the TOOL tab
 #<probe_tool_number> = #3014
 
-; Update atc pocket count based on INI settings
-o101 if [EXISTS[#<_ini[atc]pockets>]]
-    #<number_of_pockets> = #<_ini[atc]pockets>
+; Pocket count from the ATC setup page (parameter #3973)
+#<number_of_pockets> = #3973
+o101 if [#<number_of_pockets> LE 0]
+    (ABORT, ATC pocket count is not set, set it on the ATC setup page)
 o101 endif
 
 #10 = 0

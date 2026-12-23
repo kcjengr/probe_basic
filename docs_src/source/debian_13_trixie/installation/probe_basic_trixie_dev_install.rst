@@ -61,10 +61,10 @@ Installation Steps
 Uninstall
 ---------
 
-    Since this is a virtual environment (venv) run-in-place install, uninstalling is simply a matter of deleting the dev folder. Run the following command in terminal:
+    Since this is a virtual environment (venv) run-in-place install, uninstalling is simply a matter of deleting the folders the installer created in the dev folder. Run the following command in terminal:
 
     .. code-block:: bash
 
-        rm -rf ~/dev
+        rm -rf ~/dev/venv ~/dev/qtpyvcp ~/dev/probe_basic ~/dev/qtpyvcp-trixie-installer
 
-    Probe Basic and QtPyVCP are now fully removed. Your LinuxCNC installation is unaffected.
+    This removes QtPyVCP, Probe Basic, their virtual environment and the installer. Anything else in the dev folder is left alone, as are your machine configurations in ``~/linuxcnc/configs`` and your LinuxCNC installation.

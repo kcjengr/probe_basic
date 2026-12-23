@@ -979,3 +979,16 @@ QSlider::add-page:horizontal:disabled {
 QSlider::handle:horizontal:disabled {
     border: 1px solid gray;
 }
+
+/* Number entry while it is being typed (set via the entryState property):
+   a bar under the field -- blue while Enter would accept the entry, red with
+   the text highlighted red when it would not. */
+QLineEdit[entryState="editing"] {
+    border-bottom: 3px solid rgb(65, 84, 255);
+}
+
+QLineEdit[entryState="error"] {
+    border-bottom: 3px solid rgb(220, 0, 0);
+    selection-color: white;
+    selection-background-color: rgb(220, 0, 0);
+}

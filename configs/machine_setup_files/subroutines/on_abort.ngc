@@ -3,6 +3,15 @@ o<on_abort> sub
 M5 (Spindle Stop)
 M9 (Coolant Off)
 M50 P1
+
+; ATC machines only: put the manual tool change dialog away if a change was in progress.
+; Output 5 is left alone on a machine without an ATC, where it may be wired to something else
+o100 if [EXISTS[#<_ini[display]atc_tab_display>]]
+    o110 if [#<_ini[display]atc_tab_display> GT 0]
+        M65 P5
+    o110 endif
+o100 endif
+
 G90 (Absolute Positioning)
 G40 (Cancel Cutter Radius Compensation)
 

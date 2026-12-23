@@ -1,0 +1,3680 @@
+{
+  "version": 1,
+  "stock": {
+    "units": "MM",
+    "od": 50.0,
+    "id": 0.0,
+    "length": 50.0
+  },
+  "operations": {
+    "drill_002": {
+      "id": "drill_002",
+      "type": "drill",
+      "name": "Drill",
+      "enabled": true,
+      "params": {
+        "z_start": 0.0,
+        "z_end": -32.0,
+        "tool_clearance": 1.0,
+        "retract_dist": 0.5,
+        "full_retract": false,
+        "true_bore_depth": true,
+        "peck_depth": 1.5,
+        "bottom_dwell": 0.5,
+        "wcs": "1",
+        "tool_number": 25,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "feedrate": 0.1143,
+        "retract_feed": 0.3048,
+        "rpm": 1200,
+        "drill_diameter": 14.5
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              0.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -32.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              0.0,
+              -35.00304832720494,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              7.25,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -32.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              0.0,
+              -35.00304832720494,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "z_end_drill",
+              "description": "Drill Depth",
+              "tab": "drill_tab",
+              "widget_name": "z_end_drill"
+            },
+            "2": {
+              "parameter": "tool_drill",
+              "description": "Drill Tool",
+              "tab": "drill_tab",
+              "widget_name": "tool_drill"
+            }
+          },
+          "operation_type": "drill"
+        }
+      }
+    },
+    "id_turning_001": {
+      "id": "id_turning_001",
+      "type": "id_turning",
+      "name": "ID Turning",
+      "enabled": true,
+      "params": {
+        "x_min_position": 15.875,
+        "x_max_position": 19.035,
+        "z_start_position": 0.0,
+        "z_end_position": -20.0,
+        "corner_radius": 0.0,
+        "taper_angle_from_z_axis_degrees": 0.0,
+        "finish_step_depth": 0.1524,
+        "rough_step_depth": 0.762,
+        "wcs": "1",
+        "tool_number": 15,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "finish_feedrate": 0.0762,
+        "rough_feedrate": 0.21336,
+        "spindle_mode": "CSS",
+        "constant_rpm": 1200.0,
+        "max_rpm_limit": 1200.0,
+        "rough_surface_speed": 218.2,
+        "finish_surface_speed": 256.8,
+        "rough_tool_number": 15,
+        "z_safe_clearance": 1.0,
+        "x_safe_retract": 0.25
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              0.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              0.0,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              0.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              9.5175,
+              -0.005,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              0.005,
+              -20.0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "x_end_diam_turn_id",
+              "description": "Bore Diameter",
+              "tab": "id_turning_tab",
+              "widget_name": "x_end_diam_turn_id"
+            },
+            "2": {
+              "parameter": "z_end_turn_id",
+              "description": "Bore End",
+              "tab": "id_turning_tab",
+              "widget_name": "z_end_turn_id"
+            }
+          },
+          "operation_type": "id_turning",
+          "coordinate_system": "id_axial",
+          "geometry_type": "1a_straight"
+        }
+      }
+    },
+    "chamfer_002": {
+      "id": "chamfer_002",
+      "type": "chamfer",
+      "name": "Chamfer",
+      "enabled": true,
+      "params": {
+        "x_diam": 17.3227992126,
+        "z_face": 0.0,
+        "stock_od": 50.0,
+        "z_safe_clearance": 1.0,
+        "x_safe_retract": 0.25,
+        "ext_front": 0.0,
+        "int_front": 1.8,
+        "ext_back": 0.0,
+        "width": 1.8,
+        "ext_front_btn": false,
+        "int_front_btn": true,
+        "ext_back_btn": false,
+        "rough_step_depth": 0.95,
+        "finish_step_depth": 0.28,
+        "wcs": "1",
+        "tool_number": 18,
+        "rough_tool_number": 18,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "rough_feedrate": 0.21336,
+        "finish_feedrate": 0.0762,
+        "spindle_mode": "CSS",
+        "constant_rpm": 1200,
+        "max_rpm_limit": 1200,
+        "rough_surface_speed": 218,
+        "finish_surface_speed": 256
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": []
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              10.4613996063,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.6613996063,
+              -1.8,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "int_front",
+              "description": "INT FRONT Chamfer",
+              "tab": "chamfer_tab",
+              "widget_name": "chamfer_width"
+            }
+          },
+          "operation_type": "chamfer"
+        },
+        "id_removal": {
+          "geometry_table": [
+            [
+              "line",
+              8.6613996063,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.6613996063,
+              -1.8,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.4613996063,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.6613996063,
+              0.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "grooving_id_001": {
+      "id": "grooving_id_001",
+      "type": "grooving_id",
+      "name": "Grooving ID",
+      "enabled": true,
+      "params": {
+        "x_start_diam": 14.5,
+        "x_end_diam": 21.0,
+        "z_start": -17.272,
+        "z_width_groove": 3.048,
+        "z_end": -20.32,
+        "x_safe_retract": 0.25,
+        "clearance": 1.0,
+        "tool_width": 0.999998,
+        "peck_dist": 0.0,
+        "retract": 0.0,
+        "edgebreak": 1.5,
+        "corner_radius": 0.25,
+        "rough_step_depth": 1.00584,
+        "finish_step_depth": 0.2286,
+        "wcs": "1",
+        "tool_number": 15,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "rough_feedrate": 0.21336,
+        "finish_feedrate": 0.0762,
+        "spindle_mode": "CSS",
+        "constant_rpm": 1200.0,
+        "max_rpm_limit": 1200.0,
+        "rough_surface_speed": 218.2,
+        "finish_surface_speed": 256.8,
+        "operation_type": "grooving_id",
+        "rough_tool_number": 15,
+        "rough_tool_width": 0.999998,
+        "tool_orientation": 2
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              7.25,
+              -15.771999999999998,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.75,
+              -17.272,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.25,
+              -17.272,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              10.5,
+              -17.522,
+              10.25,
+              -17.522,
+              0.25
+            ],
+            [
+              "line",
+              10.5,
+              -20.07,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              10.25,
+              -20.32,
+              10.25,
+              -20.07,
+              0.25
+            ],
+            [
+              "line",
+              8.75,
+              -20.32,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -21.82,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -15.771999999999998,
+              0,
+              0,
+              0
+            ]
+          ],
+          "warnings": [],
+          "finish_step_effective": 0.2286,
+          "operation_type": "grooving_id"
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              7.25,
+              -15.771999999999998,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.75,
+              -17.272,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.25,
+              -17.272,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              10.5,
+              -17.522,
+              10.25,
+              -17.522,
+              0.25
+            ],
+            [
+              "line",
+              10.5,
+              -20.07,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              10.25,
+              -20.32,
+              10.25,
+              -20.07,
+              0.25
+            ],
+            [
+              "line",
+              8.75,
+              -20.32,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -21.82,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -15.771999999999998,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "edgebreak_groove_id",
+              "description": "Groove Edge Break (Start)",
+              "tab": "groove_id",
+              "widget_name": "edgebreak_groove_id"
+            },
+            "2": {
+              "parameter": "z_start_groove_id",
+              "description": "Groove Start Z",
+              "tab": "groove_id",
+              "widget_name": "z_start_groove_id"
+            },
+            "3": {
+              "parameter": "corner_radius_groove_id",
+              "description": "Groove Corner Radius (Start)",
+              "tab": "groove_id",
+              "widget_name": "corner_radius_groove_id"
+            },
+            "4": {
+              "parameter": "x_end_diam_groove_id",
+              "description": "Groove Depth Diameter",
+              "tab": "groove_id",
+              "widget_name": "x_end_diam_groove_id"
+            },
+            "5": {
+              "parameter": "corner_radius_groove_id",
+              "description": "Groove Corner Radius (End)",
+              "tab": "groove_id",
+              "widget_name": "corner_radius_groove_id"
+            },
+            "6": {
+              "parameter": "z_width_groove_id",
+              "description": "Groove Width",
+              "tab": "groove_id",
+              "widget_name": "z_width_groove_id"
+            },
+            "7": {
+              "parameter": "edgebreak_groove_id",
+              "description": "Groove Edge Break (End)",
+              "tab": "groove_id",
+              "widget_name": "edgebreak_groove_id"
+            }
+          },
+          "operation_type": "grooving_id",
+          "coordinate_system": "id_radial",
+          "geometry_type": "1r_straight",
+          "warnings": []
+        }
+      }
+    },
+    "tap_001": {
+      "id": "tap_001",
+      "type": "tap",
+      "name": "Tap",
+      "enabled": true,
+      "params": {
+        "wcs": "1",
+        "units_mode": "MM",
+        "tool_number": 28,
+        "coolant_mode": "FLOOD",
+        "rpm": 437.0,
+        "z_start": 0.0,
+        "z_end": -30.0,
+        "tool_clearance": 4.5,
+        "pitch": 1.5,
+        "peck_depth": 0.0,
+        "retract_dist": 0.0,
+        "tap_size": "M16x1.5",
+        "tap_drill": "14.5mm (37/64)",
+        "hole_diam": 14.5,
+        "hole_is_bore": false
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              7.25,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -0.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -1.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -2.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -3.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -3.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -4.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -5.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -6.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -6.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -7.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -8.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -9.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -9.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -10.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -11.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -12.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -12.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -13.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -14.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -15.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -15.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -16.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -17.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -18.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -18.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -19.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -20.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -21.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -21.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -22.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -23.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -24.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -24.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -25.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -26.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -27.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -27.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -28.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -29.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -30.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              6.425000000000001,
+              -30.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              6.425000000000001,
+              0.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              7.25,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -0.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -1.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -2.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -3.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -3.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -4.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -5.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -6.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -6.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -7.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -8.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -9.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -9.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -10.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -11.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -12.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -12.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -13.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -14.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -15.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -15.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -16.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -17.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -18.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -18.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -19.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -20.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -21.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -21.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -22.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -23.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -24.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -24.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -25.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -26.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -27.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -27.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -28.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.075,
+              -29.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -30.0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "2": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "3": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "4": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "5": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "6": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "7": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "8": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "9": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "10": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "11": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "12": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "13": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "14": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "15": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "16": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "17": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "18": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "19": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "20": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "21": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "22": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "23": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "24": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "25": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "26": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "27": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "28": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "29": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "30": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "31": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "32": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "33": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "34": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "35": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "36": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "37": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "38": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "39": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            },
+            "40": {
+              "parameter": "pitch_thread_tap",
+              "description": "Tap Thread Pitch/Profile",
+              "tab": "tap",
+              "widget_name": "pitch_thread_tap"
+            }
+          },
+          "operation_type": "tap",
+          "coordinate_system": "id_radial",
+          "geometry_type": "1r_straight"
+        }
+      }
+    },
+    "thread_int_001": {
+      "id": "thread_int_001",
+      "type": "thread_int",
+      "name": "Thread Internal",
+      "enabled": true,
+      "params": {
+        "thread_kind": "internal",
+        "right_hand": true,
+        "wcs": "1",
+        "units_mode": "MM",
+        "tool_number": 14,
+        "coolant_mode": "FLOOD",
+        "rpm": 583.0,
+        "pass_count": 4,
+        "spring_passes": 1,
+        "pitch": 1.0,
+        "x_start_diam": 19.035,
+        "x_end_diam": 20.195,
+        "x_clearance": 0.254,
+        "z_start": 0.0,
+        "z_end": -19.05,
+        "depth_of_cut": 0.0,
+        "equal_load_passes": true,
+        "lead_length": 3.0,
+        "taper": 0.0,
+        "size": "M20x1.0",
+        "build_complete": false,
+        "npt_taper": false,
+        "thread_angle": 60.0,
+        "thread_tip_radius": 0.0508,
+        "thread_tip_flat": 0.0
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              9.5175,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -0.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -1.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -1.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -2.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -2.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -3.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -3.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -4.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -4.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -5.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -5.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -6.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -6.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -7.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -7.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -8.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -8.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -9.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -9.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -10.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -10.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -11.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -11.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -12.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -12.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -13.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -13.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -14.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -14.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -15.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -15.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -16.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -16.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -17.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -17.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -18.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -18.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -19.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -19.05,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -19.05,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              0.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              9.5175,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -0.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -1.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -1.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -2.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -2.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -3.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -3.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -4.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -4.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -5.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -5.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -6.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -6.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -7.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -7.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -8.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -8.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -9.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -9.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -10.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -10.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -11.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -11.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -12.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -12.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -13.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -13.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -14.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -14.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -15.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -15.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -16.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -16.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -17.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -17.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -18.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -18.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5175,
+              -19.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.0975,
+              -19.05,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "2": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "3": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "4": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "5": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "6": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "7": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "8": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "9": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "10": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "11": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "12": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "13": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "14": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "15": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "16": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "17": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "18": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "19": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "20": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "21": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "22": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "23": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "24": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "25": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "26": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "27": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "28": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "29": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "30": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "31": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "32": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "33": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "34": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "35": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "36": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "37": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "38": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            },
+            "39": {
+              "parameter": "pitch_thread_int",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_int"
+            }
+          },
+          "operation_type": "threading",
+          "coordinate_system": "od_radial",
+          "geometry_type": "1r_straight"
+        }
+      }
+    },
+    "profile_002": {
+      "id": "profile_002",
+      "type": "profile",
+      "name": "Profile OD",
+      "enabled": true,
+      "params": {
+        "z_stock_face": 0.0,
+        "z_clearance": 1.0,
+        "wcs": "1",
+        "tool_axial_number": 1,
+        "tool_radial_number": 11,
+        "tool_axial_finish_number": 4,
+        "tool_radial_finish_number": 11,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "stock_od": 50.0,
+        "stock_id": 0.0,
+        "profile_geometry_mode": "external",
+        "single_tool": true,
+        "relief_angle": 3.0,
+        "rough_step_axial": 0.95,
+        "finish_step_axial": 0.28,
+        "feed_mode_axial": "F/REV",
+        "rough_feed_axial": 0.2,
+        "finish_feed_axial": 0.0762,
+        "rpm_mode_axial": "CSS",
+        "rpm_axial": 1200,
+        "max_rpm_axial": 1200,
+        "rough_ssp_axial": 218,
+        "finish_ssp_axial": 256,
+        "rough_step_radial": 0.95,
+        "finish_step_radial": 0.28,
+        "feed_mode_radial": "F/REV",
+        "rough_feed_radial": 0.2,
+        "finish_feed_radial": 0.0762,
+        "rpm_mode_radial": "CSS",
+        "rpm_radial": 1200,
+        "max_rpm_radial": 1200,
+        "rough_ssp_radial": 218,
+        "finish_ssp_radial": 256,
+        "profile_points": [
+          [
+            0,
+            32.1887,
+            0.0,
+            0.0
+          ],
+          [
+            1,
+            34.85,
+            -1.3306,
+            0.0
+          ],
+          [
+            2,
+            34.85,
+            -20.5,
+            0.0
+          ],
+          [
+            3,
+            32.6145,
+            -21.6177,
+            0.0
+          ],
+          [
+            4,
+            32.6145,
+            -23.8823,
+            0.0
+          ],
+          [
+            5,
+            34.85,
+            -25.0,
+            1.1177
+          ],
+          [
+            6,
+            50.0,
+            -25.0,
+            0.0
+          ]
+        ]
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              25.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              25.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.09435,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -1.3306,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -20.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.30725,
+              -21.6177,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.30725,
+              -23.8823,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              17.425,
+              -25.0,
+              17.42495,
+              -23.882300001118367,
+              1.1177
+            ],
+            [
+              "line",
+              25.0,
+              -25.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              25.0,
+              -25.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              25.0,
+              0.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              16.09435,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -1.3306,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -20.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.30725,
+              -21.6177,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.30725,
+              -23.8823,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              17.425,
+              -25.0,
+              17.42495,
+              -23.882300001118367,
+              1.1177
+            ],
+            [
+              "line",
+              25.0,
+              -25.0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "0": {
+              "parameter": "profile.row.0.x",
+              "description": "Profile Row 1 X",
+              "tab": "profile_od",
+              "widget_name": "latheprofileconvwidget:0:0"
+            },
+            "1": {
+              "parameter": "profile.row.1.x",
+              "description": "Profile Row 2 X",
+              "tab": "profile_od",
+              "widget_name": "latheprofileconvwidget:1:0"
+            },
+            "2": {
+              "parameter": "profile.row.2.z",
+              "description": "Profile Row 3 Z",
+              "tab": "profile_od",
+              "widget_name": "latheprofileconvwidget:2:1"
+            },
+            "3": {
+              "parameter": "profile.row.3.x",
+              "description": "Profile Row 4 X",
+              "tab": "profile_od",
+              "widget_name": "latheprofileconvwidget:3:0"
+            },
+            "4": {
+              "parameter": "profile.row.4.z",
+              "description": "Profile Row 5 Z",
+              "tab": "profile_od",
+              "widget_name": "latheprofileconvwidget:4:1"
+            },
+            "5": {
+              "parameter": "profile.row.5.r",
+              "description": "Profile Row 6 R",
+              "tab": "profile_od",
+              "widget_name": "latheprofileconvwidget:5:2"
+            },
+            "6": {
+              "parameter": "profile.row.6.x",
+              "description": "Profile Row 7 X",
+              "tab": "profile_od",
+              "widget_name": "latheprofileconvwidget:6:0"
+            }
+          },
+          "operation_type": "profile"
+        }
+      }
+    },
+    "radius_001": {
+      "id": "radius_001",
+      "type": "radius",
+      "name": "Radius",
+      "enabled": true,
+      "params": {
+        "x_diam": 50.0,
+        "z_face": -25.0,
+        "stock_od": 50.0,
+        "z_safe_clearance": 1.0,
+        "x_safe_retract": 0.25,
+        "ext_front": 2.5,
+        "int_front": 0.0,
+        "ext_back": 0.0,
+        "radius": 2.5,
+        "ext_front_btn": true,
+        "int_front_btn": false,
+        "ext_back_btn": false,
+        "rough_step_depth": 0.95,
+        "finish_step_depth": 0.28,
+        "wcs": "1",
+        "tool_number": 4,
+        "rough_tool_number": 1,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "rough_feedrate": 0.21336,
+        "finish_feedrate": 0.0762,
+        "spindle_mode": "CSS",
+        "constant_rpm": 1200,
+        "max_rpm_limit": 1200,
+        "rough_surface_speed": 218,
+        "finish_surface_speed": 256
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              25.0,
+              -25.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              22.5,
+              -25.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              25.0,
+              -27.5,
+              22.5,
+              -27.5,
+              2.5
+            ],
+            [
+              "line",
+              25.0,
+              -25.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              22.5,
+              -25.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              25.0,
+              -27.5,
+              22.5,
+              -27.5,
+              2.5
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "ext_front",
+              "description": "EXT FRONT Radius",
+              "tab": "radius_tab",
+              "widget_name": "radius_width"
+            }
+          },
+          "operation_type": "radius"
+        }
+      }
+    },
+    "thread_ext_002": {
+      "id": "thread_ext_002",
+      "type": "thread_ext",
+      "name": "Thread External",
+      "enabled": true,
+      "params": {
+        "thread_kind": "external",
+        "right_hand": true,
+        "wcs": "1",
+        "units_mode": "MM",
+        "tool_number": 13,
+        "coolant_mode": "FLOOD",
+        "rpm": 583.0,
+        "pass_count": 4,
+        "spring_passes": 1,
+        "pitch": 1.5,
+        "x_start_diam": 34.85,
+        "x_end_diam": 32.721,
+        "x_clearance": 2.54,
+        "z_start": 0.0,
+        "z_end": -25.0,
+        "depth_of_cut": 0.0,
+        "equal_load_passes": true,
+        "lead_length": 4.5,
+        "taper": 0.0,
+        "size": "M35x1.5",
+        "build_complete": true,
+        "npt_taper": false,
+        "thread_angle": 60.0,
+        "thread_tip_radius": 0.0508,
+        "thread_tip_flat": 0.0
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              17.425,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -0.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -1.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -2.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -3.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -3.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -4.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -5.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -6.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -6.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -7.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -8.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -9.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -9.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -10.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -11.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -12.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -12.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -13.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -14.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -15.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -15.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -16.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -17.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -18.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -18.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -19.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -20.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -21.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -21.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -22.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -23.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -24.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -24.617725000000004,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -24.617725000000004,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              0.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              17.425,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -0.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -1.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -2.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -3.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -3.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -4.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -5.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -6.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -6.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -7.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -8.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -9.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -9.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -10.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -11.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -12.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -12.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -13.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -14.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -15.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -15.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -16.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -17.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -18.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -18.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -19.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -20.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -21.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -21.75,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -22.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -23.25,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              17.425,
+              -24.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              16.3605,
+              -24.617725000000004,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "2": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "3": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "4": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "5": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "6": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "7": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "8": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "9": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "10": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "11": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "12": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "13": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "14": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "15": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "16": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "17": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "18": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "19": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "20": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "21": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "22": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "23": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "24": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "25": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "26": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "27": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "28": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "29": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "30": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "31": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "32": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            },
+            "33": {
+              "parameter": "pitch_thread_ext",
+              "description": "Thread Pitch/Profile",
+              "tab": "thread",
+              "widget_name": "pitch_thread_ext"
+            }
+          },
+          "operation_type": "threading",
+          "coordinate_system": "od_radial",
+          "geometry_type": "1r_straight"
+        }
+      }
+    }
+  },
+  "operation_order": [
+    "drill_002",
+    "id_turning_001",
+    "chamfer_002",
+    "grooving_id_001",
+    "tap_001",
+    "thread_int_001",
+    "profile_002",
+    "radius_001",
+    "thread_ext_002"
+  ]
+}

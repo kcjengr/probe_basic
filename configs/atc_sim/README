@@ -3,20 +3,18 @@
 The stock atc_carousle subroutines are build around the pulse/index tool change,
 so the gray-code carousel configs are untested and left as examples
 
-Imperial and Metric version
-vmc_index_inch.ini
-vmc_index_metric.ini
+Imperial version; the metric one is in atc_sim_mm
+vmc_index.ini
+vmc_graycode.ini
 
 ## Tool table
 
-All four variants here run the unified database tool table
-([EMCIO] DB_PROGRAM = ./tool_db.sh, TOOL_DB_FILE = atc_inch_tool_table.db or
-atc_metric_tool_table.db, custom_config.yml wires the DBToolTable plugin with
-the mill extras table) instead of a flat-file .tbl -- LinuxCNC and the tool
-page both read/write the same SQLite file, so they can never disagree. The
-inch index and inch graycode variants share atc_inch_tool_table.db (same
-tool data, different carousel HAL encoding); the metric variants likewise
-share atc_metric_tool_table.db.
+Both variants here run the unified database tool table
+([EMCIO] DB_PROGRAM = ./tool_db.sh, TOOL_DB_FILE = mill_sim_tools.db,
+custom_config.yml wires the DBToolTable plugin with the mill extras table)
+instead of a flat-file .tbl -- LinuxCNC and the tool page both read/write the
+same SQLite file, so they can never disagree. The index and graycode variants
+share mill_sim_tools.db (same tool data, different carousel HAL encoding).
 
 The tool page gets the unified table editor: core columns, the Mill Extras
 group, and user-defined custom columns (right-click the header).
@@ -26,17 +24,12 @@ To re-seed a database from a .tbl file:
 (or use the Tools menu importers with Probe Basic running). To try a
 different database file, point [EMCIO] TOOL_DB_FILE at it and restart.
 
-Metric Machine Size
-X 600mm
-Y 200mm
-Z 400mm
-
-Imperial Machine Size
+Machine Size
 X 24"
 Y 8"
 Z 16"
 
-Both machines have the X and Y home in the center of travel.
+X and Y home in the center of travel.
 
 ## Manual tool change fallback
 
@@ -62,17 +55,21 @@ component in probe_basic_postgui.hal (num_dio=8 is set in vmc.hal for this).
 The iocontrol tool-prepare/tool-change loopbacks are unchanged, automatic tool
 changes never show the dialog.
 
-Optional INI keys [ATC]MANUAL_CHANGE_X / MANUAL_CHANGE_Y (machine coords) move the
-head to a convenient spot for manual changes, otherwise only Z moves to clearance.
+The manual tool change position on the ATC setup page (#3992 on/off, then #3993
+X, #3994 Y and #3995 Z as plain machine coords) moves the head to a convenient spot for manual changes,
+otherwise only Z moves to clearance. It matters most on large or gantry machines
+where the rack sits down a side the operator cannot reach.
 
 On a manual REMOVAL the dialog prompt turns into a bright red warning naming the
 cause (non storable tool, or carousel full) so it cannot be mistaken for a routine
 dialog: pressing resume without actually removing the tool would let a later store
 attempt crash an oversize tool into the carousel. The optional INI key
-[ATC]DRAWBAR_MONITOR_PIN hardens this into an interlock: name a HAL pin or signal
-that reflects drawbar actuation (button input pin or solenoid drive signal) and the
-resume button stays disabled until the drawbar has been pressed and released while
-the dialog is up - physical evidence the tool came out. The pin is read with
+[DISPLAY]DRAWBAR_MONITOR_PIN hardens this into an interlock: name a HAL pin or
+signal that reads TRUE while the drawbar is actuated - on a real machine
+motion.digital-in-02, the tool unclamped sensor m24.ngc already checks with M66 P2,
+or motion.digital-out-02, the solenoid drive - and the resume button stays disabled
+until the drawbar has been pressed and released while the dialog is up, physical
+evidence the tool came out. The pin is read with
 hal.get_value (no HAL wiring needed), the HAL change_button path is gated the same
 way, and a misconfigured pin name fails open (logged, button enabled) so a typo can
 never strand the operator mid-change. Manual loads are not gated.

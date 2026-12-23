@@ -4,6 +4,276 @@ Trixie Develop Release Notes
 
 This section tracks Debian 13 Trixie develop release updates for Probe Basic and related packages.
 
+December 2026 - Develop Update Release Notes
+--------------------------------------------
+
+The ATC is now set up on the screen instead of in the INI file. A tool that cannot be changed automatically is now changed by hand instead of stopping the program. Every metric sample configuration has a folder of its own.
+
+Update QtPyVCP and Probe Basic together.
+
+Required Changes
+~~~~~~~~~~~~~~~~
+
+Find your machine in the table and follow the steps it lists.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 60 40
+
+   * - Your machine
+     - What to do
+   * - Mill or lathe without an ATC
+     - Nothing
+   * - Carousel ATC, keeping your present macros
+     - Steps 1 and 2
+   * - Carousel ATC, changing to the new macros
+     - Steps 1, 2, 3 and 4
+   * - Rack ATC, keeping your present macros
+     - Step 1
+   * - Rack ATC, changing to the new macros
+     - Steps 1, 3, 4 and 5
+   * - One of the sample (sim) configurations
+     - Step 6
+
+The new macros are needed for manual tool changes at the ATC and for the manual tool change position. With your present macros, tool changes work as they did before.
+
+Step 1: Add the ATC parameters to the var file
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+LinuxCNC only remembers a parameter through a restart if the var file lists it. Var files made before this update can be missing the ones below, and a value entered on the setup page would then be lost when LinuxCNC closes.
+
+1. Close LinuxCNC. It rewrites the var file as it closes, so an edit made while it runs is lost.
+2. Open the var file named by ``PARAMETER_FILE`` in your INI.
+3. Add any of these lines that are missing. Keep the whole file in numeric order.
+
+.. code-block:: text
+
+   3971	0.000000
+   3973	0.000000
+   3974	0.000000
+   3975	0.000000
+   3976	0.000000
+   3977	0.000000
+   3978	0.000000
+
+An ATC with more than 24 pockets needs further lines, see the :ref:`ATC section of the setup guide <atc-setup>`.
+
+On a rack, start Probe Basic and check POCKET COUNT on the **RACK SETUP** tab. Enter it if it reads 0.
+
+Step 2: Fill in the carousel setup page
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Turn the machine on, home it, and open the **SETUP** tab of the **ATC** tab. Copy the values over from the ``[ATC]`` section of your INI.
+
+.. image:: ../../images/release_notes/2026_12_atc_setup_carousel.png
+   :align: center
+   :alt: Carousel setup page with the four fields to fill in
+
+|
+
+.. list-table::
+   :header-rows: 1
+   :widths: 6 22 30 42
+
+   * -
+     - Field
+     - Earlier INI setting
+     - What to enter
+   * - 1
+     - POCKET COUNT
+     - ``POCKETS``
+     - Number of pockets in the carousel, 1 to 60
+   * - 2
+     - SAFE Z HEIGHT
+     - ``Z_TOOL_CLEARANCE_HEIGHT``
+     - Z machine position that clears the tools while the carousel turns
+   * - 3
+     - LOAD HEIGHT
+     - ``Z_TOOL_CHANGE_HEIGHT``
+     - Z machine position where the spindle clamps and unclamps a tool
+   * - 4
+     - STEP TIME
+     - ``STEP_TIME``
+     - Milliseconds the carousel takes to move one pocket. It only sets the speed of the picture
+
+- The carousel picture stays blank until the pocket count is entered.
+- If your INI has no ``Z_TOOL_CLEARANCE_HEIGHT``, the earlier macros used the Z axis ``MAX_LIMIT`` less 0.01. Enter that value.
+- Keep the ``[ATC]`` section in the INI for as long as you use your present macros, because they still read it. The new macros read only this page.
+
+.. image:: ../../images/release_notes/2026_12_carousel_count_missing.png
+   :align: center
+   :alt: Carousel page before and after the pocket count is entered
+
+|
+
+The names beside USER PARAM 1 to 4 stay gray until your ``custom_config.yml`` has them. To use them, copy the ``atc-setup.user-param`` entries from ``~/linuxcnc/configs/machine_setup_files/custom_config.yml`` into the ``settings:`` section of yours.
+
+Step 3: Check the manual tool change position
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. image:: ../../images/release_notes/2026_12_man_tc_pos_switch.png
+   :align: center
+   :alt: MAN TC POS switched off and on
+
+|
+
+.. warning::
+
+   Leave this switch off until X, Y and Z are all filled in. With it on, the new macros move the head to those machine positions before a tool is changed by hand. A 0 is a real machine position, not an empty field, so the head would travel to machine zero.
+
+- A machine set up from the earlier ``atc_sim`` sample can show it switched on.
+- The switch is MAN TC POS on a carousel and MANUAL TOOL CHANGE POSITION on a rack.
+
+Step 4: Install the new macros
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. Make a copy of your whole configuration folder.
+2. From ``~/linuxcnc/configs/machine_setup_files``, copy the contents of ``subroutines`` and ``python`` into the same folders of your configuration. This replaces your macros, so carry over any changes of your own.
+3. Set ``num_dio=8`` on the motion line of your HAL file. The manual tool change uses digital output 5 and digital input 6, so nothing else may be connected to them.
+4. In the same HAL file, look for the lines ``net tool-change-request`` and ``net tool-change-confirmed``, which Pncconf adds. Replace the two with the line below. Skip this if ``iocontrol.0.tool-change`` is already looped back this way.
+
+   .. code-block:: text
+
+      net tool-change-loop  iocontrol.0.tool-change  =>  iocontrol.0.tool-changed
+
+5. In ``probe_basic_postgui.hal``, replace the three lines that name ``qtpyvcp_manualtoolchange`` with these:
+
+   .. code-block:: text
+
+      net mtc-request    motion.digital-out-05  =>  qtpyvcp_manualtoolchange.change
+      net mtc-confirmed  qtpyvcp_manualtoolchange.changed  =>  motion.digital-in-06
+      net tool-number    iocontrol.0.tool-prep-number  =>  qtpyvcp_manualtoolchange.number
+
+   A HAL pin can belong to only one signal, and LinuxCNC does not start if it is given two. ``tool-number`` is the name Pncconf uses. If your HAL files connect ``iocontrol.0.tool-prep-number`` under another name, use that name in the third line.
+
+6. If your INI has ``DRAWBAR_MONITOR_PIN``, move it from ``[ATC]`` to ``[DISPLAY]``.
+7. Make the first tool changes with the rapid override turned down.
+
+Step 5: Rack macros
+^^^^^^^^^^^^^^^^^^^
+
+After step 4, copy ``toolchange.ngc``, ``m13.ngc``, ``m21.ngc``, ``m22.ngc``, ``m24.ngc`` and ``m25.ngc`` from ``~/linuxcnc/configs/rack_atc_sim/macros_sim`` into your ``subroutines`` folder. Use ``rack_atc_sim_mm`` for a metric machine. They replace the carousel versions from step 4.
+
+Step 6: Sample configurations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Start the new name from now on. The earlier INI files stay in your folder after the update, but they are no longer maintained.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 50 50
+
+   * - Earlier
+     - Now
+   * - ``atc_sim/vmc_index_inch.ini``
+     - ``atc_sim/vmc_index.ini``
+   * - ``atc_sim/vmc_index_metric.ini``
+     - ``atc_sim_mm/vmc_index_mm.ini``
+   * - ``atc_sim/vmc_graycode_inch.ini``
+     - ``atc_sim/vmc_graycode.ini``
+   * - ``atc_sim/vmc_graycode_metric.ini``
+     - ``atc_sim_mm/vmc_graycode_mm.ini``
+   * - ``rack_atc_sim/vmc_index_inch.ini``
+     - ``rack_atc_sim/vmc_index.ini``
+   * - ``rack_atc_sim/vmc_index_metric.ini``
+     - ``rack_atc_sim_mm/vmc_index_mm.ini``
+
+.. warning::
+
+   Do not start ``vmc_index_metric.ini`` or ``vmc_graycode_metric.ini`` in ``atc_sim`` again. That folder now holds inch values only, and a metric INI reads them as millimeters: the load height of -3.9 in would become -3.9 mm.
+
+An update overwrites the files in the sample folders. Keep the configuration of a real machine in a folder with a name of its own.
+
+What Is New
+~~~~~~~~~~~
+
+ATC setup on the screen
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Each field on the carousel and rack setup pages is saved as soon as it is entered. The fields can be edited while the machine is on, homed and idle. On a rack, ATC RACK ID is worked out from the pocket positions, so the UPDATE button is gone.
+
+.. image:: ../../images/release_notes/2026_12_atc_setup_rack.png
+   :align: center
+   :alt: Rack setup page
+
+|
+
+The carousel is drawn for the number of pockets entered, from 1 to 60.
+
+.. image:: ../../images/release_notes/2026_12_carousel_pocket_counts.png
+   :align: center
+   :alt: Carousel drawn with 8, 12 and 20 pockets
+
+|
+
+Manual tool changes at the ATC
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+With the new macros, the ATC parks and a window asks for the tool when:
+
+- the tool called for is not in the carousel or rack
+- the tool in the spindle has no empty pocket to go to
+- the tool's **ATC** column in the tool table is FALSE, for tools too large to fit between the pockets
+
+.. image:: ../../images/release_notes/2026_12_manual_change_dialogs.png
+   :align: center
+   :alt: Window asking for a tool to be loaded, and red window asking for a tool to be removed
+
+|
+
+.. warning::
+
+   Red text means a tool has to come out of the spindle. Take it out before pressing resume. The next tool can be fetched straight away, and a tool still in the spindle would be driven into it.
+
+- **Drawbar interlock, optional.** Set ``[DISPLAY] DRAWBAR_MONITOR_PIN`` and resume does nothing until the drawbar has been pressed and released.
+- **Manual tool change position, optional.** The head moves to a set X, Y and Z before the window appears, so the spindle comes to the operator.
+
+Both are described in the :ref:`ATC section of the setup guide <atc-setup>`.
+
+Tool changes stop until the heights are set
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+With the new macros, a tool change stops before anything moves if the load height is not below the safe Z height. Both read 0 until they are entered, and the spindle would otherwise release the tool at machine Z0, above the pocket.
+
+.. image:: ../../images/release_notes/2026_12_atc_height_message.png
+   :align: center
+   :alt: Message shown when the ATC heights are not set
+
+|
+
+Number entry
+^^^^^^^^^^^^
+
+Number fields take a sum or a fraction, such as ``5+3/8`` or ``50/2``. A bar under the field is blue while the entry can be accepted and red when it cannot.
+
+.. image:: ../../images/release_notes/2026_12_number_entry_bar.png
+   :align: center
+   :alt: Blue bar under a sum, red bar under an entry with two decimal points
+
+|
+
+A length in the tool table can also be typed with its unit, such as ``12.7mm`` or ``0.5in``. It is converted to the units of the machine.
+
+.. image:: ../../images/release_notes/2026_12_tool_table_units.png
+   :align: center
+   :alt: 12.7mm typed into an inch tool table becomes 0.5000
+
+|
+
+Metric sample configurations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Each sample has its metric version in a folder beside it: ``probe_basic_mm``, ``probe_basic_lathe_mm``, ``atc_sim_mm`` and ``rack_atc_sim_mm``. Settings are saved per folder, so inch and metric in one folder loaded each other's values.
+
+Other changes
+^^^^^^^^^^^^^
+
+- **FIND M6** stops only at real tool changes. It skips comments and codes such as M60, and starts from the top when a program is loaded.
+- The screen shows the spindle direction (M3, M4, M5) correctly while a program runs.
+- QtPyVCP starts on LinuxCNC 2.9 again.
+- The lathe samples have more tools in their tool tables, and the metric lathe sample uses round metric values.
+- The release notes link on the STATUS tab works again.
+
 July 17, 2026 - Develop Update Release Notes
 --------------------------------------------
 
@@ -34,4 +304,4 @@ The carousel M6 remap no longer aborts when a change cannot be completed automat
 - The dialog now words the prompt for what the operator actually has to do. Manual removals show a bright red warning naming the cause (tool flagged non storable, or carousel full) instead of a routine-looking "insert tool" prompt, since confirming a removal without actually removing the tool could crash an oversize tool into the carousel on a later store attempt. An optional warning icon on the dialog is supported via the ``toolchange_dialog_pb.ui`` file, and terminal recovery commands for ending a manual change are documented in the Carousel ATC Setup page.
 - Optional drawbar interlock: set ``[ATC] DRAWBAR_MONITOR_PIN`` to a HAL pin or signal reflecting drawbar actuation and the dialog resume button stays disabled during a manual removal until the drawbar has been pressed and released - physical evidence the tool came out. Fails open (button enables, error logged) if the pin cannot be read, so a misconfiguration can never strand the operator mid-change.
 - Optional ``[ATC] MANUAL_CHANGE_X`` / ``MANUAL_CHANGE_Y`` move the head to a convenient position for hand swaps.
-- Documented in :doc:`/debian_13_trixie/configuration/atc_setup`.
+- Documented in :ref:`atc-setup`.

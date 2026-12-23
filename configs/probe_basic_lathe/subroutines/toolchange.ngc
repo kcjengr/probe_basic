@@ -1,6 +1,6 @@
 (author: Chris P)
-(version: 0.3)
-(date: 01/28/26)
+(version: 0.4)
+(date: 09/22/26)
 
 o<toolchange> sub
 
@@ -9,9 +9,9 @@ o<toolchange> sub
 ; Parameter #3991 is used to track the current tool loaded it in the spindle (persistently)
 ; Parameters #4001 to #4024 are used to track which tool is in which pocket (persistently)
 ; Parameter #4000 is not populated just used in the maths to calculate the above numbers
-; #<number_of_pockets>: The number of pockets the ATC platter has, This is user set in the INI file via #<_ini[atc]pockets>
-; #<atc_z_tool_change_height> The Z height your spindle needs to be at to clamp/unclamp a tool from the ATC platter (Set via INI [ATC]Z_TOOL_CHANGE_HEIGHT)
-; #<atc_z_tool_clearance_height> The Z clearance height in machine coordinates that your spindle needs to be at to clear the tools during carousel rotation (Set via INI [ATC]Z_TOOL_CLEARANCE_HEIGHT)
+; #<number_of_pockets>: The number of pockets the ATC platter has, set on the ATC setup page (parameter #3973)
+; #<atc_z_tool_change_height> The Z height your spindle needs to be at to clamp/unclamp a tool from the ATC platter (set on the ATC setup page, parameter #3981)
+; #<atc_z_tool_clearance_height> The Z clearance height in machine coordinates that your spindle needs to be at to clear the tools during carousel rotation (set on the ATC setup page, parameter #3982)
 
 (PRINT, o<toolchange> selected_tool: #<selected_tool>, tool_in_spindle: #<tool_in_spindle>, selected_pocket: #<selected_pocket>, current_pocket: #<current_pocket>, task: #<_task>)
 
@@ -20,20 +20,19 @@ o100 if [#<_task> EQ 0]
     o<toolchange> return [999]
 o100 endif (this code eliminates tool missing error on load for multiple use tools)
 
-; default to a 12 pocket ATC (matching DynATC Widget behaviour), then update based on INI settings
-#<number_of_pockets> = 12
-o110 if [EXISTS[#<_ini[atc]pockets>]]
-    #<number_of_pockets> = #<_ini[atc]pockets>
+; pocket count from the ATC setup page (parameter #3973)
+#<number_of_pockets> = #3973
+o110 if [#<number_of_pockets> LE 0]
+    (ABORT, ATC pocket count is not set, set it on the ATC setup page)
 o110 endif
 
-#<atc_z_tool_change_height> = -3.9000
-o120 if [EXISTS[#<_ini[atc]z_tool_change_height>]]
-    #<atc_z_tool_change_height> = #<_ini[atc]z_tool_change_height>
-o120 endif
-#<atc_z_tool_clearance_height> = [#<_ini[AXIS_Z]MAX_LIMIT>-0.01]
-o130 if [EXISTS[#<_ini[atc]z_tool_clearance_height>]]
-    #<atc_z_tool_clearance_height> = #<_ini[atc]z_tool_clearance_height>
-o130 endif
+#<atc_z_tool_change_height> = #3981
+#<atc_z_tool_clearance_height> = #3982
+
+; both heights read 0 until they are entered, which would release the tool at Z0
+o990 if [#<atc_z_tool_change_height> GE #<atc_z_tool_clearance_height>]
+    (ABORT, ATC load height must be below the safe Z height, set both on the ATC setup page)
+o990 endif
 
 ; assign the variables passed by M6 change_prolog to some parameters
 #100 = #<selected_tool>

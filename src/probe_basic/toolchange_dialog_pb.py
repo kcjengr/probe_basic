@@ -32,7 +32,7 @@ remove mode with a warning icon (Qt's standard warning triangle unless a
 pixmap was set on it in Designer) and hidden for normal loads; the widget
 is optional and the dialog works unchanged until it exists.
 
-Drawbar interlock (optional, [ATC]DRAWBAR_MONITOR_PIN in the INI): when a
+Drawbar interlock (optional, [DISPLAY]DRAWBAR_MONITOR_PIN in the INI): when a
 HAL pin or signal name is configured, the resume button starts DISABLED on
 a manual removal and only enables after the drawbar has been actuated AND
 released while the dialog is up -- physical evidence the tool actually came
@@ -117,11 +117,19 @@ class ToolChangeDialogPB(ToolChangeDialog):
         self._drawbar_pin = None
         try:
             if INIFILE is not None:
-                value = INIFILE.find('ATC', 'DRAWBAR_MONITOR_PIN')
+                value = INIFILE.find('DISPLAY', 'DRAWBAR_MONITOR_PIN')
+                if not value:
+                    # [ATC] is where this key used to live; still honoured so
+                    # an existing config does not lose its interlock silently
+                    value = INIFILE.find('ATC', 'DRAWBAR_MONITOR_PIN')
+                    if value:
+                        LOG.warning("DRAWBAR_MONITOR_PIN was found in the [ATC] "
+                                    "section, which is no longer used. Move it "
+                                    "to [DISPLAY].")
                 if value:
                     self._drawbar_pin = value.strip()
         except Exception:
-            LOG.exception("Could not read [ATC]DRAWBAR_MONITOR_PIN from the INI")
+            LOG.exception("Could not read DRAWBAR_MONITOR_PIN from the INI")
         if self._drawbar_pin and machine_hal is None:
             LOG.warning("hal module not available, drawbar interlock disabled")
             self._drawbar_pin = None

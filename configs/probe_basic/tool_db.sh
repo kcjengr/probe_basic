@@ -16,7 +16,7 @@
 # "the" database except by that one explicit reference, so nothing here
 # can silently clobber another file.
 #
-# Seed a new database from a legacy .tbl file with: tbl2db old.tbl NAME.db
+# Seed a new database from a legacy .tbl file with: tbl2db old.tbl NAME.db --units inch
 #
 # Deliberately does NOT just exec a bare "python3": LinuxCNC's own launcher
 # puts /usr/bin ahead of an active dev venv in PATH for the processes it

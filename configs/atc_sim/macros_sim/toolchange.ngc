@@ -1,6 +1,6 @@
 (author: Chris P)
-(version: 0.5)
-(date: 07/16/26)
+(version: 0.6)
+(date: 09/22/26)
 
 o<toolchange> sub
 
@@ -9,9 +9,9 @@ o<toolchange> sub
 ; Parameter #3991 is used to track the current tool loaded it in the spindle (persistently)
 ; Parameters #4001 to #4024 are used to track which tool is in which pocket (persistently)
 ; Parameter #4000 is not populated just used in the maths to calculate the above numbers
-; #<number_of_pockets>: The number of pockets the ATC platter has, This is user set in the INI file via #<_ini[atc]pockets>
-; #<atc_z_tool_change_height> The Z height your spindle needs to be at to clamp/unclamp a tool from the ATC platter (Set via INI [ATC]Z_TOOL_CHANGE_HEIGHT)
-; #<atc_z_tool_clearance_height> The Z clearance height in machine coordinates that your spindle needs to be at to clear the tools during carousel rotation (Set via INI [ATC]Z_TOOL_CLEARANCE_HEIGHT)
+; #<number_of_pockets>: The number of pockets the ATC platter has, set on the ATC setup page (parameter #3973)
+; #<atc_z_tool_change_height> The Z height your spindle needs to be at to clamp/unclamp a tool from the ATC platter (set on the ATC setup page, parameter #3981)
+; #<atc_z_tool_clearance_height> The Z clearance height in machine coordinates that your spindle needs to be at to clear the tools during carousel rotation (set on the ATC setup page, parameter #3982)
 
 ; MANUAL TOOL CHANGES:
 ; If the requested tool is not stored in the carousel, or the tool in the spindle can not be
@@ -31,10 +31,7 @@ o<toolchange> sub
 ; The dialog readout follows the last prepared (Tn) tool, so the removal branch prepares the
 ; tool being removed - ToolChangeDialogPB sees prepared == spindle tool and shows a REMOVE
 ; prompt, while the hand-load branch prepares the new tool and gets the INSERT prompt
-; [ATC]MANUAL_CHANGE_X and [ATC]MANUAL_CHANGE_Y (machine coords) can optionally be set in the
-; INI to move the head to a convenient position for manual tool changes, if they are not set
-; the head only moves up to the Z clearance height
-; [ATC]DRAWBAR_MONITOR_PIN (optional) names a HAL pin/signal reflecting drawbar actuation;
+; [DISPLAY]DRAWBAR_MONITOR_PIN (optional) names a HAL pin/signal reflecting drawbar actuation;
 ; when set, the dialog resume button stays disabled during a manual REMOVAL until the drawbar
 ; has been pressed and released, so the change cannot be confirmed with the tool still clamped
 
@@ -45,20 +42,30 @@ o100 if [#<_task> EQ 0]
     o<toolchange> return [999]
 o100 endif (this code eliminates tool missing error on load for multiple use tools)
 
-; default to a 12 pocket ATC (matching DynATC Widget behaviour), then update based on INI settings
-#<number_of_pockets> = 12
-o110 if [EXISTS[#<_ini[atc]pockets>]]
-    #<number_of_pockets> = #<_ini[atc]pockets>
+; pocket count from the ATC setup page (parameter #3973)
+#<number_of_pockets> = #3973
+o110 if [#<number_of_pockets> LE 0]
+    (ABORT, ATC pocket count is not set, set it on the ATC setup page)
 o110 endif
 
-#<atc_z_tool_change_height> = -3.9000
-o120 if [EXISTS[#<_ini[atc]z_tool_change_height>]]
-    #<atc_z_tool_change_height> = #<_ini[atc]z_tool_change_height>
-o120 endif
-#<atc_z_tool_clearance_height> = [#<_ini[AXIS_Z]MAX_LIMIT>-0.01]
-o130 if [EXISTS[#<_ini[atc]z_tool_clearance_height>]]
-    #<atc_z_tool_clearance_height> = #<_ini[atc]z_tool_clearance_height>
-o130 endif
+#<atc_z_tool_change_height> = #3981
+#<atc_z_tool_clearance_height> = #3982
+
+; both heights read 0 until they are entered, which would release the tool at Z0
+o990 if [#<atc_z_tool_change_height> GE #<atc_z_tool_clearance_height>]
+    (ABORT, ATC load height must be below the safe Z height, set both on the ATC setup page)
+o990 endif
+
+; manual tool change position, set on the ATC setup page. #3992 turns it on: most machines are
+; already left somewhere sensible for a hand swap, so this ships off. With it on the head moves
+; to #3993, #3994 and #3995, the X, Y and Z machine coordinates, before the manual tool change
+; dialog appears, so the spindle comes to the operator instead of staying wherever the change
+; interrupted it. All three are ordinary machine coordinates and 0 means the zero position, not
+; "unset", so set all three. Z is moved last, after the head has traversed at clearance height.
+#<manual_change_enable> = #3992
+#<manual_change_x> = #3993
+#<manual_change_y> = #3994
+#<manual_change_z> = #3995
 
 ; a tool whose ATC column is unchecked (database atc = 0) is manual only: it does not fit in
 ; the carousel and is always swapped by hand via the manual tool change dialog. The per tool
@@ -140,11 +147,20 @@ o180 if [#<tool_in_spindle> GT 0] ; checks if there is a valid tool in the spind
             (abort, Failed to send carousel home) ; abort if the sensor does not activate in 4 seconds
         o183 endif
         M65 P1
-        o184 if [EXISTS[#<_ini[atc]manual_change_x>] AND EXISTS[#<_ini[atc]manual_change_y>]]
-            G0 G53 X#<_ini[atc]manual_change_x> Y#<_ini[atc]manual_change_y> ; move the head to the manual tool change position
+        o184 if [#<manual_change_enable> GT 0]
+            G0 G53 X#<manual_change_x> Y#<manual_change_y> ; move the head to the manual tool change position
+            G0 G53 Z#<manual_change_z> ; then down to the manual tool change height
         o184 endif
         T#<tool_in_spindle> ; prepare the tool being removed so the manual tool change dialog names it and shows the remove prompt
         (PRINT, Remove tool T%d#<tool_in_spindle> from the spindle, then press resume on the dialog)
+        ; an aborted change can leave the request and its confirmation on, and this change would then
+        ; pass with nobody at the machine: clear both, with time for the dialog to close
+        M65 P5
+        G4 P0.5
+        M66 P6 L4 Q2
+        o991 if [#5399 LT 0]
+            (abort, Manual tool change dialog did not reset)
+        o991 endif
         M64 P5 ; show the manual tool change dialog
         M66 P6 L3 Q3600 ; wait up to 1 hour for the operator to confirm the change
         o185 if [#5399 LT 0]
@@ -202,11 +218,20 @@ o190 if [#<selected_tool> GT 0] ; selected tool is not tool0
             (abort, Failed to send carousel home) ; abort if the sensor does not activate in 4 seconds
         o193 endif
         M65 P1
-        o194 if [EXISTS[#<_ini[atc]manual_change_x>] AND EXISTS[#<_ini[atc]manual_change_y>]]
-            G0 G53 X#<_ini[atc]manual_change_x> Y#<_ini[atc]manual_change_y> ; move the head to the manual tool change position
+        o194 if [#<manual_change_enable> GT 0]
+            G0 G53 X#<manual_change_x> Y#<manual_change_y> ; move the head to the manual tool change position
+            G0 G53 Z#<manual_change_z> ; then down to the manual tool change height
         o194 endif
         T#<selected_tool> ; prepare the tool so the manual tool change dialog reads the tool to load
         (PRINT, Load tool T%d#<selected_tool> into the spindle, then press resume on the dialog)
+        ; an aborted change can leave the request and its confirmation on, and this change would then
+        ; pass with nobody at the machine: clear both, with time for the dialog to close
+        M65 P5
+        G4 P0.5
+        M66 P6 L4 Q2
+        o992 if [#5399 LT 0]
+            (abort, Manual tool change dialog did not reset)
+        o992 endif
         M64 P5 ; show the manual tool change dialog
         M66 P6 L3 Q3600 ; wait up to 1 hour for the operator to confirm the change
         o195 if [#5399 LT 0]

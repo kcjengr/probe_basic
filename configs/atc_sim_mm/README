@@ -1,0 +1,161 @@
+# Probe Basic ATC Simulator
+
+The stock atc_carousle subroutines are build around the pulse/index tool change,
+so the gray-code carousel configs are untested and left as examples
+
+Metric version; the imperial one is in atc_sim
+vmc_index_mm.ini
+vmc_graycode_mm.ini
+
+## Tool table
+
+Both variants here run the unified database tool table
+([EMCIO] DB_PROGRAM = ./tool_db.sh, TOOL_DB_FILE = mill_sim_tools_mm.db,
+custom_config.yml wires the DBToolTable plugin with the mill extras table)
+instead of a flat-file .tbl -- LinuxCNC and the tool page both read/write the
+same SQLite file, so they can never disagree. The index and graycode variants
+share mill_sim_tools_mm.db (same tool data, different carousel HAL encoding).
+
+The tool page gets the unified table editor: core columns, the Mill Extras
+group, and user-defined custom columns (right-click the header).
+
+To re-seed a database from a .tbl file:
+    python3 -m qtpyvcp.lib.db_tool.import_legacy_tbl old.tbl new.db --units mm
+(or use the Tools menu importers with Probe Basic running). To try a
+different database file, point [EMCIO] TOOL_DB_FILE at it and restart.
+
+Machine Size
+X 600mm
+Y 200mm
+Z 400mm
+
+X and Y home in the center of travel.
+
+## Manual tool change fallback
+
+The M6 remap (macros_sim/toolchange.ngc) falls back to a manual tool change with the
+Probe Basic manual tool change dialog instead of aborting when:
+
+- the requested tool is not stored in any carousel pocket (manual load)
+- the tool in the spindle has nowhere to go, carousel full (manual removal)
+- the tool involved is a manual only tool (manual load and removal)
+
+Tools stored in the carousel are always put away and fetched automatically with the
+existing carousel macros, the dialog only appears when a hand swap is unavoidable.
+A tool is "manual only" (never stored into or fetched from the carousel) when its ATC
+column in the tool table is unchecked - for oversize tools that do not physically fit
+between carousel pockets. This requires the database tool table variant below (the ATC
+column lives in the tool database); change_prolog (python/stdglue.py) looks up the flag
+per tool and passes it to the M6 macro. With the classic file-based tool table (no ATC
+column) every tool is treated as storable, exactly as before.
+
+The dialog handshake uses motion.digital-out-05 (request, M64/M65 P5) and
+motion.digital-in-06 (confirmed, M66 P6), wired to the qtpyvcp_manualtoolchange
+component in probe_basic_postgui.hal (num_dio=8 is set in vmc.hal for this).
+The iocontrol tool-prepare/tool-change loopbacks are unchanged, automatic tool
+changes never show the dialog.
+
+The manual tool change position on the ATC setup page (#3992 on/off, then #3993
+X, #3994 Y and #3995 Z as plain machine coords) moves the head to a convenient spot for manual changes,
+otherwise only Z moves to clearance. It matters most on large or gantry machines
+where the rack sits down a side the operator cannot reach.
+
+On a manual REMOVAL the dialog prompt turns into a bright red warning naming the
+cause (non storable tool, or carousel full) so it cannot be mistaken for a routine
+dialog: pressing resume without actually removing the tool would let a later store
+attempt crash an oversize tool into the carousel. The optional INI key
+[DISPLAY]DRAWBAR_MONITOR_PIN hardens this into an interlock: name a HAL pin or
+signal that reads TRUE while the drawbar is actuated - on a real machine
+motion.digital-in-02, the tool unclamped sensor m24.ngc already checks with M66 P2,
+or motion.digital-out-02, the solenoid drive - and the resume button stays disabled
+until the drawbar has been pressed and released while the dialog is up, physical
+evidence the tool came out. The pin is read with
+hal.get_value (no HAL wiring needed), the HAL change_button path is gated the same
+way, and a misconfigured pin name fails open (logged, button enabled) so a typo can
+never strand the operator mid-change. Manual loads are not gated.
+
+The sim has no panel drawbar button to satisfy that interlock, so the toolchange
+HAL files net the unused motion.digital-in-07 to a signal named drawbar-button and
+hand it to the sim_pin window that already carries the carousel jog buttons. It is
+a momentary button (sim_pin mode=Hold: 1 while pressed, 0 on release), so a
+simulated manual removal runs exactly like a real one - press and release
+drawbar-button, then press resume on the dialog. The interlock is enabled in all
+four sim INIs; comment DRAWBAR_MONITOR_PIN out to run the sim without it.
+
+UI buttons outside the dialog cannot help mid-change: MDI and action buttons are
+blocked while the remap macro is executing, and the modal dialog blocks clicks
+anyway - HAL, however, keeps running, so physical buttons wired in HAL (and halcmd
+from a second terminal) always work. A stuck manual change is always recoverable
+from a second terminal: "halcmd setp halui.program.abort 1" (then 0) aborts the
+change and on_abort.ngc puts the dialog away. (The dialog also wires an optional
+QPushButton named btnAbortChange to program abort if a config's ui file provides
+one - not populated in the shipped ui.)
+
+## Mill Extras: the ATC column
+
+Mill Extras currently holds one column, ATC: a per-tool True/False for whether
+the tool is physically storable in the ATC carousel. Tools default to True; set
+it False for oversize tools that do not fit between carousel pockets. When a tool
+is ATC=False the M6 macro never stores it into, or fetches it from, the carousel -
+it uses the manual tool change dialog instead (change_prolog looks the flag up per
+tool and passes #<spindle_tool_atc> / #<selected_tool_atc> to toolchange.ngc). A
+tool with no saved extras row reads as True (storable). The current spindle tool's
+flag is also published to G-code as #<_current_tool_atc> by the M6 epilog for any
+program that wants to read it.
+
+## Original Vismach Readme
+This is a Vismach simulator config intended for testing out tool-changer configurations
+The Vismach model combined with the sim_vmc.hal file features three axes
+with home and limit switches, a carousel with both gray-code and pulse/index outputs, 
+a locking bar and a power drawbar. 
+There are two alternative configs, one demonstrating gray-code carousel coding and the other demonstrating
+pulse/index.
+Note that the carousel component also supports straight-binary and individual sensors. 
+
+The "virtual" VMC is created by the sim_vmc.hal file and defines the following signals
+that my be used in the other HAL files
+
+Axis positions
+x-pos
+y-pos
+z-pos
+
+Axis limits
+x-pos-lim
+x-neg-lim
+y-pos-lim
+y-neg-llm
+z-pos-lim
+z-neg-lim
+
+Simulated Spindle
+spindle-cmd - set spindle speed in rpm, negative for reverse
+spindle-pos - the simulated spindle position (revs)
+spindle-vel - the simulated spindle speed out
+
+Toolchanger arm
+arm-act - actuate the arm
+arm-in - arm in limit switch
+arm-out - arm out limit switch
+
+Carousel lock
+car-lock - activate the lock
+car-locked
+car-unlocked - limit switches
+
+Drawbar
+tool-release
+tool-released
+tool-locked
+
+Carousel
+car-fwd rotate clockwise
+car-rev rotate anticlockwise
+bit0
+bit1
+bit2
+bit3
+bit4 - Gray-coded carousel position 
+
+
+

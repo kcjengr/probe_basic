@@ -387,6 +387,386 @@ Step 5: Modify HAL file
 
    |
 
+.. _atc-setup:
+
+Step 6: Set up the ATC (ATC machines only)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Skip this step if your machine has no automatic tool changer.
+
+   The INI settings an ATC needs are all in Step 3: ``ATC_TAB_DISPLAY``
+   (``1`` for a carousel, ``2`` for a rack) and ``USER_ATC_BUTTONS_PATH`` in
+   the ``[DISPLAY]`` section, and the ``[PYTHON]`` and ``[RS274NGC]``
+   sections for ATC machines, which remap ``M6`` to the tool change macros.
+   The ATC itself is set up on the ATC tab. Each setup field writes straight
+   to a parameter in the var file, where the tool change macros read it. The
+   fields can only be edited with the machine on, homed and idle.
+
+Pocket contents
+~~~~~~~~~~~~~~~
+
+   The tool in each pocket is recorded in parameters #4001 to #4060, one per
+   pocket: #4001 for pocket 1 through #4060 for pocket 60. LinuxCNC only
+   remembers a parameter through a restart if it is listed in the var file,
+   and the shipped var files list #4001 to #4024, enough for 24 pockets. For
+   an ATC with more than 24 pockets, add a line to your var file for each
+   extra pocket, up to #4060, keeping the file in numeric order:
+
+   .. code-block:: text
+
+      4025	0.000000
+      4026	0.000000
+
+Manual change position
+~~~~~~~~~~~~~~~~~~~~~~
+
+   A manual tool change only lifts Z to the clearance height, leaving the head
+   wherever the change happened to interrupt it. On a large machine that can be
+   well out of reach, and on a gantry with the rack down an inaccessible side it
+   can be somewhere the operator cannot get to at all. A switch and three fields
+   on the ATC setup page bring the head to the operator first:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 34 14 52
+
+      * - Field
+        - Parameter
+        - What it sets
+      * - MAN TC POS
+        - #3992
+        - Turns the move on. On a rack the button reads MANUAL TOOL CHANGE
+          POSITION. Most machines are already left somewhere sensible
+          by the time the ATC has parked, so this ships off and nothing moves.
+      * - MANUAL TC POS X
+        - #3993
+        - X machine coordinate the head moves to.
+      * - MANUAL TC POS Y
+        - #3994
+        - Y machine coordinate the head moves to.
+      * - MANUAL TC POS Z
+        - #3995
+        - Z machine coordinate the head drops to once it has arrived, for a
+          comfortable working height.
+
+   All three are ordinary machine coordinates, and 0 means the zero position
+   rather than "not set" - plenty of machines use Z0 as their clearance height -
+   so fill in all three, not only the ones you want changed. With the switch off
+   nothing moves at all and the machine behaves exactly as it does today.
+
+   The order is fixed and safe: Z retracts to the clearance height, the head
+   traverses in X and Y at that height, and only then does it drop to the manual
+   change Z. It happens after the ATC is parked and before the dialog appears,
+   for hand loads and hand removals alike, so the tool is always swapped at the
+   same reachable spot. It applies to the carousel and the rack.
+
+   On a machine with no ATC at all, where M6 is not remapped, LinuxCNC does this
+   itself: see ``[EMCIO] TOOL_CHANGE_POSITION`` and ``TOOL_CHANGE_QUILL_UP`` in
+   the LinuxCNC INI documentation.
+
+Carousel ATC
+~~~~~~~~~~~~
+
+   The ``subroutines`` folder copied in Step 2 holds the carousel macros.
+   The carousel hardware (motor, position sensing, tool clamp, drawbar) is
+   wired in your HAL files: ``configs/atc_sim/toolchange_index.hal`` and
+   ``toolchange_gray.hal`` are working references, and the ``atc_sim``
+   README documents the macros and the HAL wiring in detail. A carousel needs
+   ``num_dio=8`` on the motion line from Step 5, in place of ``num_dio=6``.
+
+   Set the carousel up on the SETUP tab of the ATC tab:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 24 16 60
+
+      * - Field
+        - Parameter
+        - What it sets
+      * - POCKET COUNT
+        - #3973
+        - Number of pockets in the carousel, 1 to 60. The carousel on the
+          ATC tab is drawn for the number entered. Tool changes stop with
+          "ATC pocket count is not set" until it is entered.
+      * - LOAD HEIGHT
+        - #3981
+        - The Z height in machine coordinates where the spindle clamps and
+          unclamps a tool at the carousel. It must be below the safe Z
+          height: a tool change stops before anything moves until it is,
+          because the spindle would otherwise release the tool above the
+          pocket.
+      * - SAFE Z HEIGHT
+        - #3982
+        - The Z height in machine coordinates the spindle must reach to
+          clear the tools while the carousel turns.
+      * - STEP TIME
+        - #3971
+        - How long the carousel takes to move one pocket, in milliseconds.
+          This only sets the speed of the carousel graphic on the ATC tab,
+          it does not change the machine. 1000 if not set.
+      * - User parameters 1 to 4
+        - #3974 to #3977
+        - Four values free for your own macros. The name beside each one
+          can be edited to say what it is.
+
+Manual tool change fallback
+"""""""""""""""""""""""""""
+
+   The carousel M6 remap (``toolchange.ngc``) does not abort when a tool
+   change cannot be completed automatically. It parks the carousel, shows the
+   Probe Basic manual tool change dialog, and waits for the operator to swap
+   the tool by hand and press resume. This happens when:
+
+   - the requested tool is not stored in any carousel pocket (manual load)
+   - the tool in the spindle has nowhere to go - carousel full (manual removal)
+   - the tool involved is a manual only tool (manual load and removal)
+
+   Tools stored in the carousel are always put away and fetched
+   automatically; the dialog only appears when a hand swap is unavoidable.
+
+   A tool is **manual only** when its ATC column is unchecked in the tool
+   table editor - intended for oversize tools that physically do not fit
+   between carousel pockets. This requires the database tool table (the ATC
+   column lives in the tool database, see :doc:`db_tool_table`); with the
+   classic ``.tbl`` tool table every tool is treated as storable.
+
+   The dialog words the prompt for what the operator actually has to do. A
+   manual **load** shows the familiar "Insert tool" prompt. A manual
+   **removal** replaces the prompt with a bright red warning naming the
+   cause - the tool is flagged non storable, or there is no open carousel
+   pocket - because pressing resume without physically removing the tool
+   would let a later store attempt crash an oversize tool into the carousel.
+   The dialog also supports an optional warning icon (a QLabel named
+   ``lblWarnIcon`` in ``toolchange_dialog_pb.ui``), shown only during
+   removals.
+
+   The dialog handshake uses ``motion.digital-out-05`` (request) and
+   ``motion.digital-in-06`` (confirmed), wired to the
+   ``qtpyvcp_manualtoolchange`` component in ``probe_basic_postgui.hal``.
+   The file copied in Step 2 is wired for a machine without an ATC. Replace
+   its three ``qtpyvcp_manualtoolchange`` lines with these:
+
+   .. code-block:: bash
+
+      net mtc-request    motion.digital-out-05  =>  qtpyvcp_manualtoolchange.change
+      net mtc-confirmed  qtpyvcp_manualtoolchange.changed  =>  motion.digital-in-06
+      net tool-number    iocontrol.0.tool-prep-number  =>  qtpyvcp_manualtoolchange.number
+
+   A HAL pin can belong to only one signal, and LinuxCNC does not start if it
+   is given two. ``tool-number`` is the name Pncconf uses. If your HAL files
+   connect ``iocontrol.0.tool-prep-number`` under another name, use that name
+   in the third line.
+
+   Then, in the HAL file of the machine, replace the ``tool-change-request``
+   and ``tool-change-confirmed`` lines made by Pncconf with this one:
+
+   .. code-block:: bash
+
+      net tool-change-loop  iocontrol.0.tool-change  =>  iocontrol.0.tool-changed
+
+Drawbar interlock (optional)
+""""""""""""""""""""""""""""
+
+   One optional INI key hardens a manual removal: the dialog resume button
+   stays **disabled** until the drawbar has been pressed *and* released
+   while the dialog is up, which is physical evidence the tool actually came
+   out of the spindle. Leave it unset for no interlock.
+
+   .. code-block:: bash
+
+      [DISPLAY]
+      DRAWBAR_MONITOR_PIN = drawbar-button
+
+   The value is any HAL name ``hal.get_value()`` can read - a pin, a signal
+   or a parameter. It must read **TRUE while the drawbar is actuated and
+   FALSE at rest**, and it has to make that full true to false transition
+   during the change, because the interlock waits for a press and a release.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 34 66
+
+      * - Value
+        - When to use it
+      * - ``motion.digital-in-02``
+        - The tool unclamped sensor. ``m24.ngc`` already checks it with
+          ``M66 P2``, so on an ATC machine built to these macros it is
+          already wired. Best choice: it is evidence the tool released, not
+          just that a button was pressed.
+      * - ``motion.digital-out-02``
+        - The drawbar solenoid drive, set by ``M64 P2`` and ``M65 P2``. Use
+          this when there is no unclamped sensor - it is true while the
+          operator holds unclamp and false when they let go.
+      * - ``hm2_7i96s.0.gpio.005.in``
+        - The raw input pin, when the drawbar button is not routed through
+          the dio layer. ``parport.0.pin-10-in`` on a parport machine.
+      * - ``drawbar-released``
+        - Any signal name from your own HAL file - whatever you already
+          ``net`` the drawbar to.
+
+   To find the name on your machine:
+
+   .. code-block:: bash
+
+      halcmd show pin | grep -i draw
+      halcmd show sig
+
+   Two things to watch for:
+
+   - **A normally closed switch inverts the interlock.** If the name reads
+     TRUE at rest, the interlock is satisfied by the press instead of the
+     release. Use the inverted pin (``hm2_...gpio.005.in_not``,
+     ``parport.0.pin-10-in-not``) or invert it in HAL.
+   - **A typo fails open.** If the name cannot be read the interlock
+     disables itself, by design, so a mistake in the INI can never strand
+     the operator with a dead resume button. It is logged, so confirm the
+     name took by looking for ``Manual removal drawbar interlock enabled,
+     monitoring <name>`` in the log at startup.
+
+   Further notes:
+
+   - The pin is read directly from HAL (``hal.get_value``), so no HAL wiring
+     changes are needed - any readable pin or signal name works.
+   - HAL keeps running while the M6 remap is waiting on the dialog, so a
+     physical drawbar button wired through HAL works mid-change. UI buttons
+     do NOT: MDI and action buttons are blocked while the remap macro is
+     executing, and the modal dialog blocks clicks on the rest of the screen.
+     This is why the pin should be a physical input or the HAL signal it
+     drives.
+   - Manual loads are not gated, only removals.
+   - The sim configs set ``DRAWBAR_MONITOR_PIN = drawbar-button``. Both ATC
+     toolchange HAL files net that signal to ``motion.digital-in-07`` and
+     hand it to ``sim_pin`` as a momentary button, so a simulated removal is
+     completed the same way a real one is: press and release
+     ``drawbar-button`` in the sim_pin window, then press resume on the
+     dialog. Comment the INI key out to run the sim without the interlock.
+   - **Recovery reference:** a manual change waiting on the dialog can always
+     be ended from a second terminal, since HAL stays live no matter what the
+     interpreter or the GUI are doing. To abort the change entirely (the
+     on_abort handler puts the dialog away):
+
+     .. code-block:: bash
+
+        halcmd setp halui.program.abort 1
+        halcmd setp halui.program.abort 0
+
+Rack ATC
+~~~~~~~~
+
+   The rack uses its own versions of six macros. Copy ``toolchange.ngc``,
+   ``m13.ngc``, ``m21.ngc``, ``m22.ngc``, ``m24.ngc`` and ``m25.ngc`` from
+   ``configs/rack_atc_sim/macros_sim`` (``configs/rack_atc_sim_mm/macros_sim``
+   for a metric machine) into your ``subroutines`` folder, replacing the carousel
+   versions copied in Step 2. The rack uses the same manual tool change
+   fallback as the carousel, so it needs ``num_dio=8`` on the motion line from
+   Step 5 as well, and the same ``qtpyvcp_manualtoolchange`` wiring in
+   ``probe_basic_postgui.hal`` - see
+   :ref:`the carousel notes above <atc-setup>` and
+   ``configs/rack_atc_sim/probe_basic_postgui.hal`` for the reference wiring.
+
+   The pockets must sit in a straight row parallel to the X or the Y axis.
+   Set the rack up on the RACK SETUP tab of the ATC tab:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 24 16 60
+
+      * - Field
+        - Parameter
+        - What it sets
+      * - POCKET COUNT
+        - #3973
+        - Number of pockets in the rack. The rack on the ATC tab is drawn for
+          the number entered.
+      * - ATC TRAVERSE FR
+        - #3980
+        - Feed rate for the moves at the rack: down to the load height, and
+          sideways into and out of a pocket.
+      * - LOAD HEIGHT
+        - #3981
+        - The Z height in machine coordinates where the spindle clamps and
+          unclamps a tool in the rack. It must be below SAFE Z: a tool change
+          stops before anything moves until it is.
+      * - SAFE Z
+        - #3982
+        - The Z height in machine coordinates that clears the tools in the
+          rack. The spindle moves to and from the rack at this height.
+      * - P1 MACHINE POSITION X, Y
+        - #3983, #3984
+        - Machine position of the spindle centred on pocket 1.
+      * - P2 MACHINE POSITION X, Y
+        - #3985, #3986
+        - Machine position of the spindle centred on pocket 2. With pocket 1
+          this sets the spacing of the pockets and the direction the pocket
+          numbers run.
+      * - P1 CLEARANCE MACHINE POS X, Y
+        - #3987, #3988
+        - A position beside pocket 1, square to the row, where the spindle
+          lowers to the load height before moving sideways into the pocket.
+          Every pocket uses the same offset.
+      * - User parameters 1 to 5
+        - #3974 to #3978
+        - Five values free for your own macros. The name beside each one
+          can be edited to say what it is.
+      * - ATC RACK ID
+        - #3979
+        - Read only, calculated from the positions above. See below.
+
+   The rack ID is worked out from the positions as each one is entered, and
+   shown in the read only ATC RACK ID field. There is nothing to press:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 16 28 28 28
+
+      * - Rack ID
+        - Pocket row
+        - Pocket numbers run
+        - Clearance side
+      * - 1
+        - Parallel to Y
+        - -Y to +Y
+        - +X
+      * - 2
+        - Parallel to Y
+        - -Y to +Y
+        - -X
+      * - 3
+        - Parallel to Y
+        - +Y to -Y
+        - +X
+      * - 4
+        - Parallel to Y
+        - +Y to -Y
+        - -X
+      * - 5
+        - Parallel to X
+        - -X to +X
+        - +Y
+      * - 6
+        - Parallel to X
+        - -X to +X
+        - -Y
+      * - 7
+        - Parallel to X
+        - +X to -X
+        - +Y
+      * - 8
+        - Parallel to X
+        - +X to -X
+        - -Y
+
+   An ATC RACK ID of 0 means the layout could not be worked out: pocket 1
+   and pocket 2 are at the same position, the two pockets are not in line
+   with X or Y, or the clearance position is not square to the row. The rack
+   macros refuse to move while it is 0 and stop with "Rack layout invalid".
+   Correct the positions and the ID is worked out again.
+
+   The ID is stored in the var file, so it is only recalculated when one of
+   the positions it is worked out from changes. Positions edited with the
+   machine off or not homed are taken up as soon as the machine is on, homed
+   and idle.
+
 Launching Probe Basic
 ---------------------
 

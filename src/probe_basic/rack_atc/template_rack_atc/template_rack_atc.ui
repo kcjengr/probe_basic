@@ -1926,7 +1926,7 @@ QPushButton:checked {
            </widget>
           </item>
           <item>
-           <widget class="RackATC" name="rackatc" native="true">
+           <widget class="RackATC" name="rackatc">
             <property name="minimumSize">
              <size>
               <width>0</width>
@@ -2090,7 +2090,7 @@ QPushButton:checked {
                </property>
                <layout class="QVBoxLayout" name="verticalLayout_72">
                 <property name="spacing">
-                 <number>20</number>
+                 <number>12</number>
                 </property>
                 <property name="leftMargin">
                  <number>0</number>
@@ -2132,13 +2132,13 @@ QPushButton:checked {
                     <property name="minimumSize">
                      <size>
                       <width>0</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="maximumSize">
                      <size>
                       <width>16777215</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="styleSheet">
@@ -2162,7 +2162,7 @@ color: white;
                    </widget>
                   </item>
                   <item>
-                   <widget class="VCPSettingsLineEdit" name="atc_rack_id">
+                   <widget class="VCPVarLineEdit" name="atc_rack_id">
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                       <horstretch>0</horstretch>
@@ -2181,14 +2181,6 @@ color: white;
                       <height>31</height>
                      </size>
                     </property>
-                    <property name="font">
-                     <font>
-                      <family>Probe Basic Bebas Mono</family>
-                      <pointsize>15</pointsize>
-                      <italic>false</italic>
-                      <bold>false</bold>
-                     </font>
-                    </property>
                     <property name="focusPolicy">
                      <enum>Qt::FocusPolicy::ClickFocus</enum>
                     </property>
@@ -2201,14 +2193,14 @@ color: white;
                     <property name="placeholderText">
                      <string>0</string>
                     </property>
-                    <property name="textFormat" stdset="0">
-                     <string>{:.0f}</string>
+                    <property name="displayDecimals" stdset="0">
+                     <number>0</number>
                     </property>
-                    <property name="settingName" stdset="0">
-                     <string>rack-atc-setup.rack-id</string>
+                    <property name="varParameterNumber" stdset="0">
+                     <number>3979</number>
                     </property>
-                    <property name="rules" stdset="0">
-                     <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                    <property name="requireHomed" stdset="0">
+                     <bool>false</bool>
                     </property>
                     <property name="styleSet" stdset="0">
                      <string>dataField15</string>
@@ -2245,13 +2237,13 @@ color: white;
                     <property name="minimumSize">
                      <size>
                       <width>0</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="maximumSize">
                      <size>
                       <width>16777215</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="styleSheet">
@@ -2275,7 +2267,7 @@ color: white;
                    </widget>
                   </item>
                   <item>
-                   <widget class="VCPSettingsLineEdit" name="rack_pocket_count">
+                   <widget class="VCPVarLineEdit" name="rack_pocket_count">
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                       <horstretch>0</horstretch>
@@ -2294,20 +2286,20 @@ color: white;
                       <height>31</height>
                      </size>
                     </property>
+                    <property name="focusPolicy">
+                     <enum>Qt::FocusPolicy::ClickFocus</enum>
+                    </property>
                     <property name="alignment">
                      <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-                    </property>
-                    <property name="readOnly">
-                     <bool>true</bool>
                     </property>
                     <property name="placeholderText">
                      <string>0</string>
                     </property>
-                    <property name="textFormat" stdset="0">
-                     <string>{:.0f}</string>
+                    <property name="displayDecimals" stdset="0">
+                     <number>0</number>
                     </property>
-                    <property name="settingName" stdset="0">
-                     <string>rack-atc-setup.pocket-count</string>
+                    <property name="varParameterNumber" stdset="0">
+                     <number>3973</number>
                     </property>
                     <property name="styleSet" stdset="0">
                      <string>dataField15</string>
@@ -2344,13 +2336,13 @@ color: white;
                     <property name="minimumSize">
                      <size>
                       <width>0</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="maximumSize">
                      <size>
                       <width>16777215</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="styleSheet">
@@ -2374,9 +2366,144 @@ color: white;
                    </widget>
                   </item>
                   <item>
-                   <widget class="VCPSettingsLineEdit" name="rack_traverse_speed_3980">
+                   <widget class="VCPVarLineEdit" name="rack_traverse_speed_3980">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>100</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>100</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="font">
+                     <font>
+                      <family>Probe Basic Bebas Mono</family>
+                      <pointsize>15</pointsize>
+                      <italic>false</italic>
+                      <bold>false</bold>
+                     </font>
+                    </property>
+                    <property name="focusPolicy">
+                     <enum>Qt::FocusPolicy::ClickFocus</enum>
+                    </property>
+                    <property name="alignment">
+                     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                    </property>
+                    <property name="placeholderText">
+                     <string>0</string>
+                    </property>
+                    <property name="displayDecimals" stdset="0">
+                     <number>0</number>
+                    </property>
+                    <property name="varParameterNumber" stdset="0">
+                     <number>3980</number>
+                    </property>
+                    <property name="styleSet" stdset="0">
+                     <string>dataField15</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <widget class="VCPVarPushButton" name="man_tc_position_3992">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="minimumSize">
+                   <size>
+                    <width>0</width>
+                    <height>35</height>
+                   </size>
+                  </property>
+                  <property name="maximumSize">
+                   <size>
+                    <width>16777215</width>
+                    <height>35</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>MANUAL TOOL CHANGE POSITION</string>
+                  </property>
+                  <property name="varParameterNumber" stdset="0">
+                   <number>3992</number>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="horizontalLayout_197">
+                  <property name="spacing">
+                   <number>12</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>12</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>1</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>20</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>1</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="label_16">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>0</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel{
+font: 15pt &quot;Probe Basic Bebas Mono&quot;;
+color: white;
+}</string>
+                    </property>
+                    <property name="lineWidth">
+                     <number>0</number>
+                    </property>
+                    <property name="text">
+                     <string>MANUAL TC POS X</string>
+                    </property>
+                    <property name="alignment">
+                     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                    </property>
+                    <property name="indent">
+                     <number>0</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="VCPVarLineEdit" name="manual_change_x_3993">
                     <property name="enabled">
-                     <bool>false</bool>
+                     <bool>true</bool>
                     </property>
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -2413,14 +2540,231 @@ color: white;
                     <property name="placeholderText">
                      <string>0</string>
                     </property>
-                    <property name="textFormat" stdset="0">
-                     <string>{:.0f}</string>
+                    <property name="highPrecisionStorage" stdset="0">
+                     <bool>true</bool>
                     </property>
-                    <property name="settingName" stdset="0">
-                     <string>rack-atc-setup.rack-traverse-speed</string>
+                    <property name="varParameterNumber" stdset="0">
+                     <number>3993</number>
                     </property>
-                    <property name="rules" stdset="0">
-                     <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                    <property name="styleSet" stdset="0">
+                     <string>dataField15</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="horizontalLayout_196">
+                  <property name="spacing">
+                   <number>12</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>12</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>1</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>20</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>1</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="label_18">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>0</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel{
+font: 15pt &quot;Probe Basic Bebas Mono&quot;;
+color: white;
+}</string>
+                    </property>
+                    <property name="lineWidth">
+                     <number>0</number>
+                    </property>
+                    <property name="text">
+                     <string>MANUAL TC POS Y</string>
+                    </property>
+                    <property name="alignment">
+                     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                    </property>
+                    <property name="indent">
+                     <number>0</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="VCPVarLineEdit" name="manual_change_y_3994">
+                    <property name="enabled">
+                     <bool>true</bool>
+                    </property>
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>100</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>100</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="font">
+                     <font>
+                      <family>Probe Basic Bebas Mono</family>
+                      <pointsize>15</pointsize>
+                      <italic>false</italic>
+                      <bold>false</bold>
+                     </font>
+                    </property>
+                    <property name="focusPolicy">
+                     <enum>Qt::FocusPolicy::ClickFocus</enum>
+                    </property>
+                    <property name="alignment">
+                     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                    </property>
+                    <property name="placeholderText">
+                     <string>0</string>
+                    </property>
+                    <property name="highPrecisionStorage" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <property name="varParameterNumber" stdset="0">
+                     <number>3994</number>
+                    </property>
+                    <property name="styleSet" stdset="0">
+                     <string>dataField15</string>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <layout class="QHBoxLayout" name="horizontalLayout_195">
+                  <property name="spacing">
+                   <number>12</number>
+                  </property>
+                  <property name="leftMargin">
+                   <number>12</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>1</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>20</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>1</number>
+                  </property>
+                  <item>
+                   <widget class="QLabel" name="label_19">
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>0</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>16777215</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="styleSheet">
+                     <string notr="true">QLabel{
+font: 15pt &quot;Probe Basic Bebas Mono&quot;;
+color: white;
+}</string>
+                    </property>
+                    <property name="lineWidth">
+                     <number>0</number>
+                    </property>
+                    <property name="text">
+                     <string>MANUAL TC POS Z</string>
+                    </property>
+                    <property name="alignment">
+                     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                    </property>
+                    <property name="indent">
+                     <number>0</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="VCPVarLineEdit" name="manual_change_z_3995">
+                    <property name="enabled">
+                     <bool>true</bool>
+                    </property>
+                    <property name="sizePolicy">
+                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                     </sizepolicy>
+                    </property>
+                    <property name="minimumSize">
+                     <size>
+                      <width>100</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="maximumSize">
+                     <size>
+                      <width>100</width>
+                      <height>31</height>
+                     </size>
+                    </property>
+                    <property name="font">
+                     <font>
+                      <family>Probe Basic Bebas Mono</family>
+                      <pointsize>15</pointsize>
+                      <italic>false</italic>
+                      <bold>false</bold>
+                     </font>
+                    </property>
+                    <property name="focusPolicy">
+                     <enum>Qt::FocusPolicy::ClickFocus</enum>
+                    </property>
+                    <property name="alignment">
+                     <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+                    </property>
+                    <property name="placeholderText">
+                     <string>0</string>
+                    </property>
+                    <property name="highPrecisionStorage" stdset="0">
+                     <bool>true</bool>
+                    </property>
+                    <property name="varParameterNumber" stdset="0">
+                     <number>3995</number>
                     </property>
                     <property name="styleSet" stdset="0">
                      <string>dataField15</string>
@@ -2454,13 +2798,13 @@ color: white;
                     <property name="minimumSize">
                      <size>
                       <width>0</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="maximumSize">
                      <size>
                       <width>16777215</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="focusPolicy">
@@ -2481,9 +2825,9 @@ border: none;</string>
                    </widget>
                   </item>
                   <item>
-                   <widget class="VCPSettingsLineEdit" name="rack_atc_user_1_3974">
+                   <widget class="VCPVarLineEdit" name="rack_atc_user_1_3974">
                     <property name="enabled">
-                     <bool>false</bool>
+                     <bool>true</bool>
                     </property>
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -2520,14 +2864,8 @@ border: none;</string>
                     <property name="placeholderText">
                      <string>0</string>
                     </property>
-                    <property name="textFormat" stdset="0">
-                     <string>{:.4f}</string>
-                    </property>
-                    <property name="settingName" stdset="0">
-                     <string>rack-atc-setup.user-1-param</string>
-                    </property>
-                    <property name="rules" stdset="0">
-                     <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                    <property name="varParameterNumber" stdset="0">
+                     <number>3974</number>
                     </property>
                     <property name="styleSet" stdset="0">
                      <string>dataField15</string>
@@ -2567,13 +2905,13 @@ border: none;</string>
                     <property name="minimumSize">
                      <size>
                       <width>0</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="maximumSize">
                      <size>
                       <width>16777215</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="focusPolicy">
@@ -2594,9 +2932,9 @@ border: none;</string>
                    </widget>
                   </item>
                   <item>
-                   <widget class="VCPSettingsLineEdit" name="rack_atc_user_2_3975">
+                   <widget class="VCPVarLineEdit" name="rack_atc_user_2_3975">
                     <property name="enabled">
-                     <bool>false</bool>
+                     <bool>true</bool>
                     </property>
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -2633,14 +2971,8 @@ border: none;</string>
                     <property name="placeholderText">
                      <string>0</string>
                     </property>
-                    <property name="textFormat" stdset="0">
-                     <string>{:.4f}</string>
-                    </property>
-                    <property name="settingName" stdset="0">
-                     <string>rack-atc-setup.user-2-param</string>
-                    </property>
-                    <property name="rules" stdset="0">
-                     <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                    <property name="varParameterNumber" stdset="0">
+                     <number>3975</number>
                     </property>
                     <property name="styleSet" stdset="0">
                      <string>dataField15</string>
@@ -2680,13 +3012,13 @@ border: none;</string>
                     <property name="minimumSize">
                      <size>
                       <width>0</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="maximumSize">
                      <size>
                       <width>16777215</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="focusPolicy">
@@ -2707,9 +3039,9 @@ border: none;</string>
                    </widget>
                   </item>
                   <item>
-                   <widget class="VCPSettingsLineEdit" name="rack_atc_user_3_3976">
+                   <widget class="VCPVarLineEdit" name="rack_atc_user_3_3976">
                     <property name="enabled">
-                     <bool>false</bool>
+                     <bool>true</bool>
                     </property>
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -2746,14 +3078,8 @@ border: none;</string>
                     <property name="placeholderText">
                      <string>0</string>
                     </property>
-                    <property name="textFormat" stdset="0">
-                     <string>{:.4f}</string>
-                    </property>
-                    <property name="settingName" stdset="0">
-                     <string>rack-atc-setup.user-3-param</string>
-                    </property>
-                    <property name="rules" stdset="0">
-                     <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                    <property name="varParameterNumber" stdset="0">
+                     <number>3976</number>
                     </property>
                     <property name="styleSet" stdset="0">
                      <string>dataField15</string>
@@ -2793,13 +3119,13 @@ border: none;</string>
                     <property name="minimumSize">
                      <size>
                       <width>0</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="maximumSize">
                      <size>
                       <width>16777215</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="focusPolicy">
@@ -2820,9 +3146,9 @@ border: none;</string>
                    </widget>
                   </item>
                   <item>
-                   <widget class="VCPSettingsLineEdit" name="rack_atc_user_4_3977">
+                   <widget class="VCPVarLineEdit" name="rack_atc_user_4_3977">
                     <property name="enabled">
-                     <bool>false</bool>
+                     <bool>true</bool>
                     </property>
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -2859,14 +3185,8 @@ border: none;</string>
                     <property name="placeholderText">
                      <string>0</string>
                     </property>
-                    <property name="textFormat" stdset="0">
-                     <string>{:.4f}</string>
-                    </property>
-                    <property name="settingName" stdset="0">
-                     <string>rack-atc-setup.user-4-param</string>
-                    </property>
-                    <property name="rules" stdset="0">
-                     <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                    <property name="varParameterNumber" stdset="0">
+                     <number>3977</number>
                     </property>
                     <property name="styleSet" stdset="0">
                      <string>dataField15</string>
@@ -2906,13 +3226,13 @@ border: none;</string>
                     <property name="minimumSize">
                      <size>
                       <width>0</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="maximumSize">
                      <size>
                       <width>16777215</width>
-                      <height>38</height>
+                      <height>31</height>
                      </size>
                     </property>
                     <property name="focusPolicy">
@@ -2933,9 +3253,9 @@ border: none;</string>
                    </widget>
                   </item>
                   <item>
-                   <widget class="VCPSettingsLineEdit" name="rack_atc_user_5_3978">
+                   <widget class="VCPVarLineEdit" name="rack_atc_user_5_3978">
                     <property name="enabled">
-                     <bool>false</bool>
+                     <bool>true</bool>
                     </property>
                     <property name="sizePolicy">
                      <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
@@ -2972,14 +3292,8 @@ border: none;</string>
                     <property name="placeholderText">
                      <string>0</string>
                     </property>
-                    <property name="textFormat" stdset="0">
-                     <string>{:.4f}</string>
-                    </property>
-                    <property name="settingName" stdset="0">
-                     <string>rack-atc-setup.user-5-param</string>
-                    </property>
-                    <property name="rules" stdset="0">
-                     <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                    <property name="varParameterNumber" stdset="0">
+                     <number>3978</number>
                     </property>
                     <property name="styleSet" stdset="0">
                      <string>dataField15</string>
@@ -2988,32 +3302,7 @@ border: none;</string>
                   </item>
                  </layout>
                 </item>
-                <item>
-                 <widget class="QWidget" name="rack_param_bottom_spacer_widget" native="true"/>
-                </item>
                </layout>
-              </widget>
-             </item>
-             <item>
-              <widget class="SubCallButton" name="rack_id_update_subcallbutton">
-               <property name="sizePolicy">
-                <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                 <horstretch>1</horstretch>
-                 <verstretch>0</verstretch>
-                </sizepolicy>
-               </property>
-               <property name="maximumSize">
-                <size>
-                 <width>16777215</width>
-                 <height>42</height>
-                </size>
-               </property>
-               <property name="text">
-                <string>UPDATE RACK ATC PARAMETERS</string>
-               </property>
-               <property name="filename" stdset="0">
-                <string>rack_id_calc.ngc</string>
-               </property>
               </widget>
              </item>
             </layout>
@@ -3104,10 +3393,7 @@ border: none;</string>
             <number>2</number>
            </property>
            <item row="1" column="0">
-            <widget class="VCPSettingsLineEdit" name="rack_safe_z_height_3982">
-             <property name="enabled">
-              <bool>false</bool>
-             </property>
+            <widget class="VCPVarLineEdit" name="rack_safe_z_height_3982">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                <horstretch>0</horstretch>
@@ -3135,14 +3421,8 @@ border: none;</string>
              <property name="placeholderText">
               <string>0</string>
              </property>
-             <property name="textFormat" stdset="0">
-              <string>{:.4f}</string>
-             </property>
-             <property name="settingName" stdset="0">
-              <string>rack-atc-setup.safe-z-height</string>
-             </property>
-             <property name="rules" stdset="0">
-              <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+             <property name="varParameterNumber" stdset="0">
+              <number>3982</number>
              </property>
              <property name="styleSet" stdset="0">
               <string>dataField17</string>
@@ -3270,10 +3550,7 @@ border: none;</string>
             </widget>
            </item>
            <item row="1" column="0">
-            <widget class="VCPSettingsLineEdit" name="rack_z_load_height_3981">
-             <property name="enabled">
-              <bool>false</bool>
-             </property>
+            <widget class="VCPVarLineEdit" name="rack_z_load_height_3981">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                <horstretch>0</horstretch>
@@ -3301,14 +3578,8 @@ border: none;</string>
              <property name="placeholderText">
               <string>0</string>
              </property>
-             <property name="textFormat" stdset="0">
-              <string>{:.4f}</string>
-             </property>
-             <property name="settingName" stdset="0">
-              <string>rack-atc-setup.z-load-height</string>
-             </property>
-             <property name="rules" stdset="0">
-              <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+             <property name="varParameterNumber" stdset="0">
+              <number>3981</number>
              </property>
              <property name="styleSet" stdset="0">
               <string>dataField17</string>
@@ -3502,10 +3773,7 @@ color: white;</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="VCPSettingsLineEdit" name="rack_pocket_1_x_3983">
-                   <property name="enabled">
-                    <bool>false</bool>
-                   </property>
+                  <widget class="VCPVarLineEdit" name="rack_pocket_1_x_3983">
                    <property name="sizePolicy">
                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                      <horstretch>0</horstretch>
@@ -3533,14 +3801,8 @@ color: white;</string>
                    <property name="placeholderText">
                     <string>0</string>
                    </property>
-                   <property name="textFormat" stdset="0">
-                    <string>{:.4f}</string>
-                   </property>
-                   <property name="settingName" stdset="0">
-                    <string>rack-atc-setup.pocket-1-x</string>
-                   </property>
-                   <property name="rules" stdset="0">
-                    <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                   <property name="varParameterNumber" stdset="0">
+                    <number>3983</number>
                    </property>
                    <property name="styleSet" stdset="0">
                     <string>dataField17</string>
@@ -3591,10 +3853,7 @@ color: white;</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="VCPSettingsLineEdit" name="rack_pocket_1_y_3984">
-                   <property name="enabled">
-                    <bool>false</bool>
-                   </property>
+                  <widget class="VCPVarLineEdit" name="rack_pocket_1_y_3984">
                    <property name="sizePolicy">
                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                      <horstretch>0</horstretch>
@@ -3622,14 +3881,8 @@ color: white;</string>
                    <property name="placeholderText">
                     <string>0</string>
                    </property>
-                   <property name="textFormat" stdset="0">
-                    <string>{:.4f}</string>
-                   </property>
-                   <property name="settingName" stdset="0">
-                    <string>rack-atc-setup.pocket-1-y</string>
-                   </property>
-                   <property name="rules" stdset="0">
-                    <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                   <property name="varParameterNumber" stdset="0">
+                    <number>3984</number>
                    </property>
                    <property name="styleSet" stdset="0">
                     <string>dataField17</string>
@@ -3715,10 +3968,7 @@ color: white;</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="VCPSettingsLineEdit" name="pocket_1_x_clearance_3987">
-                   <property name="enabled">
-                    <bool>false</bool>
-                   </property>
+                  <widget class="VCPVarLineEdit" name="pocket_1_x_clearance_3987">
                    <property name="sizePolicy">
                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                      <horstretch>0</horstretch>
@@ -3746,14 +3996,8 @@ color: white;</string>
                    <property name="placeholderText">
                     <string>0</string>
                    </property>
-                   <property name="textFormat" stdset="0">
-                    <string>{:.4f}</string>
-                   </property>
-                   <property name="settingName" stdset="0">
-                    <string>rack-atc-setup.pocket-1-x-clearance</string>
-                   </property>
-                   <property name="rules" stdset="0">
-                    <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                   <property name="varParameterNumber" stdset="0">
+                    <number>3987</number>
                    </property>
                    <property name="styleSet" stdset="0">
                     <string>dataField17</string>
@@ -3804,10 +4048,7 @@ color: white;</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="VCPSettingsLineEdit" name="pocket_1_y_clearance_3988">
-                   <property name="enabled">
-                    <bool>false</bool>
-                   </property>
+                  <widget class="VCPVarLineEdit" name="pocket_1_y_clearance_3988">
                    <property name="sizePolicy">
                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                      <horstretch>0</horstretch>
@@ -3835,14 +4076,8 @@ color: white;</string>
                    <property name="placeholderText">
                     <string>0</string>
                    </property>
-                   <property name="textFormat" stdset="0">
-                    <string>{:.4f}</string>
-                   </property>
-                   <property name="settingName" stdset="0">
-                    <string>rack-atc-setup.pocket-1-y-clearance</string>
-                   </property>
-                   <property name="rules" stdset="0">
-                    <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                   <property name="varParameterNumber" stdset="0">
+                    <number>3988</number>
                    </property>
                    <property name="styleSet" stdset="0">
                     <string>dataField17</string>
@@ -3928,10 +4163,7 @@ color: white;</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="VCPSettingsLineEdit" name="rack_pocket_2_x_3985">
-                   <property name="enabled">
-                    <bool>false</bool>
-                   </property>
+                  <widget class="VCPVarLineEdit" name="rack_pocket_2_x_3985">
                    <property name="sizePolicy">
                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                      <horstretch>0</horstretch>
@@ -3959,14 +4191,8 @@ color: white;</string>
                    <property name="placeholderText">
                     <string>0</string>
                    </property>
-                   <property name="textFormat" stdset="0">
-                    <string>{:.4f}</string>
-                   </property>
-                   <property name="settingName" stdset="0">
-                    <string>rack-atc-setup.pocket-2-x</string>
-                   </property>
-                   <property name="rules" stdset="0">
-                    <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                   <property name="varParameterNumber" stdset="0">
+                    <number>3985</number>
                    </property>
                    <property name="styleSet" stdset="0">
                     <string>dataField17</string>
@@ -4017,10 +4243,7 @@ color: white;</string>
                   </widget>
                  </item>
                  <item>
-                  <widget class="VCPSettingsLineEdit" name="rack_pocket_2_y_3986">
-                   <property name="enabled">
-                    <bool>false</bool>
-                   </property>
+                  <widget class="VCPVarLineEdit" name="rack_pocket_2_y_3986">
                    <property name="sizePolicy">
                     <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                      <horstretch>0</horstretch>
@@ -4048,14 +4271,8 @@ color: white;</string>
                    <property name="placeholderText">
                     <string>0</string>
                    </property>
-                   <property name="textFormat" stdset="0">
-                    <string>{:.4f}</string>
-                   </property>
-                   <property name="settingName" stdset="0">
-                    <string>rack-atc-setup.pocket-2-y</string>
-                   </property>
-                   <property name="rules" stdset="0">
-                    <string>[{&quot;name&quot;: &quot;enable&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;True if ch[0] else False&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:all_axes_homed&quot;, &quot;trigger&quot;: true}]}]</string>
+                   <property name="varParameterNumber" stdset="0">
+                    <number>3986</number>
                    </property>
                    <property name="styleSet" stdset="0">
                     <string>dataField17</string>
@@ -4232,6 +4449,11 @@ color: white;</string>
    <header>qtpyvcp.widgets.button_widgets.mdi_button</header>
   </customwidget>
   <customwidget>
+   <class>VCPVarPushButton</class>
+   <extends>QPushButton</extends>
+   <header>qtpyvcp.widgets.button_widgets.vcpvar_button</header>
+  </customwidget>
+  <customwidget>
    <class>StatusLabel</class>
    <extends>QLabel</extends>
    <header>qtpyvcp.widgets.display_widgets.status_label</header>
@@ -4247,6 +4469,11 @@ color: white;</string>
    <header>qtpyvcp.widgets.input_widgets.mdientry_widget</header>
   </customwidget>
   <customwidget>
+   <class>VCPVarLineEdit</class>
+   <extends>VCPLineEdit</extends>
+   <header>qtpyvcp.widgets.input_widgets.var_line_edit</header>
+  </customwidget>
+  <customwidget>
    <class>VCPSettingsLineEdit</class>
    <extends>QLineEdit</extends>
    <header>qtpyvcp.widgets.input_widgets.setting_slider</header>
@@ -4254,7 +4481,7 @@ color: white;</string>
   <customwidget>
    <class>RackATC</class>
    <extends>QWidget</extends>
-   <header>widgets.rack_atc_widget.rack_atc</header>
+   <header>widgets</header>
   </customwidget>
  </customwidgets>
  <resources>
@@ -4292,150 +4519,6 @@ color: white;</string>
     <hint type="destinationlabel">
      <x>1447</x>
      <y>141</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>rack_pocket_1_x_3983</sender>
-   <signal>editingFinished()</signal>
-   <receiver>rack_id_update_subcallbutton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>1000</x>
-     <y>256</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>361</x>
-     <y>636</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>rack_pocket_1_y_3984</sender>
-   <signal>editingFinished()</signal>
-   <receiver>rack_id_update_subcallbutton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>1000</x>
-     <y>298</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>339</x>
-     <y>636</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>rack_safe_z_height_3982</sender>
-   <signal>editingFinished()</signal>
-   <receiver>rack_id_update_subcallbutton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>503</x>
-     <y>297</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>307</x>
-     <y>636</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>rack_z_load_height_3981</sender>
-   <signal>editingFinished()</signal>
-   <receiver>rack_id_update_subcallbutton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>789</x>
-     <y>477</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>361</x>
-     <y>636</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>pocket_1_x_clearance_3987</sender>
-   <signal>editingFinished()</signal>
-   <receiver>rack_id_update_subcallbutton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>1272</x>
-     <y>321</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>361</x>
-     <y>636</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>pocket_1_y_clearance_3988</sender>
-   <signal>editingFinished()</signal>
-   <receiver>rack_id_update_subcallbutton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>1272</x>
-     <y>363</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>361</x>
-     <y>636</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>rack_pocket_2_x_3985</sender>
-   <signal>editingFinished()</signal>
-   <receiver>rack_id_update_subcallbutton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>1486</x>
-     <y>256</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>361</x>
-     <y>636</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>rack_pocket_2_y_3986</sender>
-   <signal>editingFinished()</signal>
-   <receiver>rack_id_update_subcallbutton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>1486</x>
-     <y>298</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>357</x>
-     <y>636</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>rack_traverse_speed_3980</sender>
-   <signal>editingFinished()</signal>
-   <receiver>rack_id_update_subcallbutton</receiver>
-   <slot>click()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>259</x>
-     <y>158</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>241</x>
-     <y>636</y>
     </hint>
    </hints>
   </connection>

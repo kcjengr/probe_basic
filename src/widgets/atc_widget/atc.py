@@ -1,7 +1,5 @@
 import os
 
-import linuxcnc
-
 # Workaround for nvidia proprietary drivers
 import ctypes
 import ctypes.util
@@ -22,7 +20,6 @@ TOOLTABLE = getPlugin('tooltable')
 GCODE_PROPERTIES = getPlugin('gcode_properties')
 IN_DESIGNER = os.getenv('DESIGNER', False)
 WIDGET_PATH = os.path.dirname(os.path.abspath(__file__))
-INIFILE = linuxcnc.ini(os.getenv("INI_FILE_NAME"))
 
 
 class DynATC(QWidget):
@@ -34,6 +31,7 @@ class DynATC(QWidget):
     """
 
     atcInitSig  = Signal(int, int,   arguments=['pockets', 'step_duration'])
+    stepTimeSig = Signal(int,        arguments=['step_duration'])
     resizeSig   = Signal(int, int,   arguments=['width', 'height'])
     rotateSig   = Signal(int, int,   arguments=['steps', 'direction'])
     showToolSig = Signal(float, float, arguments=['pocket', 'tool_num'])
@@ -50,8 +48,8 @@ class DynATC(QWidget):
         self.pocket = 1
         self.home = 0
         self.homing = 0
-        self.pocket_slots = int(INIFILE.find("ATC", "POCKETS") or 12)
-        self.rotaion_duration = int(INIFILE.find("ATC", "STEP_TIME") or 1000)
+        self.pocket_slots = self._read_pocket_count()
+        self.rotaion_duration = self._read_step_time()
 
         self.tool_table = None
         self.status_tool_table = None
@@ -66,6 +64,7 @@ class DynATC(QWidget):
         if not IN_DESIGNER:
             self._setup_view()
             self._connect_required_tool_signals()
+            self._watch_parameters()
 
     def _setup_view(self):
         qml_path = os.path.join(WIDGET_PATH, "atc.qml")
@@ -102,6 +101,95 @@ class DynATC(QWidget):
         for pocket in range(1, self.pocket_slots + 1):
             self.hideToolSig.emit(pocket)
             self.highlightPocketSig.emit(pocket, False)
+
+    # The carousel's setup values live in LinuxCNC parameters that the fields
+    # on the ATC setup page read and write. Taking them from the var file
+    # rather than the INI keeps the carousel drawing, the setup fields and
+    # the tool change macros on one value.
+    POCKET_COUNT_PARAM = 3973
+    STEP_TIME_PARAM = 3971
+
+    # The platter is drawn for any count; beyond this the pockets are too
+    # small to read and a value this large is a typo, not a carousel.
+    MAX_POCKET_COUNT = 60
+
+    # Animation time for one pocket step when #3971 is unset. This only
+    # paces the graphic, so unlike the pocket count it can have a default.
+    DEFAULT_STEP_TIME = 1000
+
+    def _read_step_time(self):
+        """Milliseconds per pocket step from #3971, DEFAULT_STEP_TIME if unset."""
+        var_manager = getPlugin('var_file_manager')
+        value = var_manager.get_parameter_value(self.STEP_TIME_PARAM) \
+            if var_manager is not None else None
+
+        step_time = int(value or 0)
+        if step_time <= 0:
+            LOG.info("ATC: parameter #%s (carousel step time) is not set, "
+                     "using %s ms", self.STEP_TIME_PARAM, self.DEFAULT_STEP_TIME)
+            return self.DEFAULT_STEP_TIME
+
+        return step_time
+
+    def _read_pocket_count(self):
+        """Pocket count from #3973, or 0 when it is unset or unsupported.
+
+        No count is assumed: a carousel drawn with the wrong number of
+        pockets looks right and sends tools to the wrong place, so a bad
+        value draws nothing and says what to fix instead.
+        """
+        var_manager = getPlugin('var_file_manager')
+        value = var_manager.get_parameter_value(self.POCKET_COUNT_PARAM) \
+            if var_manager is not None else None
+
+        count = int(value or 0)
+        if count <= 0:
+            LOG.error("ATC: parameter #%s (carousel pocket count) is not set. "
+                      "Set the pocket count on the ATC setup page.",
+                      self.POCKET_COUNT_PARAM)
+            return 0
+
+        if count > self.MAX_POCKET_COUNT:
+            LOG.error("ATC: carousel pocket count %s is more than the %s the "
+                      "carousel can draw. Set the pocket count on the ATC "
+                      "setup page.", count, self.MAX_POCKET_COUNT)
+            return 0
+
+        return count
+
+    def _watch_parameters(self):
+        """Follow the setup values when they change in the var file."""
+        var_manager = getPlugin('var_file_manager')
+        if var_manager is None:
+            LOG.warning("ATC: var_file_manager plugin not available, the "
+                        "carousel will not follow setup page changes")
+            return
+        var_manager.register_widget(self, self.POCKET_COUNT_PARAM)
+        var_manager.register_widget(self, self.STEP_TIME_PARAM)
+
+    def _on_parameter_changed(self, param_number, new_value):
+        """Called by var_file_manager when a registered parameter changes."""
+        if param_number == self.STEP_TIME_PARAM:
+            step_time = self._read_step_time()
+            if step_time != self.rotaion_duration:
+                self.rotaion_duration = step_time
+                self.stepTimeSig.emit(step_time)
+            return
+
+        if param_number != self.POCKET_COUNT_PARAM:
+            return
+
+        count = self._read_pocket_count()
+        if count == self.pocket_slots:
+            return
+
+        LOG.debug("ATC: pocket count changed to %s, rebuilding the carousel",
+                  count)
+        self.pocket_slots = count
+        self.pockets.clear()
+        self._rendered_tools.clear()
+        self._init_qml_state()
+        self.load_tools()
 
     def _connect_required_tool_signals(self):
         """Wire program tool updates to pocket highlight updates."""

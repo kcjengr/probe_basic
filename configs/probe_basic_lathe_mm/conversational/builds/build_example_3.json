@@ -1,0 +1,1201 @@
+{
+  "version": 1,
+  "stock": {
+    "units": "MM",
+    "od": 50.0,
+    "id": 0.0,
+    "length": 50.0
+  },
+  "operations": {
+    "drill_001": {
+      "id": "drill_001",
+      "type": "drill",
+      "name": "Drill",
+      "enabled": true,
+      "params": {
+        "z_start": 0.0,
+        "z_end": -20.0,
+        "tool_clearance": 1.0,
+        "retract_dist": 0.1,
+        "full_retract": false,
+        "true_bore_depth": true,
+        "peck_depth": 0.2,
+        "bottom_dwell": 0.5,
+        "wcs": "1",
+        "tool_number": 25,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "feedrate": 0.05715,
+        "retract_feed": 0.1524,
+        "rpm": 1200,
+        "drill_diameter": 14.5
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              0.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              0.0,
+              -23.00304832720494,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              7.25,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              7.25,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              0.0,
+              -23.00304832720494,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "z_end_drill",
+              "description": "Drill Depth",
+              "tab": "drill_tab",
+              "widget_name": "z_end_drill"
+            },
+            "2": {
+              "parameter": "tool_drill",
+              "description": "Drill Tool",
+              "tab": "drill_tab",
+              "widget_name": "tool_drill"
+            }
+          },
+          "operation_type": "drill"
+        }
+      }
+    },
+    "id_turning_001": {
+      "id": "id_turning_001",
+      "type": "id_turning",
+      "name": "ID Turning",
+      "enabled": true,
+      "params": {
+        "x_min_position": 14.5,
+        "x_max_position": 18.0,
+        "z_start_position": 0.0,
+        "z_end_position": -20.0,
+        "corner_radius": 0.5,
+        "taper_angle_from_z_axis_degrees": 0.0,
+        "finish_step_depth": 0.28,
+        "rough_step_depth": 0.8,
+        "wcs": "1",
+        "tool_number": 17,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "finish_feedrate": 0.0381,
+        "rough_feedrate": 0.10668,
+        "spindle_mode": "CSS",
+        "constant_rpm": 1200,
+        "max_rpm_limit": 1200,
+        "rough_surface_speed": 218,
+        "finish_surface_speed": 256,
+        "rough_tool_number": 17,
+        "z_safe_clearance": 1.0,
+        "x_safe_retract": 0.25
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              0.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              0.0,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              8.5,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              9.0,
+              -19.5,
+              8.5,
+              -19.5,
+              0.5
+            ],
+            [
+              "line",
+              9.0,
+              0.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              9.0,
+              -0.005,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.0,
+              -19.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              8.5,
+              -20.0,
+              8.5,
+              -19.5,
+              0.5
+            ],
+            [
+              "line",
+              0.005,
+              -20.0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "x_end_diam_turn_id",
+              "description": "Bore Diameter",
+              "tab": "id_turning_tab",
+              "widget_name": "x_end_diam_turn_id"
+            },
+            "2": {
+              "parameter": "corner_radius_turn_id",
+              "description": "Corner Radius",
+              "tab": "id_turning_tab",
+              "widget_name": "corner_radius_turn_id"
+            },
+            "3": {
+              "parameter": "z_end_turn_id",
+              "description": "End Position (Feedout)",
+              "tab": "id_turning_tab",
+              "widget_name": "z_end_turn_id"
+            }
+          },
+          "operation_type": "id_turning",
+          "coordinate_system": "id_axial",
+          "geometry_type": "2a_corner"
+        }
+      }
+    },
+    "chamfer_001": {
+      "id": "chamfer_001",
+      "type": "chamfer",
+      "name": "Chamfer",
+      "enabled": true,
+      "params": {
+        "x_diam": 18.0,
+        "z_face": 0.0,
+        "stock_od": 50.0,
+        "z_safe_clearance": 1.0,
+        "x_safe_retract": 0.01,
+        "ext_front": 0.0,
+        "int_front": 2.0,
+        "ext_back": 0.0,
+        "width": 2.0,
+        "ext_front_btn": false,
+        "int_front_btn": true,
+        "ext_back_btn": false,
+        "rough_step_depth": 0.50292,
+        "finish_step_depth": 0.28,
+        "wcs": "1",
+        "tool_number": 18,
+        "rough_tool_number": 18,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "rough_feedrate": 0.10668,
+        "finish_feedrate": 0.0381,
+        "spindle_mode": "CSS",
+        "constant_rpm": 1200,
+        "max_rpm_limit": 1200,
+        "rough_surface_speed": 218,
+        "finish_surface_speed": 256
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": []
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              11.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.0,
+              -2.0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "int_front",
+              "description": "INT FRONT Chamfer",
+              "tab": "chamfer_tab",
+              "widget_name": "chamfer_width"
+            }
+          },
+          "operation_type": "chamfer"
+        },
+        "id_removal": {
+          "geometry_table": [
+            [
+              "line",
+              9.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.0,
+              -2.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              11.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.0,
+              0.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "grooving_id_001": {
+      "id": "grooving_id_001",
+      "type": "grooving_id",
+      "name": "Grooving ID",
+      "enabled": true,
+      "params": {
+        "x_start_diam": 18.0,
+        "x_end_diam": 22.0,
+        "z_start": -8.0,
+        "z_width_groove": 5.0,
+        "z_end": -13.0,
+        "x_safe_retract": 0.25,
+        "clearance": 1.0,
+        "tool_width": 0.999998,
+        "peck_dist": 0.0,
+        "retract": 0.0,
+        "edgebreak": 0.5,
+        "corner_radius": 0.5,
+        "rough_step_depth": 0.50292,
+        "finish_step_depth": 0.28,
+        "wcs": "1",
+        "tool_number": 15,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "rough_feedrate": 0.10668,
+        "finish_feedrate": 0.0381,
+        "spindle_mode": "CSS",
+        "constant_rpm": 1200,
+        "max_rpm_limit": 1200,
+        "rough_surface_speed": 218,
+        "finish_surface_speed": 256,
+        "operation_type": "grooving_id",
+        "rough_tool_number": 15,
+        "rough_tool_width": 0.999998,
+        "tool_orientation": 2
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              9.0,
+              -7.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5,
+              -8.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.5,
+              -8.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              11.0,
+              -8.5,
+              10.5,
+              -8.5,
+              0.5
+            ],
+            [
+              "line",
+              11.0,
+              -12.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              10.5,
+              -13.0,
+              10.5,
+              -12.5,
+              0.5
+            ],
+            [
+              "line",
+              9.5,
+              -13.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.0,
+              -13.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.0,
+              -7.5,
+              0,
+              0,
+              0
+            ]
+          ],
+          "warnings": [],
+          "finish_step_effective": 0.28,
+          "operation_type": "grooving_id"
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              9.0,
+              -7.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.5,
+              -8.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              10.5,
+              -8.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              11.0,
+              -8.5,
+              10.5,
+              -8.5,
+              0.5
+            ],
+            [
+              "line",
+              11.0,
+              -12.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              10.5,
+              -13.0,
+              10.5,
+              -12.5,
+              0.5
+            ],
+            [
+              "line",
+              9.5,
+              -13.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.0,
+              -13.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              9.0,
+              -7.5,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "edgebreak_groove_id",
+              "description": "Groove Edge Break (Start)",
+              "tab": "groove_id",
+              "widget_name": "edgebreak_groove_id"
+            },
+            "2": {
+              "parameter": "z_start_groove_id",
+              "description": "Groove Start Z",
+              "tab": "groove_id",
+              "widget_name": "z_start_groove_id"
+            },
+            "3": {
+              "parameter": "corner_radius_groove_id",
+              "description": "Groove Corner Radius (Start)",
+              "tab": "groove_id",
+              "widget_name": "corner_radius_groove_id"
+            },
+            "4": {
+              "parameter": "x_end_diam_groove_id",
+              "description": "Groove Depth Diameter",
+              "tab": "groove_id",
+              "widget_name": "x_end_diam_groove_id"
+            },
+            "5": {
+              "parameter": "corner_radius_groove_id",
+              "description": "Groove Corner Radius (End)",
+              "tab": "groove_id",
+              "widget_name": "corner_radius_groove_id"
+            },
+            "6": {
+              "parameter": "z_width_groove_id",
+              "description": "Groove Width",
+              "tab": "groove_id",
+              "widget_name": "z_width_groove_id"
+            },
+            "7": {
+              "parameter": "edgebreak_groove_id",
+              "description": "Groove Edge Break (End)",
+              "tab": "groove_id",
+              "widget_name": "edgebreak_groove_id"
+            }
+          },
+          "operation_type": "grooving_id",
+          "coordinate_system": "id_radial",
+          "geometry_type": "1r_straight",
+          "warnings": []
+        }
+      }
+    },
+    "od_turning_001": {
+      "id": "od_turning_001",
+      "type": "od_turning",
+      "name": "OD Turning",
+      "enabled": true,
+      "params": {
+        "x_max_position": 50.0,
+        "x_min_position": 40.0,
+        "z_start_position": 0.0,
+        "z_end_position": -20.0,
+        "corner_radius": 1.5,
+        "taper_angle_from_z_axis_degrees": 0.0,
+        "finish_step_depth": 0.28,
+        "rough_step_depth": 0.95,
+        "wcs": "1",
+        "tool_number": 4,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "finish_feedrate": 0.0381,
+        "rough_feedrate": 0.10668,
+        "spindle_mode": "CSS",
+        "constant_rpm": 1200,
+        "max_rpm_limit": 1200,
+        "rough_surface_speed": 218,
+        "finish_surface_speed": 256,
+        "rough_tool_number": 1,
+        "safety_clearance": 1.0
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              25.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              25.0,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              21.5,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              20.0,
+              -18.5,
+              21.5,
+              -18.5,
+              1.5
+            ],
+            [
+              "line",
+              20.0,
+              0.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              20.0,
+              -0.005,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              20.0,
+              -18.5,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              21.5,
+              -20.0,
+              21.5,
+              -18.5,
+              1.5
+            ],
+            [
+              "line",
+              24.992,
+              -20.0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "x_end_diam_turn_od",
+              "description": "Finish Diameter",
+              "tab": "od_turning_tab",
+              "widget_name": "x_end_diam_turn_od"
+            },
+            "2": {
+              "parameter": "corner_radius_turn_od",
+              "description": "Corner Radius",
+              "tab": "od_turning_tab",
+              "widget_name": "corner_radius_turn_od"
+            },
+            "3": {
+              "parameter": "z_end_turn_od",
+              "description": "End Position",
+              "tab": "od_turning_tab",
+              "widget_name": "z_end_turn_od"
+            }
+          },
+          "operation_type": "od_turning",
+          "coordinate_system": "od_axial",
+          "geometry_type": "2a_corner"
+        }
+      }
+    },
+    "radius_001": {
+      "id": "radius_001",
+      "type": "radius",
+      "name": "Radius",
+      "enabled": true,
+      "params": {
+        "x_diam": 50.0,
+        "z_face": -20.0,
+        "stock_od": 50.0,
+        "z_safe_clearance": 1.0,
+        "x_safe_retract": 0.01,
+        "ext_front": 2.0,
+        "int_front": 0.0,
+        "ext_back": 0.0,
+        "radius": 2.0,
+        "ext_front_btn": true,
+        "int_front_btn": false,
+        "ext_back_btn": false,
+        "rough_step_depth": 0.95,
+        "finish_step_depth": 0.28,
+        "wcs": "1",
+        "tool_number": 4,
+        "rough_tool_number": 1,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "rough_feedrate": 0.10668,
+        "finish_feedrate": 0.0381,
+        "spindle_mode": "CSS",
+        "constant_rpm": 1200,
+        "max_rpm_limit": 1200,
+        "rough_surface_speed": 218,
+        "finish_surface_speed": 256
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              25.0,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              23.0,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              25.0,
+              -22.0,
+              23.0,
+              -22.0,
+              2.0
+            ],
+            [
+              "line",
+              25.0,
+              -20.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              23.0,
+              -20.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              25.0,
+              -22.0,
+              23.0,
+              -22.0,
+              2.0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "ext_front",
+              "description": "EXT FRONT Radius",
+              "tab": "radius_tab",
+              "widget_name": "radius_width"
+            }
+          },
+          "operation_type": "radius"
+        }
+      }
+    },
+    "chamfer_002": {
+      "id": "chamfer_002",
+      "type": "chamfer",
+      "name": "Chamfer",
+      "enabled": true,
+      "params": {
+        "x_diam": 40.0,
+        "z_face": 0.0,
+        "stock_od": 50.0,
+        "z_safe_clearance": 1.0,
+        "x_safe_retract": 0.25,
+        "ext_front": 2.0,
+        "int_front": 0.0,
+        "ext_back": 0.0,
+        "width": 2.0,
+        "ext_front_btn": true,
+        "int_front_btn": false,
+        "ext_back_btn": false,
+        "rough_step_depth": 0.95,
+        "finish_step_depth": 0.28,
+        "wcs": "1",
+        "tool_number": 4,
+        "rough_tool_number": 1,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "rough_feedrate": 0.10668,
+        "finish_feedrate": 0.0381,
+        "spindle_mode": "CSS",
+        "constant_rpm": 1200,
+        "max_rpm_limit": 1200,
+        "rough_surface_speed": 218,
+        "finish_surface_speed": 256
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              20.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              18.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              20.0,
+              -2.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              20.0,
+              0.0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              18.0,
+              0.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              20.0,
+              -2.0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "ext_front",
+              "description": "EXT FRONT Chamfer",
+              "tab": "chamfer_tab",
+              "widget_name": "chamfer_width"
+            }
+          },
+          "operation_type": "chamfer"
+        }
+      }
+    },
+    "grooving_od_001": {
+      "id": "grooving_od_001",
+      "type": "grooving_od",
+      "name": "Grooving OD",
+      "enabled": true,
+      "params": {
+        "x_start_diam": 50.0,
+        "x_end_diam": 40.0,
+        "z_start": -30.0,
+        "z_width_groove": 5.0,
+        "z_end": -35.0,
+        "x_safe_retract": null,
+        "clearance": 0.5,
+        "tool_width": 2.0,
+        "peck_dist": 0.0,
+        "retract": 0.0,
+        "edgebreak": 1.0,
+        "corner_radius": 1.0,
+        "rough_step_depth": 0.95,
+        "finish_step_depth": 0.28,
+        "wcs": "1",
+        "tool_number": 11,
+        "units_mode": "MM",
+        "coolant_mode": "FLOOD",
+        "feed_mode": "F/REV",
+        "rough_feedrate": 0.085,
+        "finish_feedrate": 0.0381,
+        "spindle_mode": "CSS",
+        "constant_rpm": 1200,
+        "max_rpm_limit": 1200,
+        "rough_surface_speed": 218,
+        "finish_surface_speed": 256,
+        "operation_type": "grooving_od",
+        "rough_tool_number": 11,
+        "rough_tool_width": 2.0,
+        "tool_orientation": 2
+      },
+      "preview_snapshot": {
+        "snapshot_version": 2,
+        "removal": {
+          "geometry_table": [
+            [
+              "line",
+              25.0,
+              -29.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              24.0,
+              -30.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              21.0,
+              -30.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              20.0,
+              -31.0,
+              21.0,
+              -31.0,
+              1.0
+            ],
+            [
+              "line",
+              20.0,
+              -34.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              21.0,
+              -35.0,
+              21.0,
+              -34.0,
+              1.0
+            ],
+            [
+              "line",
+              24.0,
+              -35.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              25.0,
+              -36.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              25.0,
+              -29.0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "warnings": [],
+          "finish_step_effective": 0.28,
+          "operation_type": "grooving_od"
+        },
+        "finish_boundary": {
+          "finish_boundary_table": [
+            [
+              "line",
+              25.0,
+              -29.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              24.0,
+              -30.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              21.0,
+              -30.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              20.0,
+              -31.0,
+              21.0,
+              -31.0,
+              1.0
+            ],
+            [
+              "line",
+              20.0,
+              -34.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "arc",
+              21.0,
+              -35.0,
+              21.0,
+              -34.0,
+              1.0
+            ],
+            [
+              "line",
+              24.0,
+              -35.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              25.0,
+              -36.0,
+              0,
+              0,
+              0
+            ],
+            [
+              "line",
+              25.0,
+              -29.0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "parameter_map": {
+            "1": {
+              "parameter": "edgebreak_groove_od",
+              "description": "Groove Edge Break (Start)",
+              "tab": "groove_od",
+              "widget_name": "edgebreak_groove_od"
+            },
+            "2": {
+              "parameter": "z_start_groove_od",
+              "description": "Groove Start Z",
+              "tab": "groove_od",
+              "widget_name": "z_start_groove_od"
+            },
+            "3": {
+              "parameter": "corner_radius_groove_od",
+              "description": "Groove Corner Radius (Start)",
+              "tab": "groove_od",
+              "widget_name": "corner_radius_groove_od"
+            },
+            "4": {
+              "parameter": "x_end_diam_groove_od",
+              "description": "Groove Depth Diameter",
+              "tab": "groove_od",
+              "widget_name": "x_end_diam_groove_od"
+            },
+            "5": {
+              "parameter": "corner_radius_groove_od",
+              "description": "Groove Corner Radius (End)",
+              "tab": "groove_od",
+              "widget_name": "corner_radius_groove_od"
+            },
+            "6": {
+              "parameter": "z_width_groove_od",
+              "description": "Groove Width",
+              "tab": "groove_od",
+              "widget_name": "z_width_groove_od"
+            },
+            "7": {
+              "parameter": "edgebreak_groove_od",
+              "description": "Groove Edge Break (End)",
+              "tab": "groove_od",
+              "widget_name": "edgebreak_groove_od"
+            }
+          },
+          "operation_type": "grooving_od",
+          "coordinate_system": "od_radial",
+          "geometry_type": "1r_straight",
+          "warnings": []
+        }
+      }
+    }
+  },
+  "operation_order": [
+    "drill_001",
+    "id_turning_001",
+    "chamfer_001",
+    "grooving_id_001",
+    "od_turning_001",
+    "radius_001",
+    "chamfer_002",
+    "grooving_od_001"
+  ]
+}

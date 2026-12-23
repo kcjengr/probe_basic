@@ -1,0 +1,202 @@
+(author: Chris P)
+(version: 0.2)
+(date: 09/22/26)
+
+o<toolchange> sub
+
+; Parameter #3989 is used to track if the rack is homed (M13) (volatile)
+; Parameter #3990 is used to track the current tool pocket (persistently)
+; Parameter #3991 is used to track the current tool loaded it in the spindle (persistently)
+; Parameters #4001 to #4024 are used to track which tool is in which pocket (persistently)
+; Parameter #4000 is not populated just used in the maths to calculate the above numbers
+; #<atc_z_tool_change_height> The Z height your spindle needs to be at to clamp/unclamp a tool from the ATC platter (set on the ATC setup page, parameter #3981)
+; #<atc_z_tool_clearance_height> The Z clearance height in machine coordinates that your spindle needs to be at to clear the tools during rack rotation (set on the ATC setup page, parameter #3982)
+
+(PRINT, o<toolchange> selected_tool: #<selected_tool>, tool_in_spindle: #<tool_in_spindle>, selected_pocket: #<selected_pocket>, current_pocket: #<current_pocket>, task: #<_task>)
+
+o100 if [#<_task> EQ 0]
+    (DEBUG, Task is null)
+    o<toolchange> return [999]
+o100 endif (this code eliminates tool missing error on load for multiple use tools)
+
+#<number_of_pockets> = #3973
+#<atc_z_tool_change_height> = #3981
+#<atc_z_tool_clearance_height> = #3982
+
+; both heights read 0 until they are entered, which would release the tool at Z0
+o990 if [#<atc_z_tool_change_height> GE #<atc_z_tool_clearance_height>]
+    (ABORT, ATC load height must be below the safe Z height, set both on the ATC setup page)
+o990 endif
+
+; manual tool change position, set on the ATC setup page. #3992 turns it on: most machines are
+; already left somewhere sensible for a hand swap, so this ships off. With it on the head moves
+; to #3993, #3994 and #3995, the X, Y and Z machine coordinates, before the manual tool change
+; dialog appears, so the spindle comes to the operator instead of staying wherever the change
+; interrupted it. All three are ordinary machine coordinates and 0 means the zero position, not
+; "unset", so set all three. Z is moved last, after the head has traversed at clearance height.
+#<manual_change_enable> = #3992
+#<manual_change_x> = #3993
+#<manual_change_y> = #3994
+#<manual_change_z> = #3995
+
+; a tool whose ATC column is unchecked (database atc = 0) is manual only: it does not fit in
+; the rack and is always swapped by hand via the manual tool change dialog. The per tool flags
+; come from change_prolog (#<spindle_tool_atc> / #<selected_tool_atc>); guard with EXISTS so an
+; older stdglue that does not pass them defaults to storable instead of erroring mid change
+#<spindle_tool_manual> = 0
+#<selected_tool_manual> = 0
+o132 if [EXISTS[#<spindle_tool_atc>]]
+    o133 if [[#<tool_in_spindle> GT 0] AND [#<spindle_tool_atc> EQ 0]]
+        #<spindle_tool_manual> = 1
+    o133 endif
+o132 endif
+o134 if [EXISTS[#<selected_tool_atc>]]
+    o135 if [[#<selected_tool> GT 0] AND [#<selected_tool_atc> EQ 0]]
+        #<selected_tool_manual> = 1
+    o135 endif
+o134 endif
+
+; assign the variables passed by M6 change_prolog to some parameters
+#100 = #<selected_tool>
+#110 = #<tool_in_spindle>
+#120 = #<selected_pocket>
+#121 = #<current_pocket>
+
+o110 if [#<selected_tool> EQ #<tool_in_spindle>] ; checks if tool in the spindle is same as requested
+    (PRINT, Requested tool already in spindle)
+    (PRINT, o<toolchange> endsub)
+    o<toolchange> endsub [1]
+    M2
+o110 endif
+
+o120 if [#3991 NE #<tool_in_spindle>]
+    (PRINT, o<toolchange> tool_in_spindle does not match 3991)
+o120 endif
+
+#<next_pocket> = 0 ; assigns 0 to the next pocket for a later check if the tool is found in the rack
+#<open_pocket> = 0
+#130 = #<number_of_pockets> ; assign test parameter the number of pockets in the rack
+
+o130 do
+    o161 if [#[4000 + #130] EQ #<selected_tool>] ; checks all pockets to see if it contains tool number requested as the new tool
+        #<next_pocket> = #130 ; if tool is found in pocket, assigns the next pocket
+    o161 endif
+    o162 if [#[4000 + #130] EQ 0] ; checks if the pocket is empty, last pocket checked will be the lowest empty pocket number, for putting tool in spindle away.
+        #<open_pocket> = #130
+    o162 endif
+    #130 = [#130 - 1]
+o130 while [#130 GT 0]
+
+o140 if [[#<next_pocket> EQ 0] AND [#<selected_tool> GT 0]] ; if tool is not found it will be hand loaded further down
+    (PRINT, Tool T%d#<selected_tool> not found in rack, manual load required)
+o140 endif
+
+; now we know which pocket the next tool is sitting in
+; we need to know if we need to put a tool away
+; or if there is not tool in the spindle
+
+o150 if [#<tool_in_spindle> GT 0] ; checks if there is a valid tool in the spindle
+    o151 if [[#<spindle_tool_manual> EQ 1] OR [#<open_pocket> EQ 0]] ; manual only tools and a full rack must be removed by hand
+        o152 if [#<spindle_tool_manual> EQ 1]
+            (PRINT, Tool T%d#<tool_in_spindle> is a manual only tool, manual removal required)
+        o152 else
+            (PRINT, Rack is full, manual removal of tool T%d#<tool_in_spindle> required)
+        o152 endif
+        M5 M9
+        G90
+        G0 G53 Z#<atc_z_tool_clearance_height> ; move z to clear height
+        M25 ; make sure the drawbar is clamped
+        o153 if [#<manual_change_enable> GT 0]
+            G0 G53 X#<manual_change_x> Y#<manual_change_y> ; move the head to the manual tool change position
+            G0 G53 Z#<manual_change_z> ; then down to the manual tool change height
+        o153 endif
+        T#<tool_in_spindle> ; prepare the tool being removed so the manual tool change dialog names it and shows the remove prompt
+        (PRINT, Remove tool T%d#<tool_in_spindle> from the spindle, then press resume on the dialog)
+        ; an aborted change can leave the request and its confirmation on, and this change would then
+        ; pass with nobody at the machine: clear both, with time for the dialog to close
+        M65 P5
+        G4 P0.5
+        M66 P6 L4 Q2
+        o991 if [#5399 LT 0]
+            (abort, Manual tool change dialog did not reset)
+        o991 endif
+        M64 P5 ; show the manual tool change dialog
+        M66 P6 L3 Q3600 ; wait up to 1 hour for the operator to confirm the change
+        o154 if [#5399 LT 0]
+            M65 P5 ; put the dialog away
+            (abort, Manual tool change timed out)
+        o154 endif
+        M65 P5 ; put the dialog away
+        M66 P6 L4 Q2 ; wait for the dialog confirmation to reset before continuing
+        o155 if [#5399 LT 0]
+            (abort, Manual tool change dialog did not reset)
+        o155 endif
+        M61 Q0
+        G49
+        #3991 = 0 ; empty tool in the spindle
+    o151 else
+        o<m21> call [#<open_pocket>]; puts the tool in spindle away into the open pocket
+        (DEBUG, EVAL[vcp.getWidget{"rackatc"}.store_tool{#<open_pocket>, #<tool_in_spindle>}])
+        #140 = #<open_pocket>
+        #[4000 + #140] = #<tool_in_spindle> ; save tool number in pocket
+        #3991 = 0 ; empty tool in the spindle
+        M61 Q0
+        G49
+    o151 endif
+o150 endif
+
+o160 if [#<selected_tool> GT 0] ; selected tool is not tool 0
+    o180 if [[#<next_pocket> GT 0] AND [#<selected_tool_manual> EQ 0]] ; the requested tool is stored in the rack and is not manual only
+        o<m22> call [#<next_pocket>] ; set the spindle to move to the right pocket for the selected tool
+        (DEBUG, EVAL[vcp.getWidget{"rackatc"}.store_tool{#<next_pocket>, 0}])
+        #150 = #<next_pocket>
+        #[4000 + #150] = 0 ; empty the pocket
+        #3991 = #<selected_tool> ; Set persistent variable to remember tool in spindle after power cycle
+    o180 else ; the requested tool is not stored in the rack or is manual only, hand load it
+        M5 M9
+        G90
+        G0 G53 Z#<atc_z_tool_clearance_height> ; move z to clear height
+        M25 ; make sure the drawbar is clamped
+        o181 if [#<manual_change_enable> GT 0]
+            G0 G53 X#<manual_change_x> Y#<manual_change_y> ; move the head to the manual tool change position
+            G0 G53 Z#<manual_change_z> ; then down to the manual tool change height
+        o181 endif
+        T#<selected_tool> ; prepare the tool so the manual tool change dialog reads the tool to load
+        (PRINT, Load tool T%d#<selected_tool> into the spindle, then press resume on the dialog)
+        ; an aborted change can leave the request and its confirmation on, and this change would then
+        ; pass with nobody at the machine: clear both, with time for the dialog to close
+        M65 P5
+        G4 P0.5
+        M66 P6 L4 Q2
+        o992 if [#5399 LT 0]
+            (abort, Manual tool change dialog did not reset)
+        o992 endif
+        M64 P5 ; show the manual tool change dialog
+        M66 P6 L3 Q3600 ; wait up to 1 hour for the operator to confirm the change
+        o182 if [#5399 LT 0]
+            M65 P5 ; put the dialog away
+            (abort, Manual tool change timed out)
+        o182 endif
+        M65 P5 ; put the dialog away
+        M66 P6 L4 Q2 ; wait for the dialog confirmation to reset before continuing
+        o183 if [#5399 LT 0]
+            (abort, Manual tool change dialog did not reset)
+        o183 endif
+        #3991 = #<selected_tool> ; Set persistent variable to remember tool in spindle after power cycle
+    o180 endif
+o160 else
+    M25 ; deactive drawbar
+o160 endif
+
+M61 Q#<selected_tool>
+
+o170 if [1 EQ 1]
+    G43 H#<selected_tool>
+o170 endif
+
+o<program_coolant> call
+
+(PRINT, o<toolchange> endsub)
+o<toolchange> endsub [1]
+
+M2
