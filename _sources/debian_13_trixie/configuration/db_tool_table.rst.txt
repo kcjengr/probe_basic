@@ -21,7 +21,7 @@ What the database version adds over the ``.tbl`` file:
   remap will never try to store or fetch it, and instead walks the operator
   through a hand swap with the manual tool change dialog. This is meant for
   oversize tools that physically do not fit between carousel pockets. See
-  :doc:`atc_setup` for how manual-only tools behave during tool changes.
+  :ref:`atc-setup` for how manual-only tools behave during tool changes.
 - Import tools in the **Tools** menu to seed a database from your existing
   ``.tbl`` file and/or a Fusion 360 tool library export.
 - Keep as many named ``.db`` files as you like in the config folder (backups,
@@ -106,9 +106,11 @@ folder as a starting point.
      you - the INI is backed up first, and the change takes effect on the
      next restart.
 
-   - **Command line:** ``tbl2db my_old_table.tbl my_machine_tools.db`` (or,
+   - **Command line:** ``tbl2db my_old_table.tbl my_machine_tools.db --units inch`` (or,
      if the console-script shim isn't on ``PATH``:
-     ``python3 -m qtpyvcp.lib.db_tool.import_legacy_tbl my_old_table.tbl my_machine_tools.db --units inch``)
+     ``python3 -m qtpyvcp.lib.db_tool.import_legacy_tbl my_old_table.tbl my_machine_tools.db --units inch``).
+     ``--units`` is required and is the machine's units, the INI's
+     ``LINEAR_UNITS`` (``--units mm`` on a metric machine).
 
    - **Start empty:** skip seeding entirely; the database file is created
      on first launch and tools can be added in the editor.

@@ -9,6 +9,7 @@
   <title>Machine Configuration (INI, HAL, Files) &mdash; ProbeBasic  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/tables.css?v=a7f326d0" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -60,7 +61,6 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="db_tool_table.html">Database Tool Table</a></li>
 <li class="toctree-l3"><a class="reference internal" href="machine_parts_yaml.html">Machine Sim Graphics</a></li>
-<li class="toctree-l3"><a class="reference internal" href="atc_setup.html">Carousel ATC Setup</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../interface/index.html">Interface</a></li>
@@ -464,6 +464,435 @@ net<span class="w"> </span>probe-in<span class="w">  </span>&lt;<span class="o">
 <div class="line"><br /></div>
 </div>
 </div></blockquote>
+</section>
+<section id="step-6-set-up-the-atc-atc-machines-only">
+<span id="atc-setup"></span><h3>Step 6: Set up the ATC (ATC machines only)<a class="headerlink" href="#step-6-set-up-the-atc-atc-machines-only" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p>Skip this step if your machine has no automatic tool changer.</p>
+<p>The INI settings an ATC needs are all in Step 3: <code class="docutils literal notranslate"><span class="pre">ATC_TAB_DISPLAY</span></code>
+(<code class="docutils literal notranslate"><span class="pre">1</span></code> for a carousel, <code class="docutils literal notranslate"><span class="pre">2</span></code> for a rack) and <code class="docutils literal notranslate"><span class="pre">USER_ATC_BUTTONS_PATH</span></code> in
+the <code class="docutils literal notranslate"><span class="pre">[DISPLAY]</span></code> section, and the <code class="docutils literal notranslate"><span class="pre">[PYTHON]</span></code> and <code class="docutils literal notranslate"><span class="pre">[RS274NGC]</span></code>
+sections for ATC machines, which remap <code class="docutils literal notranslate"><span class="pre">M6</span></code> to the tool change macros.
+The ATC itself is set up on the ATC tab. Each setup field writes straight
+to a parameter in the var file, where the tool change macros read it. The
+fields can only be edited with the machine on, homed and idle.</p>
+</div></blockquote>
+<section id="pocket-contents">
+<h4>Pocket contents<a class="headerlink" href="#pocket-contents" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>The tool in each pocket is recorded in parameters #4001 to #4060, one per
+pocket: #4001 for pocket 1 through #4060 for pocket 60. LinuxCNC only
+remembers a parameter through a restart if it is listed in the var file,
+and the shipped var files list #4001 to #4024, enough for 24 pockets. For
+an ATC with more than 24 pockets, add a line to your var file for each
+extra pocket, up to #4060, keeping the file in numeric order:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>4025      0.000000
+4026      0.000000
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="manual-change-position">
+<h4>Manual change position<a class="headerlink" href="#manual-change-position" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>A manual tool change only lifts Z to the clearance height, leaving the head
+wherever the change happened to interrupt it. On a large machine that can be
+well out of reach, and on a gantry with the rack down an inaccessible side it
+can be somewhere the operator cannot get to at all. A switch and three fields
+on the ATC setup page bring the head to the operator first:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 14.0%" />
+<col style="width: 52.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>What it sets</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MAN TC POS</p></td>
+<td><p>#3992</p></td>
+<td><p>Turns the move on. On a rack the button reads MANUAL TOOL CHANGE
+POSITION. Most machines are already left somewhere sensible
+by the time the ATC has parked, so this ships off and nothing moves.</p></td>
+</tr>
+<tr class="row-odd"><td><p>MANUAL TC POS X</p></td>
+<td><p>#3993</p></td>
+<td><p>X machine coordinate the head moves to.</p></td>
+</tr>
+<tr class="row-even"><td><p>MANUAL TC POS Y</p></td>
+<td><p>#3994</p></td>
+<td><p>Y machine coordinate the head moves to.</p></td>
+</tr>
+<tr class="row-odd"><td><p>MANUAL TC POS Z</p></td>
+<td><p>#3995</p></td>
+<td><p>Z machine coordinate the head drops to once it has arrived, for a
+comfortable working height.</p></td>
+</tr>
+</tbody>
+</table>
+<p>All three are ordinary machine coordinates, and 0 means the zero position
+rather than “not set” - plenty of machines use Z0 as their clearance height -
+so fill in all three, not only the ones you want changed. With the switch off
+nothing moves at all and the machine behaves exactly as it does today.</p>
+<p>The order is fixed and safe: Z retracts to the clearance height, the head
+traverses in X and Y at that height, and only then does it drop to the manual
+change Z. It happens after the ATC is parked and before the dialog appears,
+for hand loads and hand removals alike, so the tool is always swapped at the
+same reachable spot. It applies to the carousel and the rack.</p>
+<p>On a machine with no ATC at all, where M6 is not remapped, LinuxCNC does this
+itself: see <code class="docutils literal notranslate"><span class="pre">[EMCIO]</span> <span class="pre">TOOL_CHANGE_POSITION</span></code> and <code class="docutils literal notranslate"><span class="pre">TOOL_CHANGE_QUILL_UP</span></code> in
+the LinuxCNC INI documentation.</p>
+</div></blockquote>
+</section>
+<section id="carousel-atc">
+<h4>Carousel ATC<a class="headerlink" href="#carousel-atc" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>The <code class="docutils literal notranslate"><span class="pre">subroutines</span></code> folder copied in Step 2 holds the carousel macros.
+The carousel hardware (motor, position sensing, tool clamp, drawbar) is
+wired in your HAL files: <code class="docutils literal notranslate"><span class="pre">configs/atc_sim/toolchange_index.hal</span></code> and
+<code class="docutils literal notranslate"><span class="pre">toolchange_gray.hal</span></code> are working references, and the <code class="docutils literal notranslate"><span class="pre">atc_sim</span></code>
+README documents the macros and the HAL wiring in detail. A carousel needs
+<code class="docutils literal notranslate"><span class="pre">num_dio=8</span></code> on the motion line from Step 5, in place of <code class="docutils literal notranslate"><span class="pre">num_dio=6</span></code>.</p>
+<p>Set the carousel up on the SETUP tab of the ATC tab:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 16.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>What it sets</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>POCKET COUNT</p></td>
+<td><p>#3973</p></td>
+<td><p>Number of pockets in the carousel, 1 to 60. The carousel on the
+ATC tab is drawn for the number entered. Tool changes stop with
+“ATC pocket count is not set” until it is entered.</p></td>
+</tr>
+<tr class="row-odd"><td><p>LOAD HEIGHT</p></td>
+<td><p>#3981</p></td>
+<td><p>The Z height in machine coordinates where the spindle clamps and
+unclamps a tool at the carousel. It must be below the safe Z
+height: a tool change stops before anything moves until it is,
+because the spindle would otherwise release the tool above the
+pocket.</p></td>
+</tr>
+<tr class="row-even"><td><p>SAFE Z HEIGHT</p></td>
+<td><p>#3982</p></td>
+<td><p>The Z height in machine coordinates the spindle must reach to
+clear the tools while the carousel turns.</p></td>
+</tr>
+<tr class="row-odd"><td><p>STEP TIME</p></td>
+<td><p>#3971</p></td>
+<td><p>How long the carousel takes to move one pocket, in milliseconds.
+This only sets the speed of the carousel graphic on the ATC tab,
+it does not change the machine. 1000 if not set.</p></td>
+</tr>
+<tr class="row-even"><td><p>User parameters 1 to 4</p></td>
+<td><p>#3974 to #3977</p></td>
+<td><p>Four values free for your own macros. The name beside each one
+can be edited to say what it is.</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<section id="manual-tool-change-fallback">
+<h5>Manual tool change fallback<a class="headerlink" href="#manual-tool-change-fallback" title="Link to this heading"></a></h5>
+<blockquote>
+<div><p>The carousel M6 remap (<code class="docutils literal notranslate"><span class="pre">toolchange.ngc</span></code>) does not abort when a tool
+change cannot be completed automatically. It parks the carousel, shows the
+Probe Basic manual tool change dialog, and waits for the operator to swap
+the tool by hand and press resume. This happens when:</p>
+<ul class="simple">
+<li><p>the requested tool is not stored in any carousel pocket (manual load)</p></li>
+<li><p>the tool in the spindle has nowhere to go - carousel full (manual removal)</p></li>
+<li><p>the tool involved is a manual only tool (manual load and removal)</p></li>
+</ul>
+<p>Tools stored in the carousel are always put away and fetched
+automatically; the dialog only appears when a hand swap is unavoidable.</p>
+<p>A tool is <strong>manual only</strong> when its ATC column is unchecked in the tool
+table editor - intended for oversize tools that physically do not fit
+between carousel pockets. This requires the database tool table (the ATC
+column lives in the tool database, see <a class="reference internal" href="db_tool_table.html"><span class="doc">Database Tool Table</span></a>); with the
+classic <code class="docutils literal notranslate"><span class="pre">.tbl</span></code> tool table every tool is treated as storable.</p>
+<p>The dialog words the prompt for what the operator actually has to do. A
+manual <strong>load</strong> shows the familiar “Insert tool” prompt. A manual
+<strong>removal</strong> replaces the prompt with a bright red warning naming the
+cause - the tool is flagged non storable, or there is no open carousel
+pocket - because pressing resume without physically removing the tool
+would let a later store attempt crash an oversize tool into the carousel.
+The dialog also supports an optional warning icon (a QLabel named
+<code class="docutils literal notranslate"><span class="pre">lblWarnIcon</span></code> in <code class="docutils literal notranslate"><span class="pre">toolchange_dialog_pb.ui</span></code>), shown only during
+removals.</p>
+<p>The dialog handshake uses <code class="docutils literal notranslate"><span class="pre">motion.digital-out-05</span></code> (request) and
+<code class="docutils literal notranslate"><span class="pre">motion.digital-in-06</span></code> (confirmed), wired to the
+<code class="docutils literal notranslate"><span class="pre">qtpyvcp_manualtoolchange</span></code> component in <code class="docutils literal notranslate"><span class="pre">probe_basic_postgui.hal</span></code>.
+The file copied in Step 2 is wired for a machine without an ATC. Replace
+its three <code class="docutils literal notranslate"><span class="pre">qtpyvcp_manualtoolchange</span></code> lines with these:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>net<span class="w"> </span>mtc-request<span class="w">    </span>motion.digital-out-05<span class="w">  </span><span class="o">=</span>&gt;<span class="w">  </span>qtpyvcp_manualtoolchange.change
+net<span class="w"> </span>mtc-confirmed<span class="w">  </span>qtpyvcp_manualtoolchange.changed<span class="w">  </span><span class="o">=</span>&gt;<span class="w">  </span>motion.digital-in-06
+net<span class="w"> </span>tool-number<span class="w">    </span>iocontrol.0.tool-prep-number<span class="w">  </span><span class="o">=</span>&gt;<span class="w">  </span>qtpyvcp_manualtoolchange.number
+</pre></div>
+</div>
+<p>A HAL pin can belong to only one signal, and LinuxCNC does not start if it
+is given two. <code class="docutils literal notranslate"><span class="pre">tool-number</span></code> is the name Pncconf uses. If your HAL files
+connect <code class="docutils literal notranslate"><span class="pre">iocontrol.0.tool-prep-number</span></code> under another name, use that name
+in the third line.</p>
+<p>Then, in the HAL file of the machine, replace the <code class="docutils literal notranslate"><span class="pre">tool-change-request</span></code>
+and <code class="docutils literal notranslate"><span class="pre">tool-change-confirmed</span></code> lines made by Pncconf with this one:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>net<span class="w"> </span>tool-change-loop<span class="w">  </span>iocontrol.0.tool-change<span class="w">  </span><span class="o">=</span>&gt;<span class="w">  </span>iocontrol.0.tool-changed
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="drawbar-interlock-optional">
+<h5>Drawbar interlock (optional)<a class="headerlink" href="#drawbar-interlock-optional" title="Link to this heading"></a></h5>
+<blockquote>
+<div><p>One optional INI key hardens a manual removal: the dialog resume button
+stays <strong>disabled</strong> until the drawbar has been pressed <em>and</em> released
+while the dialog is up, which is physical evidence the tool actually came
+out of the spindle. Leave it unset for no interlock.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>DISPLAY<span class="o">]</span>
+<span class="nv">DRAWBAR_MONITOR_PIN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>drawbar-button
+</pre></div>
+</div>
+<p>The value is any HAL name <code class="docutils literal notranslate"><span class="pre">hal.get_value()</span></code> can read - a pin, a signal
+or a parameter. It must read <strong>TRUE while the drawbar is actuated and
+FALSE at rest</strong>, and it has to make that full true to false transition
+during the change, because the interlock waits for a press and a release.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 66.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>When to use it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">motion.digital-in-02</span></code></p></td>
+<td><p>The tool unclamped sensor. <code class="docutils literal notranslate"><span class="pre">m24.ngc</span></code> already checks it with
+<code class="docutils literal notranslate"><span class="pre">M66</span> <span class="pre">P2</span></code>, so on an ATC machine built to these macros it is
+already wired. Best choice: it is evidence the tool released, not
+just that a button was pressed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">motion.digital-out-02</span></code></p></td>
+<td><p>The drawbar solenoid drive, set by <code class="docutils literal notranslate"><span class="pre">M64</span> <span class="pre">P2</span></code> and <code class="docutils literal notranslate"><span class="pre">M65</span> <span class="pre">P2</span></code>. Use
+this when there is no unclamped sensor - it is true while the
+operator holds unclamp and false when they let go.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hm2_7i96s.0.gpio.005.in</span></code></p></td>
+<td><p>The raw input pin, when the drawbar button is not routed through
+the dio layer. <code class="docutils literal notranslate"><span class="pre">parport.0.pin-10-in</span></code> on a parport machine.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">drawbar-released</span></code></p></td>
+<td><p>Any signal name from your own HAL file - whatever you already
+<code class="docutils literal notranslate"><span class="pre">net</span></code> the drawbar to.</p></td>
+</tr>
+</tbody>
+</table>
+<p>To find the name on your machine:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>halcmd<span class="w"> </span>show<span class="w"> </span>pin<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>draw
+halcmd<span class="w"> </span>show<span class="w"> </span>sig
+</pre></div>
+</div>
+<p>Two things to watch for:</p>
+<ul class="simple">
+<li><p><strong>A normally closed switch inverts the interlock.</strong> If the name reads
+TRUE at rest, the interlock is satisfied by the press instead of the
+release. Use the inverted pin (<code class="docutils literal notranslate"><span class="pre">hm2_...gpio.005.in_not</span></code>,
+<code class="docutils literal notranslate"><span class="pre">parport.0.pin-10-in-not</span></code>) or invert it in HAL.</p></li>
+<li><p><strong>A typo fails open.</strong> If the name cannot be read the interlock
+disables itself, by design, so a mistake in the INI can never strand
+the operator with a dead resume button. It is logged, so confirm the
+name took by looking for <code class="docutils literal notranslate"><span class="pre">Manual</span> <span class="pre">removal</span> <span class="pre">drawbar</span> <span class="pre">interlock</span> <span class="pre">enabled,</span>
+<span class="pre">monitoring</span> <span class="pre">&lt;name&gt;</span></code> in the log at startup.</p></li>
+</ul>
+<p>Further notes:</p>
+<ul>
+<li><p>The pin is read directly from HAL (<code class="docutils literal notranslate"><span class="pre">hal.get_value</span></code>), so no HAL wiring
+changes are needed - any readable pin or signal name works.</p></li>
+<li><p>HAL keeps running while the M6 remap is waiting on the dialog, so a
+physical drawbar button wired through HAL works mid-change. UI buttons
+do NOT: MDI and action buttons are blocked while the remap macro is
+executing, and the modal dialog blocks clicks on the rest of the screen.
+This is why the pin should be a physical input or the HAL signal it
+drives.</p></li>
+<li><p>Manual loads are not gated, only removals.</p></li>
+<li><p>The sim configs set <code class="docutils literal notranslate"><span class="pre">DRAWBAR_MONITOR_PIN</span> <span class="pre">=</span> <span class="pre">drawbar-button</span></code>. Both ATC
+toolchange HAL files net that signal to <code class="docutils literal notranslate"><span class="pre">motion.digital-in-07</span></code> and
+hand it to <code class="docutils literal notranslate"><span class="pre">sim_pin</span></code> as a momentary button, so a simulated removal is
+completed the same way a real one is: press and release
+<code class="docutils literal notranslate"><span class="pre">drawbar-button</span></code> in the sim_pin window, then press resume on the
+dialog. Comment the INI key out to run the sim without the interlock.</p></li>
+<li><p><strong>Recovery reference:</strong> a manual change waiting on the dialog can always
+be ended from a second terminal, since HAL stays live no matter what the
+interpreter or the GUI are doing. To abort the change entirely (the
+on_abort handler puts the dialog away):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>halcmd<span class="w"> </span>setp<span class="w"> </span>halui.program.abort<span class="w"> </span><span class="m">1</span>
+halcmd<span class="w"> </span>setp<span class="w"> </span>halui.program.abort<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+<section id="rack-atc">
+<h4>Rack ATC<a class="headerlink" href="#rack-atc" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>The rack uses its own versions of six macros. Copy <code class="docutils literal notranslate"><span class="pre">toolchange.ngc</span></code>,
+<code class="docutils literal notranslate"><span class="pre">m13.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">m21.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">m22.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">m24.ngc</span></code> and <code class="docutils literal notranslate"><span class="pre">m25.ngc</span></code> from
+<code class="docutils literal notranslate"><span class="pre">configs/rack_atc_sim/macros_sim</span></code> (<code class="docutils literal notranslate"><span class="pre">configs/rack_atc_sim_mm/macros_sim</span></code>
+for a metric machine) into your <code class="docutils literal notranslate"><span class="pre">subroutines</span></code> folder, replacing the carousel
+versions copied in Step 2. The rack uses the same manual tool change
+fallback as the carousel, so it needs <code class="docutils literal notranslate"><span class="pre">num_dio=8</span></code> on the motion line from
+Step 5 as well, and the same <code class="docutils literal notranslate"><span class="pre">qtpyvcp_manualtoolchange</span></code> wiring in
+<code class="docutils literal notranslate"><span class="pre">probe_basic_postgui.hal</span></code> - see
+<a class="reference internal" href="#atc-setup"><span class="std std-ref">the carousel notes above</span></a> and
+<code class="docutils literal notranslate"><span class="pre">configs/rack_atc_sim/probe_basic_postgui.hal</span></code> for the reference wiring.</p>
+<p>The pockets must sit in a straight row parallel to the X or the Y axis.
+Set the rack up on the RACK SETUP tab of the ATC tab:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 16.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>What it sets</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>POCKET COUNT</p></td>
+<td><p>#3973</p></td>
+<td><p>Number of pockets in the rack. The rack on the ATC tab is drawn for
+the number entered.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ATC TRAVERSE FR</p></td>
+<td><p>#3980</p></td>
+<td><p>Feed rate for the moves at the rack: down to the load height, and
+sideways into and out of a pocket.</p></td>
+</tr>
+<tr class="row-even"><td><p>LOAD HEIGHT</p></td>
+<td><p>#3981</p></td>
+<td><p>The Z height in machine coordinates where the spindle clamps and
+unclamps a tool in the rack. It must be below SAFE Z: a tool change
+stops before anything moves until it is.</p></td>
+</tr>
+<tr class="row-odd"><td><p>SAFE Z</p></td>
+<td><p>#3982</p></td>
+<td><p>The Z height in machine coordinates that clears the tools in the
+rack. The spindle moves to and from the rack at this height.</p></td>
+</tr>
+<tr class="row-even"><td><p>P1 MACHINE POSITION X, Y</p></td>
+<td><p>#3983, #3984</p></td>
+<td><p>Machine position of the spindle centred on pocket 1.</p></td>
+</tr>
+<tr class="row-odd"><td><p>P2 MACHINE POSITION X, Y</p></td>
+<td><p>#3985, #3986</p></td>
+<td><p>Machine position of the spindle centred on pocket 2. With pocket 1
+this sets the spacing of the pockets and the direction the pocket
+numbers run.</p></td>
+</tr>
+<tr class="row-even"><td><p>P1 CLEARANCE MACHINE POS X, Y</p></td>
+<td><p>#3987, #3988</p></td>
+<td><p>A position beside pocket 1, square to the row, where the spindle
+lowers to the load height before moving sideways into the pocket.
+Every pocket uses the same offset.</p></td>
+</tr>
+<tr class="row-odd"><td><p>User parameters 1 to 5</p></td>
+<td><p>#3974 to #3978</p></td>
+<td><p>Five values free for your own macros. The name beside each one
+can be edited to say what it is.</p></td>
+</tr>
+<tr class="row-even"><td><p>ATC RACK ID</p></td>
+<td><p>#3979</p></td>
+<td><p>Read only, calculated from the positions above. See below.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The rack ID is worked out from the positions as each one is entered, and
+shown in the read only ATC RACK ID field. There is nothing to press:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.0%" />
+<col style="width: 28.0%" />
+<col style="width: 28.0%" />
+<col style="width: 28.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Rack ID</p></th>
+<th class="head"><p>Pocket row</p></th>
+<th class="head"><p>Pocket numbers run</p></th>
+<th class="head"><p>Clearance side</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Parallel to Y</p></td>
+<td><p>-Y to +Y</p></td>
+<td><p>+X</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Parallel to Y</p></td>
+<td><p>-Y to +Y</p></td>
+<td><p>-X</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Parallel to Y</p></td>
+<td><p>+Y to -Y</p></td>
+<td><p>+X</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Parallel to Y</p></td>
+<td><p>+Y to -Y</p></td>
+<td><p>-X</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Parallel to X</p></td>
+<td><p>-X to +X</p></td>
+<td><p>+Y</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Parallel to X</p></td>
+<td><p>-X to +X</p></td>
+<td><p>-Y</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Parallel to X</p></td>
+<td><p>+X to -X</p></td>
+<td><p>+Y</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>Parallel to X</p></td>
+<td><p>+X to -X</p></td>
+<td><p>-Y</p></td>
+</tr>
+</tbody>
+</table>
+<p>An ATC RACK ID of 0 means the layout could not be worked out: pocket 1
+and pocket 2 are at the same position, the two pockets are not in line
+with X or Y, or the clearance position is not square to the row. The rack
+macros refuse to move while it is 0 and stop with “Rack layout invalid”.
+Correct the positions and the ID is worked out again.</p>
+<p>The ID is stored in the var file, so it is only recalculated when one of
+the positions it is worked out from changes. Positions edited with the
+machine off or not homed are taken up as soon as the machine is on, homed
+and idle.</p>
+</div></blockquote>
+</section>
 </section>
 </section>
 <section id="launching-probe-basic">

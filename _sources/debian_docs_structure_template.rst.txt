@@ -70,7 +70,6 @@ Proposed Target Structure
    |  |  |- probe_basic_parameters_trixie.rst
    |  |  |- pb_var_parameter_trixie.csv
    |  |  |- machine_config.rst
-   |  |  |- atc_setup.rst
    |  |- interface/
    |  |  |- index.rst
    |  |  |- mill_interface.rst

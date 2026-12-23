@@ -106,9 +106,11 @@ folder as a starting point.
      you - the INI is backed up first, and the change takes effect on the
      next restart.
 
-   - **Command line:** ``tbl2db my_old_table.tbl my_machine_tools.db`` (or,
+   - **Command line:** ``tbl2db my_old_table.tbl my_machine_tools.db --units inch`` (or,
      if the console-script shim isn't on ``PATH``:
-     ``python3 -m qtpyvcp.lib.db_tool.import_legacy_tbl my_old_table.tbl my_machine_tools.db --units inch``)
+     ``python3 -m qtpyvcp.lib.db_tool.import_legacy_tbl my_old_table.tbl my_machine_tools.db --units inch``).
+     ``--units`` is required and is the machine's units, the INI's
+     ``LINEAR_UNITS`` (``--units mm`` on a metric machine).
 
    - **Start empty:** skip seeding entirely; the database file is created
      on first launch and tools can be added in the editor.

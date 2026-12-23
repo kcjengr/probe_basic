@@ -9,6 +9,7 @@
   <title>Database Tool Table &mdash; ProbeBasic  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/tables.css?v=a7f326d0" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -198,9 +199,11 @@ import the dialog offers to point <code class="docutils literal notranslate"><sp
 you - the INI is backed up first, and the change takes effect on the
 next restart.</p>
 </li>
-<li><p><strong>Command line:</strong> <code class="docutils literal notranslate"><span class="pre">tbl2db</span> <span class="pre">my_old_table.tbl</span> <span class="pre">my_machine_tools.db</span></code> (or,
+<li><p><strong>Command line:</strong> <code class="docutils literal notranslate"><span class="pre">tbl2db</span> <span class="pre">my_old_table.tbl</span> <span class="pre">my_machine_tools.db</span> <span class="pre">--units</span> <span class="pre">inch</span></code> (or,
 if the console-script shim isn’t on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>:
-<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">qtpyvcp.lib.db_tool.import_legacy_tbl</span> <span class="pre">my_old_table.tbl</span> <span class="pre">my_machine_tools.db</span> <span class="pre">--units</span> <span class="pre">inch</span></code>)</p></li>
+<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">qtpyvcp.lib.db_tool.import_legacy_tbl</span> <span class="pre">my_old_table.tbl</span> <span class="pre">my_machine_tools.db</span> <span class="pre">--units</span> <span class="pre">inch</span></code>).
+<code class="docutils literal notranslate"><span class="pre">--units</span></code> is required and is the machine’s units, the INI’s
+<code class="docutils literal notranslate"><span class="pre">LINEAR_UNITS</span></code> (<code class="docutils literal notranslate"><span class="pre">--units</span> <span class="pre">mm</span></code> on a metric machine).</p></li>
 <li><p><strong>Start empty:</strong> skip seeding entirely; the database file is created
 on first launch and tools can be added in the editor.</p></li>
 </ul>

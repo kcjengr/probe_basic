@@ -9,6 +9,7 @@
   <title>Trixie Develop Release Notes &mdash; ProbeBasic  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/tables.css?v=a7f326d0" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -53,6 +54,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Update Release Notes</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="update_notes_stable.html">Trixie Stable Release Notes</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">Trixie Develop Release Notes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#december-2026-develop-update-release-notes">December 2026 - Develop Update Release Notes</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#july-17-2026-develop-update-release-notes">July 17, 2026 - Develop Update Release Notes</a></li>
 </ul>
 </li>
@@ -94,6 +96,277 @@
   <section id="trixie-develop-release-notes">
 <h1>Trixie Develop Release Notes<a class="headerlink" href="#trixie-develop-release-notes" title="Link to this heading"></a></h1>
 <p>This section tracks Debian 13 Trixie develop release updates for Probe Basic and related packages.</p>
+<section id="december-2026-develop-update-release-notes">
+<h2>December 2026 - Develop Update Release Notes<a class="headerlink" href="#december-2026-develop-update-release-notes" title="Link to this heading"></a></h2>
+<p>The ATC is now set up on the screen instead of in the INI file. A tool that cannot be changed automatically is now changed by hand instead of stopping the program. Every metric sample configuration has a folder of its own.</p>
+<p>Update QtPyVCP and Probe Basic together.</p>
+<section id="required-changes">
+<h3>Required Changes<a class="headerlink" href="#required-changes" title="Link to this heading"></a></h3>
+<p>Find your machine in the table and follow the steps it lists.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 60.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Your machine</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mill or lathe without an ATC</p></td>
+<td><p>Nothing</p></td>
+</tr>
+<tr class="row-odd"><td><p>Carousel ATC, keeping your present macros</p></td>
+<td><p>Steps 1 and 2</p></td>
+</tr>
+<tr class="row-even"><td><p>Carousel ATC, changing to the new macros</p></td>
+<td><p>Steps 1, 2, 3 and 4</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rack ATC, keeping your present macros</p></td>
+<td><p>Step 1</p></td>
+</tr>
+<tr class="row-even"><td><p>Rack ATC, changing to the new macros</p></td>
+<td><p>Steps 1, 3, 4 and 5</p></td>
+</tr>
+<tr class="row-odd"><td><p>One of the sample (sim) configurations</p></td>
+<td><p>Step 6</p></td>
+</tr>
+</tbody>
+</table>
+<p>The new macros are needed for manual tool changes at the ATC and for the manual tool change position. With your present macros, tool changes work as they did before.</p>
+<section id="step-1-add-the-atc-parameters-to-the-var-file">
+<h4>Step 1: Add the ATC parameters to the var file<a class="headerlink" href="#step-1-add-the-atc-parameters-to-the-var-file" title="Link to this heading"></a></h4>
+<p>LinuxCNC only remembers a parameter through a restart if the var file lists it. Var files made before this update can be missing the ones below, and a value entered on the setup page would then be lost when LinuxCNC closes.</p>
+<ol class="arabic simple">
+<li><p>Close LinuxCNC. It rewrites the var file as it closes, so an edit made while it runs is lost.</p></li>
+<li><p>Open the var file named by <code class="docutils literal notranslate"><span class="pre">PARAMETER_FILE</span></code> in your INI.</p></li>
+<li><p>Add any of these lines that are missing. Keep the whole file in numeric order.</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>3971 0.000000
+3973 0.000000
+3974 0.000000
+3975 0.000000
+3976 0.000000
+3977 0.000000
+3978 0.000000
+</pre></div>
+</div>
+<p>An ATC with more than 24 pockets needs further lines, see the <a class="reference internal" href="../configuration/machine_config.html#atc-setup"><span class="std std-ref">ATC section of the setup guide</span></a>.</p>
+<p>On a rack, start Probe Basic and check POCKET COUNT on the <strong>RACK SETUP</strong> tab. Enter it if it reads 0.</p>
+</section>
+<section id="step-2-fill-in-the-carousel-setup-page">
+<h4>Step 2: Fill in the carousel setup page<a class="headerlink" href="#step-2-fill-in-the-carousel-setup-page" title="Link to this heading"></a></h4>
+<p>Turn the machine on, home it, and open the <strong>SETUP</strong> tab of the <strong>ATC</strong> tab. Copy the values over from the <code class="docutils literal notranslate"><span class="pre">[ATC]</span></code> section of your INI.</p>
+<img alt="Carousel setup page with the four fields to fill in" class="align-center" src="../../_images/2026_12_atc_setup_carousel.png" />
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 6.0%" />
+<col style="width: 22.0%" />
+<col style="width: 30.0%" />
+<col style="width: 42.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>Field</p></th>
+<th class="head"><p>Earlier INI setting</p></th>
+<th class="head"><p>What to enter</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>POCKET COUNT</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">POCKETS</span></code></p></td>
+<td><p>Number of pockets in the carousel, 1 to 60</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>SAFE Z HEIGHT</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Z_TOOL_CLEARANCE_HEIGHT</span></code></p></td>
+<td><p>Z machine position that clears the tools while the carousel turns</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>LOAD HEIGHT</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Z_TOOL_CHANGE_HEIGHT</span></code></p></td>
+<td><p>Z machine position where the spindle clamps and unclamps a tool</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>STEP TIME</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">STEP_TIME</span></code></p></td>
+<td><p>Milliseconds the carousel takes to move one pocket. It only sets the speed of the picture</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>The carousel picture stays blank until the pocket count is entered.</p></li>
+<li><p>If your INI has no <code class="docutils literal notranslate"><span class="pre">Z_TOOL_CLEARANCE_HEIGHT</span></code>, the earlier macros used the Z axis <code class="docutils literal notranslate"><span class="pre">MAX_LIMIT</span></code> less 0.01. Enter that value.</p></li>
+<li><p>Keep the <code class="docutils literal notranslate"><span class="pre">[ATC]</span></code> section in the INI for as long as you use your present macros, because they still read it. The new macros read only this page.</p></li>
+</ul>
+<img alt="Carousel page before and after the pocket count is entered" class="align-center" src="../../_images/2026_12_carousel_count_missing.png" />
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>The names beside USER PARAM 1 to 4 stay gray until your <code class="docutils literal notranslate"><span class="pre">custom_config.yml</span></code> has them. To use them, copy the <code class="docutils literal notranslate"><span class="pre">atc-setup.user-param</span></code> entries from <code class="docutils literal notranslate"><span class="pre">~/linuxcnc/configs/machine_setup_files/custom_config.yml</span></code> into the <code class="docutils literal notranslate"><span class="pre">settings:</span></code> section of yours.</p>
+</section>
+<section id="step-3-check-the-manual-tool-change-position">
+<h4>Step 3: Check the manual tool change position<a class="headerlink" href="#step-3-check-the-manual-tool-change-position" title="Link to this heading"></a></h4>
+<img alt="MAN TC POS switched off and on" class="align-center" src="../../_images/2026_12_man_tc_pos_switch.png" />
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Leave this switch off until X, Y and Z are all filled in. With it on, the new macros move the head to those machine positions before a tool is changed by hand. A 0 is a real machine position, not an empty field, so the head would travel to machine zero.</p>
+</div>
+<ul class="simple">
+<li><p>A machine set up from the earlier <code class="docutils literal notranslate"><span class="pre">atc_sim</span></code> sample can show it switched on.</p></li>
+<li><p>The switch is MAN TC POS on a carousel and MANUAL TOOL CHANGE POSITION on a rack.</p></li>
+</ul>
+</section>
+<section id="step-4-install-the-new-macros">
+<h4>Step 4: Install the new macros<a class="headerlink" href="#step-4-install-the-new-macros" title="Link to this heading"></a></h4>
+<ol class="arabic">
+<li><p>Make a copy of your whole configuration folder.</p></li>
+<li><p>From <code class="docutils literal notranslate"><span class="pre">~/linuxcnc/configs/machine_setup_files</span></code>, copy the contents of <code class="docutils literal notranslate"><span class="pre">subroutines</span></code> and <code class="docutils literal notranslate"><span class="pre">python</span></code> into the same folders of your configuration. This replaces your macros, so carry over any changes of your own.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">num_dio=8</span></code> on the motion line of your HAL file. The manual tool change uses digital output 5 and digital input 6, so nothing else may be connected to them.</p></li>
+<li><p>In the same HAL file, look for the lines <code class="docutils literal notranslate"><span class="pre">net</span> <span class="pre">tool-change-request</span></code> and <code class="docutils literal notranslate"><span class="pre">net</span> <span class="pre">tool-change-confirmed</span></code>, which Pncconf adds. Replace the two with the line below. Skip this if <code class="docutils literal notranslate"><span class="pre">iocontrol.0.tool-change</span></code> is already looped back this way.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>net tool-change-loop  iocontrol.0.tool-change  =&gt;  iocontrol.0.tool-changed
+</pre></div>
+</div>
+</li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">probe_basic_postgui.hal</span></code>, replace the three lines that name <code class="docutils literal notranslate"><span class="pre">qtpyvcp_manualtoolchange</span></code> with these:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>net mtc-request    motion.digital-out-05  =&gt;  qtpyvcp_manualtoolchange.change
+net mtc-confirmed  qtpyvcp_manualtoolchange.changed  =&gt;  motion.digital-in-06
+net tool-number    iocontrol.0.tool-prep-number  =&gt;  qtpyvcp_manualtoolchange.number
+</pre></div>
+</div>
+<p>A HAL pin can belong to only one signal, and LinuxCNC does not start if it is given two. <code class="docutils literal notranslate"><span class="pre">tool-number</span></code> is the name Pncconf uses. If your HAL files connect <code class="docutils literal notranslate"><span class="pre">iocontrol.0.tool-prep-number</span></code> under another name, use that name in the third line.</p>
+</li>
+<li><p>If your INI has <code class="docutils literal notranslate"><span class="pre">DRAWBAR_MONITOR_PIN</span></code>, move it from <code class="docutils literal notranslate"><span class="pre">[ATC]</span></code> to <code class="docutils literal notranslate"><span class="pre">[DISPLAY]</span></code>.</p></li>
+<li><p>Make the first tool changes with the rapid override turned down.</p></li>
+</ol>
+</section>
+<section id="step-5-rack-macros">
+<h4>Step 5: Rack macros<a class="headerlink" href="#step-5-rack-macros" title="Link to this heading"></a></h4>
+<p>After step 4, copy <code class="docutils literal notranslate"><span class="pre">toolchange.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">m13.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">m21.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">m22.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">m24.ngc</span></code> and <code class="docutils literal notranslate"><span class="pre">m25.ngc</span></code> from <code class="docutils literal notranslate"><span class="pre">~/linuxcnc/configs/rack_atc_sim/macros_sim</span></code> into your <code class="docutils literal notranslate"><span class="pre">subroutines</span></code> folder. Use <code class="docutils literal notranslate"><span class="pre">rack_atc_sim_mm</span></code> for a metric machine. They replace the carousel versions from step 4.</p>
+</section>
+<section id="step-6-sample-configurations">
+<h4>Step 6: Sample configurations<a class="headerlink" href="#step-6-sample-configurations" title="Link to this heading"></a></h4>
+<p>Start the new name from now on. The earlier INI files stay in your folder after the update, but they are no longer maintained.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Earlier</p></th>
+<th class="head"><p>Now</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">atc_sim/vmc_index_inch.ini</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">atc_sim/vmc_index.ini</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">atc_sim/vmc_index_metric.ini</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">atc_sim_mm/vmc_index_mm.ini</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">atc_sim/vmc_graycode_inch.ini</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">atc_sim/vmc_graycode.ini</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">atc_sim/vmc_graycode_metric.ini</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">atc_sim_mm/vmc_graycode_mm.ini</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rack_atc_sim/vmc_index_inch.ini</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rack_atc_sim/vmc_index.ini</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rack_atc_sim/vmc_index_metric.ini</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rack_atc_sim_mm/vmc_index_mm.ini</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Do not start <code class="docutils literal notranslate"><span class="pre">vmc_index_metric.ini</span></code> or <code class="docutils literal notranslate"><span class="pre">vmc_graycode_metric.ini</span></code> in <code class="docutils literal notranslate"><span class="pre">atc_sim</span></code> again. That folder now holds inch values only, and a metric INI reads them as millimeters: the load height of -3.9 in would become -3.9 mm.</p>
+</div>
+<p>An update overwrites the files in the sample folders. Keep the configuration of a real machine in a folder with a name of its own.</p>
+</section>
+</section>
+<section id="what-is-new">
+<h3>What Is New<a class="headerlink" href="#what-is-new" title="Link to this heading"></a></h3>
+<section id="atc-setup-on-the-screen">
+<h4>ATC setup on the screen<a class="headerlink" href="#atc-setup-on-the-screen" title="Link to this heading"></a></h4>
+<p>Each field on the carousel and rack setup pages is saved as soon as it is entered. The fields can be edited while the machine is on, homed and idle. On a rack, ATC RACK ID is worked out from the pocket positions, so the UPDATE button is gone.</p>
+<img alt="Rack setup page" class="align-center" src="../../_images/2026_12_atc_setup_rack.png" />
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>The carousel is drawn for the number of pockets entered, from 1 to 60.</p>
+<img alt="Carousel drawn with 8, 12 and 20 pockets" class="align-center" src="../../_images/2026_12_carousel_pocket_counts.png" />
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="manual-tool-changes-at-the-atc">
+<h4>Manual tool changes at the ATC<a class="headerlink" href="#manual-tool-changes-at-the-atc" title="Link to this heading"></a></h4>
+<p>With the new macros, the ATC parks and a window asks for the tool when:</p>
+<ul class="simple">
+<li><p>the tool called for is not in the carousel or rack</p></li>
+<li><p>the tool in the spindle has no empty pocket to go to</p></li>
+<li><p>the tool’s <strong>ATC</strong> column in the tool table is FALSE, for tools too large to fit between the pockets</p></li>
+</ul>
+<img alt="Window asking for a tool to be loaded, and red window asking for a tool to be removed" class="align-center" src="../../_images/2026_12_manual_change_dialogs.png" />
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Red text means a tool has to come out of the spindle. Take it out before pressing resume. The next tool can be fetched straight away, and a tool still in the spindle would be driven into it.</p>
+</div>
+<ul class="simple">
+<li><p><strong>Drawbar interlock, optional.</strong> Set <code class="docutils literal notranslate"><span class="pre">[DISPLAY]</span> <span class="pre">DRAWBAR_MONITOR_PIN</span></code> and resume does nothing until the drawbar has been pressed and released.</p></li>
+<li><p><strong>Manual tool change position, optional.</strong> The head moves to a set X, Y and Z before the window appears, so the spindle comes to the operator.</p></li>
+</ul>
+<p>Both are described in the <a class="reference internal" href="../configuration/machine_config.html#atc-setup"><span class="std std-ref">ATC section of the setup guide</span></a>.</p>
+</section>
+<section id="tool-changes-stop-until-the-heights-are-set">
+<h4>Tool changes stop until the heights are set<a class="headerlink" href="#tool-changes-stop-until-the-heights-are-set" title="Link to this heading"></a></h4>
+<p>With the new macros, a tool change stops before anything moves if the load height is not below the safe Z height. Both read 0 until they are entered, and the spindle would otherwise release the tool at machine Z0, above the pocket.</p>
+<img alt="Message shown when the ATC heights are not set" class="align-center" src="../../_images/2026_12_atc_height_message.png" />
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="number-entry">
+<h4>Number entry<a class="headerlink" href="#number-entry" title="Link to this heading"></a></h4>
+<p>Number fields take a sum or a fraction, such as <code class="docutils literal notranslate"><span class="pre">5+3/8</span></code> or <code class="docutils literal notranslate"><span class="pre">50/2</span></code>. A bar under the field is blue while the entry can be accepted and red when it cannot.</p>
+<img alt="Blue bar under a sum, red bar under an entry with two decimal points" class="align-center" src="../../_images/2026_12_number_entry_bar.png" />
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<p>A length in the tool table can also be typed with its unit, such as <code class="docutils literal notranslate"><span class="pre">12.7mm</span></code> or <code class="docutils literal notranslate"><span class="pre">0.5in</span></code>. It is converted to the units of the machine.</p>
+<img alt="12.7mm typed into an inch tool table becomes 0.5000" class="align-center" src="../../_images/2026_12_tool_table_units.png" />
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+</section>
+<section id="metric-sample-configurations">
+<h4>Metric sample configurations<a class="headerlink" href="#metric-sample-configurations" title="Link to this heading"></a></h4>
+<p>Each sample has its metric version in a folder beside it: <code class="docutils literal notranslate"><span class="pre">probe_basic_mm</span></code>, <code class="docutils literal notranslate"><span class="pre">probe_basic_lathe_mm</span></code>, <code class="docutils literal notranslate"><span class="pre">atc_sim_mm</span></code> and <code class="docutils literal notranslate"><span class="pre">rack_atc_sim_mm</span></code>. Settings are saved per folder, so inch and metric in one folder loaded each other’s values.</p>
+</section>
+<section id="other-changes">
+<h4>Other changes<a class="headerlink" href="#other-changes" title="Link to this heading"></a></h4>
+<ul class="simple">
+<li><p><strong>FIND M6</strong> stops only at real tool changes. It skips comments and codes such as M60, and starts from the top when a program is loaded.</p></li>
+<li><p>The screen shows the spindle direction (M3, M4, M5) correctly while a program runs.</p></li>
+<li><p>QtPyVCP starts on LinuxCNC 2.9 again.</p></li>
+<li><p>The lathe samples have more tools in their tool tables, and the metric lathe sample uses round metric values.</p></li>
+<li><p>The release notes link on the STATUS tab works again.</p></li>
+</ul>
+</section>
+</section>
+</section>
 <section id="july-17-2026-develop-update-release-notes">
 <h2>July 17, 2026 - Develop Update Release Notes<a class="headerlink" href="#july-17-2026-develop-update-release-notes" title="Link to this heading"></a></h2>
 <p><strong>Database Tool Table for Mill Configurations</strong></p>
@@ -120,7 +393,7 @@
 <li><p>The dialog now words the prompt for what the operator actually has to do. Manual removals show a bright red warning naming the cause (tool flagged non storable, or carousel full) instead of a routine-looking “insert tool” prompt, since confirming a removal without actually removing the tool could crash an oversize tool into the carousel on a later store attempt. An optional warning icon on the dialog is supported via the <code class="docutils literal notranslate"><span class="pre">toolchange_dialog_pb.ui</span></code> file, and terminal recovery commands for ending a manual change are documented in the Carousel ATC Setup page.</p></li>
 <li><p>Optional drawbar interlock: set <code class="docutils literal notranslate"><span class="pre">[ATC]</span> <span class="pre">DRAWBAR_MONITOR_PIN</span></code> to a HAL pin or signal reflecting drawbar actuation and the dialog resume button stays disabled during a manual removal until the drawbar has been pressed and released - physical evidence the tool came out. Fails open (button enables, error logged) if the pin cannot be read, so a misconfiguration can never strand the operator mid-change.</p></li>
 <li><p>Optional <code class="docutils literal notranslate"><span class="pre">[ATC]</span> <span class="pre">MANUAL_CHANGE_X</span></code> / <code class="docutils literal notranslate"><span class="pre">MANUAL_CHANGE_Y</span></code> move the head to a convenient position for hand swaps.</p></li>
-<li><p>Documented in <a class="reference internal" href="../configuration/atc_setup.html"><span class="doc">Carousel ATC Setup</span></a>.</p></li>
+<li><p>Documented in <a class="reference internal" href="../configuration/machine_config.html#atc-setup"><span class="std std-ref">Step 6: Set up the ATC (ATC machines only)</span></a>.</p></li>
 </ul>
 </section>
 </section>

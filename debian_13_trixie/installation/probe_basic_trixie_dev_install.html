@@ -9,6 +9,7 @@
   <title>Probe Basic Trixie Developer Installation &mdash; ProbeBasic  documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/tables.css?v=a7f326d0" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
@@ -159,11 +160,11 @@ git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Lcvet
 <section id="uninstall">
 <h2>Uninstall<a class="headerlink" href="#uninstall" title="Link to this heading"></a></h2>
 <blockquote>
-<div><p>Since this is a virtual environment (venv) run-in-place install, uninstalling is simply a matter of deleting the dev folder. Run the following command in terminal:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>-rf<span class="w"> </span>~/dev
+<div><p>Since this is a virtual environment (venv) run-in-place install, uninstalling is simply a matter of deleting the folders the installer created in the dev folder. Run the following command in terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rm<span class="w"> </span>-rf<span class="w"> </span>~/dev/venv<span class="w"> </span>~/dev/qtpyvcp<span class="w"> </span>~/dev/probe_basic<span class="w"> </span>~/dev/qtpyvcp-trixie-installer
 </pre></div>
 </div>
-<p>Probe Basic and QtPyVCP are now fully removed. Your LinuxCNC installation is unaffected.</p>
+<p>This removes QtPyVCP, Probe Basic, their virtual environment and the installer. Anything else in the dev folder is left alone, as are your machine configurations in <code class="docutils literal notranslate"><span class="pre">~/linuxcnc/configs</span></code> and your LinuxCNC installation.</p>
 </div></blockquote>
 </section>
 </section>

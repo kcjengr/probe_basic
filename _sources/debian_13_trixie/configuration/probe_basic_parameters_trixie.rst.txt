@@ -228,6 +228,10 @@ Probe Basic Parameters Trixie
      - Touch Probe
      - Persistent
      - Calibrate on Y Error
+   * - 3971
+     - ATC Tool Change
+     - Persistent
+     - Carousel Step Time, milliseconds per pocket (ATC tab graphic only)
    * - 3972
      - Tool Change
      - Persistent
@@ -235,27 +239,27 @@ Probe Basic Parameters Trixie
    * - 3973
      - ATC Tool Change
      - Persistent
-     - Rack Pocket Count
+     - ATC Pocket Count (carousel or rack)
    * - 3974
      - ATC Tool Change
      - Persistent
-     - Rack ATC User Parameter 1
+     - ATC User Parameter 1 (carousel or rack)
    * - 3975
      - ATC Tool Change
      - Persistent
-     - Rack ATC User Parameter 2
+     - ATC User Parameter 2 (carousel or rack)
    * - 3976
      - ATC Tool Change
      - Persistent
-     - Rack ATC User Parameter 3
+     - ATC User Parameter 3 (carousel or rack)
    * - 3977
      - ATC Tool Change
      - Persistent
-     - Rack ATC User Parameter 4
+     - ATC User Parameter 4 (carousel or rack)
    * - 3978
      - ATC Tool Change
      - Persistent
-     - Rack ATC User Parameter 5
+     - ATC User Parameter 5 (carousel or rack)
    * - 3979
      - ATC Tool Change
      - Persistent
@@ -267,11 +271,11 @@ Probe Basic Parameters Trixie
    * - 3981
      - ATC Tool Change
      - Persistent
-     - Rack ATC Load Height Spindle on Tool
+     - ATC Load Height, spindle on tool (carousel or rack)
    * - 3982
      - ATC Tool Change
      - Persistent
-     - Rack ATC Safe Z Clearance Height for Tool
+     - ATC Safe Z Clearance Height for Tool (carousel or rack)
    * - 3983
      - ATC Tool Change
      - Persistent
@@ -308,6 +312,22 @@ Probe Basic Parameters Trixie
      - ATC Tool Change
      - Persistent
      - Used to track the current tool loaded in the spindle
+   * - 3992
+     - ATC Tool Change
+     - Persistent
+     - Manual tool change position on/off (carousel or rack)
+   * - 3993
+     - ATC Tool Change
+     - Persistent
+     - Manual tool change position X axis machine coordinate
+   * - 3994
+     - ATC Tool Change
+     - Persistent
+     - Manual tool change position Y axis machine coordinate
+   * - 3995
+     - ATC Tool Change
+     - Persistent
+     - Manual tool change position Z axis machine coordinate
    * - 4000
      - ATC Tool Change
      - Volatile
@@ -408,3 +428,7 @@ Probe Basic Parameters Trixie
      - ATC Pockets
      - Persistent
      - ATC Pocket 24 Parameter where tool number is recorded
+   * - 4025 - 4060
+     - ATC Pockets
+     - Persistent
+     - ATC Pockets 25 - 60, for carousels with more than 24 pockets. Not in the shipped var files, add them to yours, see :ref:`atc-setup`
