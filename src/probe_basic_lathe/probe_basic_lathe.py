@@ -18,6 +18,7 @@ from qtpyvcp import actions
 from qtpyvcp.plugins import getPlugin
 from qtpyvcp.utilities import logger
 from qtpyvcp.utilities.runtime_ui_loader import load_ui as load_runtime_ui
+from qtpyvcp.widgets.display_widgets.qtquick3d_backplot.qtquick3d_backplot import Qt3D0
 from qtpyvcp.widgets.form_widgets.main_window import VCPMainWindow
 from qtpyvcp.utilities.settings import getSetting, setSetting
 
@@ -255,10 +256,10 @@ class ProbeBasicLathe(VCPMainWindow):
 
         if lathe_back_mode:
             lathe_type = "BACK_TOOL_LATHE"
-            self.vtkbackplot.setViewXZ()
+            self.qt3d0.setViewXZ()
         elif lathe_mode:
             lathe_type = "LATHE"
-            self.vtkbackplot.setViewXZ2()
+            self.qt3d0.setViewXZ2()
         else:
             lathe_type = "LATHE"
 
@@ -281,7 +282,7 @@ class ProbeBasicLathe(VCPMainWindow):
         self._lathe_type = lathe_type
         if hasattr(self, "tabWidget") and hasattr(self, "main_tab"):
             self.tabWidget.currentChanged.connect(self._on_tab_changed_refresh_views)
-        QTimer.singleShot(0, self._refresh_vtk_view)
+        QTimer.singleShot(0, self._refresh_backplot_view)
         QTimer.singleShot(0, lambda: self._maybe_fit_backplot_program("startup"))
 
         # Set tool offset mode (absolute or master_tool) from INI file
@@ -656,7 +657,7 @@ class ProbeBasicLathe(VCPMainWindow):
 
     def _on_tab_changed_refresh_views(self, index):
         if hasattr(self, "tabWidget") and self.tabWidget.widget(index) is getattr(self, "main_tab", None):
-            QTimer.singleShot(0, self._refresh_vtk_view)
+            QTimer.singleShot(0, self._refresh_backplot_view)
             QTimer.singleShot(0, lambda: self._maybe_fit_backplot_program("main tab activated"))
 
     def _is_main_tab_active(self):
@@ -686,23 +687,23 @@ class ProbeBasicLathe(VCPMainWindow):
         if sig == self._last_backplot_fit_signature:
             return
 
-        self.vtkbackplot.setViewProgram('p')
-        self.vtkbackplot.update()
+        self.qt3d0.setViewProgram('p')
+        self.qt3d0.update()
         self._last_backplot_fit_signature = sig
 
     def _on_program_file_changed(self, _fname):
         QTimer.singleShot(0, lambda: self._maybe_fit_backplot_program("program file changed"))
 
-    def _refresh_vtk_view(self):
+    def _refresh_backplot_view(self):
         if getattr(self, "_lathe_type", "LATHE") == "BACK_TOOL_LATHE":
-            self.vtkbackplot.setViewXZ()
+            self.qt3d0.setViewXZ()
         else:
-            self.vtkbackplot.setViewXZ2()
-        self.vtkbackplot.update()
+            self.qt3d0.setViewXZ2()
+        self.qt3d0.update()
 
     def _enable_backplot_program_view_on_load(self):
         """Enable automatic setViewProgram when a new program is loaded."""
-        self.vtkbackplot.setProgramViewWhenLoadingProgram(True)
+        self.qt3d0.setProgramViewWhenLoadingProgram(True)
         self._status_plugin.file.notify(self._on_program_file_changed)
 
     def _finish_ui_setup(self):

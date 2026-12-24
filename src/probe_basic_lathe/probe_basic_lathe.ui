@@ -9,7 +9,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1927</width>
+    <width>1957</width>
     <height>1089</height>
    </rect>
   </property>
@@ -233,7 +233,7 @@
            <enum>QTabWidget::TabPosition::South</enum>
           </property>
           <property name="currentIndex">
-           <number>7</number>
+           <number>0</number>
           </property>
           <widget class="QWidget" name="main_tab">
            <property name="maximumSize">
@@ -4290,24 +4290,23 @@ QPushButton:checked {
                  </layout>
                 </widget>
                </item>
-               <item>
-                <widget class="Qt3D0" name="vtkbackplot">
-                 <property name="sizePolicy">
-                  <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
-                   <horstretch>0</horstretch>
-                   <verstretch>0</verstretch>
-                  </sizepolicy>
-                 </property>
-                 <property name="backgroundColor" stdset="0">
-                  <color>
-                   <red>32</red>
-                   <green>36</green>
-                   <blue>37</blue>
-                  </color>
-                 </property>
-                </widget>
-               </item>
               </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="Qt3D0" name="qt3d0">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>800</width>
+                <height>300</height>
+               </size>
+              </property>
              </widget>
             </item>
            </layout>
@@ -19679,10 +19678,10 @@ QPushButton[style='active'][flashState='false']{
                   <number>2</number>
                  </property>
                  <property name="valueFormat" stdset="0">
-                  <string>02.0f</string>
+                  <string>02</string>
                  </property>
                  <property name="pinType" stdset="0">
-                  <string>u32</string>
+                  <string>uint</string>
                  </property>
                 </widget>
                </item>
@@ -19750,10 +19749,10 @@ QPushButton[style='active'][flashState='false']{
                   <number>0</number>
                  </property>
                  <property name="valueFormat" stdset="0">
-                  <string>02.0f</string>
+                  <string>02</string>
                  </property>
                  <property name="pinType" stdset="0">
-                  <string>u32</string>
+                  <string>uint</string>
                  </property>
                 </widget>
                </item>
@@ -19821,10 +19820,10 @@ QPushButton[style='active'][flashState='false']{
                   <number>2</number>
                  </property>
                  <property name="valueFormat" stdset="0">
-                  <string>02.0f</string>
+                  <string>02</string>
                  </property>
                  <property name="pinType" stdset="0">
-                  <string>u32</string>
+                  <string>uint</string>
                  </property>
                 </widget>
                </item>
@@ -21616,7 +21615,7 @@ VCPSettingsLineEdit[style='inactive']{
                       <string>.0f</string>
                      </property>
                      <property name="pinType" stdset="0">
-                      <string>float</string>
+                      <string>real</string>
                      </property>
                      <property name="pinBaseName" stdset="0">
                       <string>spindle-encoder-rpm</string>
@@ -22541,8 +22540,8 @@ LOAD</string>
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>1927</width>
-     <height>25</height>
+     <width>1957</width>
+     <height>26</height>
     </rect>
    </property>
    <property name="minimumSize">
@@ -22764,6 +22763,7 @@ font: 11pt Probe Basic Bebas Mono;
    <class>Qt3D0</class>
    <extends>QWidget</extends>
    <header>qtpyvcp.widgets.display_widgets.designer_plugins</header>
+   <container>1</container>
   </customwidget>
   <customwidget>
    <class>NotificationWidget</class>
@@ -22989,50 +22989,18 @@ font: 11pt Probe Basic Bebas Mono;
    </hints>
   </connection>
   <connection>
-   <sender>pan_button</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>vtkbackplot</receiver>
-   <slot>enable_panning(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>139</x>
-     <y>70</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>454</x>
-     <y>195</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>path_button</sender>
-   <signal>clicked()</signal>
-   <receiver>vtkbackplot</receiver>
-   <slot>setViewPath()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>139</x>
-     <y>70</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>454</x>
-     <y>335</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
    <sender>btn_pause_mdi</sender>
    <signal>toggled(bool)</signal>
    <receiver>mdihistory</receiver>
    <slot>toggleQueue(bool)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>101</x>
-     <y>85</y>
+     <x>99</x>
+     <y>103</y>
     </hint>
     <hint type="destinationlabel">
-     <x>248</x>
-     <y>42</y>
+     <x>256</x>
+     <y>43</y>
     </hint>
    </hints>
   </connection>
@@ -23043,12 +23011,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>setEnabled(bool)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>126</x>
-     <y>81</y>
+     <x>261</x>
+     <y>95</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>81</y>
+     <x>426</x>
+     <y>95</y>
     </hint>
    </hints>
   </connection>
@@ -23059,12 +23027,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>submit()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>102</x>
-     <y>93</y>
+     <x>100</x>
+     <y>131</y>
     </hint>
     <hint type="destinationlabel">
-     <x>248</x>
-     <y>42</y>
+     <x>256</x>
+     <y>43</y>
     </hint>
    </hints>
   </connection>
@@ -23075,12 +23043,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>newFile()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>857</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>571</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23091,12 +23059,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>deleteItem()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>751</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>571</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23111,8 +23079,8 @@ font: 11pt Probe Basic Bebas Mono;
      <y>85</y>
     </hint>
     <hint type="destinationlabel">
-     <x>248</x>
-     <y>42</y>
+     <x>256</x>
+     <y>43</y>
     </hint>
    </hints>
   </connection>
@@ -23127,8 +23095,8 @@ font: 11pt Probe Basic Bebas Mono;
      <y>85</y>
     </hint>
     <hint type="destinationlabel">
-     <x>248</x>
-     <y>42</y>
+     <x>256</x>
+     <y>43</y>
     </hint>
    </hints>
   </connection>
@@ -23143,8 +23111,8 @@ font: 11pt Probe Basic Bebas Mono;
      <y>71</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>136</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23155,12 +23123,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>rename()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>1084</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>571</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23171,12 +23139,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>click()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>110</x>
-     <y>77</y>
+     <x>115</x>
+     <y>663</y>
     </hint>
     <hint type="destinationlabel">
-     <x>102</x>
-     <y>93</y>
+     <x>100</x>
+     <y>131</y>
     </hint>
    </hints>
   </connection>
@@ -23187,28 +23155,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>doFileTransfer()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>655</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>machine_zoom_button</sender>
-   <signal>clicked()</signal>
-   <receiver>vtkbackplot</receiver>
-   <slot>setViewMachine()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>139</x>
-     <y>70</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>454</x>
-     <y>335</y>
+     <x>571</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23219,12 +23171,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>newFolder()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>146</x>
-     <y>81</y>
+     <x>988</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>571</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23235,12 +23187,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>clearQueue()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>93</x>
-     <y>85</y>
+     <x>91</x>
+     <y>103</y>
     </hint>
     <hint type="destinationlabel">
-     <x>248</x>
-     <y>42</y>
+     <x>256</x>
+     <y>43</y>
     </hint>
    </hints>
   </connection>
@@ -23251,44 +23203,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>saveOffsetTable()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>82</y>
+     <x>403</x>
+     <y>633</y>
     </hint>
     <hint type="destinationlabel">
      <x>410</x>
      <y>464</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>clear_button</sender>
-   <signal>clicked()</signal>
-   <receiver>vtkbackplot</receiver>
-   <slot>clearLivePlot()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>139</x>
-     <y>70</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>454</x>
-     <y>195</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>program_zoom_button</sender>
-   <signal>clicked()</signal>
-   <receiver>vtkbackplot</receiver>
-   <slot>setViewProgram()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>139</x>
-     <y>70</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>454</x>
-     <y>233</y>
     </hint>
    </hints>
   </connection>
@@ -23299,12 +23219,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>runFromSelection()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>76</x>
-     <y>85</y>
+     <x>74</x>
+     <y>113</y>
     </hint>
     <hint type="destinationlabel">
-     <x>248</x>
-     <y>42</y>
+     <x>256</x>
+     <y>43</y>
     </hint>
    </hints>
   </connection>
@@ -23315,28 +23235,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>setEnabled(bool)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>126</x>
-     <y>81</y>
+     <x>261</x>
+     <y>95</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>81</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>zoom_out_button</sender>
-   <signal>clicked()</signal>
-   <receiver>vtkbackplot</receiver>
-   <slot>zoomOut()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>139</x>
-     <y>70</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>454</x>
-     <y>195</y>
+     <x>426</x>
+     <y>95</y>
     </hint>
    </hints>
   </connection>
@@ -23347,8 +23251,8 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>animateClick()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>161</x>
-     <y>79</y>
+     <x>964</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
      <x>398</x>
@@ -23363,12 +23267,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>removeSelectedItem()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>76</x>
-     <y>85</y>
+     <x>74</x>
+     <y>103</y>
     </hint>
     <hint type="destinationlabel">
-     <x>248</x>
-     <y>42</y>
+     <x>256</x>
+     <y>43</y>
     </hint>
    </hints>
   </connection>
@@ -23379,12 +23283,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>loadSelectedFile()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>1080</x>
+     <y>95</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>571</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23395,12 +23299,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>ejectDevice()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>426</x>
+     <y>95</y>
     </hint>
     <hint type="destinationlabel">
-     <x>126</x>
-     <y>81</y>
+     <x>261</x>
+     <y>95</y>
     </hint>
    </hints>
   </connection>
@@ -23411,8 +23315,8 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>loadOffsetTable()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>82</y>
+     <x>528</x>
+     <y>633</y>
     </hint>
     <hint type="destinationlabel">
      <x>507</x>
@@ -23427,12 +23331,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>rename()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>248</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>136</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23443,12 +23347,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>copySelectionToGcodeEditor()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>96</x>
-     <y>85</y>
+     <x>94</x>
+     <y>113</y>
     </hint>
     <hint type="destinationlabel">
-     <x>248</x>
-     <y>42</y>
+     <x>256</x>
+     <y>43</y>
     </hint>
    </hints>
   </connection>
@@ -23459,12 +23363,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>transferFile(QString)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>76</y>
+     <x>571</x>
+     <y>163</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>136</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23475,8 +23379,8 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>loadToolTable()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>161</x>
-     <y>79</y>
+     <x>964</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
      <x>121</x>
@@ -23491,8 +23395,8 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>addTool()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>141</x>
-     <y>79</y>
+     <x>486</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
      <x>121</x>
@@ -23507,8 +23411,8 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>setHidden(bool)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>559</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
      <x>441</x>
@@ -23523,28 +23427,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>saveToolTable()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>141</x>
-     <y>79</y>
+     <x>715</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
      <x>121</x>
      <y>76</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>zoom_in_button</sender>
-   <signal>clicked()</signal>
-   <receiver>vtkbackplot</receiver>
-   <slot>zoomIn()</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>139</x>
-     <y>70</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>454</x>
-     <y>195</y>
     </hint>
    </hints>
   </connection>
@@ -23555,8 +23443,8 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>setDisabled(bool)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>76</y>
+     <x>136</x>
+     <y>163</y>
     </hint>
     <hint type="destinationlabel">
      <x>98</x>
@@ -23571,28 +23459,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>runSelection()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>86</x>
-     <y>85</y>
+     <x>84</x>
+     <y>113</y>
     </hint>
     <hint type="destinationlabel">
-     <x>248</x>
-     <y>42</y>
-    </hint>
-   </hints>
-  </connection>
-  <connection>
-   <sender>view_breadcrumbs</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>vtkbackplot</receiver>
-   <slot>enableBreadcrumbs(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>139</x>
-     <y>70</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>454</x>
-     <y>195</y>
+     <x>256</x>
+     <y>43</y>
     </hint>
    </hints>
   </connection>
@@ -23619,8 +23491,8 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>deleteSelectedTool()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>141</x>
-     <y>79</y>
+     <x>257</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
      <x>121</x>
@@ -23635,12 +23507,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>deleteItem()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>134</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>136</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23651,12 +23523,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>viewParentDirectory()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>131</x>
-     <y>81</y>
+     <x>583</x>
+     <y>95</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>571</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23667,12 +23539,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>transferFile(QString)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>76</y>
+     <x>136</x>
+     <y>163</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>571</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23683,12 +23555,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>doFileTransfer()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>430</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>136</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23699,12 +23571,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>setHidden(bool)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>559</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>81</y>
+     <x>655</x>
+     <y>639</y>
     </hint>
    </hints>
   </connection>
@@ -23715,8 +23587,8 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>deleteSelectedOffset()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>82</y>
+     <x>142</x>
+     <y>633</y>
     </hint>
     <hint type="destinationlabel">
      <x>139</x>
@@ -23747,12 +23619,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>removeAll()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>85</x>
-     <y>85</y>
+     <x>83</x>
+     <y>103</y>
     </hint>
     <hint type="destinationlabel">
-     <x>248</x>
-     <y>42</y>
+     <x>256</x>
+     <y>43</y>
     </hint>
    </hints>
   </connection>
@@ -23763,12 +23635,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>setRootPath(QString)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>126</x>
-     <y>81</y>
+     <x>261</x>
+     <y>95</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>136</x>
+     <y>163</y>
     </hint>
    </hints>
   </connection>
@@ -23779,8 +23651,8 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>clearOffsetTable()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>82</y>
+     <x>291</x>
+     <y>633</y>
     </hint>
     <hint type="destinationlabel">
      <x>260</x>
@@ -23795,12 +23667,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>EditorReadWrite(bool)</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>1237</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>1225</x>
+     <y>158</y>
     </hint>
    </hints>
   </connection>
@@ -23811,12 +23683,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>findDialog()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>121</x>
-     <y>81</y>
+     <x>1356</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>1225</x>
+     <y>158</y>
     </hint>
    </hints>
   </connection>
@@ -23827,12 +23699,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>saveFile()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>101</x>
-     <y>81</y>
+     <x>1455</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>1225</x>
+     <y>158</y>
     </hint>
    </hints>
   </connection>
@@ -23843,12 +23715,12 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>saveFileAs()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>101</x>
-     <y>81</y>
+     <x>1554</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>1225</x>
+     <y>158</y>
     </hint>
    </hints>
   </connection>
@@ -23859,12 +23731,92 @@ font: 11pt Probe Basic Bebas Mono;
    <slot>undo()</slot>
    <hints>
     <hint type="sourcelabel">
-     <x>101</x>
-     <y>81</y>
+     <x>1653</x>
+     <y>639</y>
     </hint>
     <hint type="destinationlabel">
-     <x>121</x>
-     <y>76</y>
+     <x>1225</x>
+     <y>158</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>zoom_in_button</sender>
+   <signal>clicked()</signal>
+   <receiver>qt3d0</receiver>
+   <slot>zoomIn()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>864</x>
+     <y>123</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>956</x>
+     <y>144</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>zoom_out_button</sender>
+   <signal>clicked()</signal>
+   <receiver>qt3d0</receiver>
+   <slot>zoomOut()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>876</x>
+     <y>172</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>948</x>
+     <y>176</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>program_zoom_button</sender>
+   <signal>clicked()</signal>
+   <receiver>qt3d0</receiver>
+   <slot>setViewProgram()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>849</x>
+     <y>218</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>1111</x>
+     <y>237</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>machine_zoom_button</sender>
+   <signal>clicked()</signal>
+   <receiver>qt3d0</receiver>
+   <slot>setViewMachine()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>833</x>
+     <y>286</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>948</x>
+     <y>292</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>clear_button</sender>
+   <signal>clicked()</signal>
+   <receiver>qt3d0</receiver>
+   <slot>clearLivePlot()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>880</x>
+     <y>397</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>1053</x>
+     <y>387</y>
     </hint>
    </hints>
   </connection>
@@ -23887,12 +23839,12 @@ font: 11pt Probe Basic Bebas Mono;
   </property>
  </designerdata>
  <buttongroups>
-  <buttongroup name="sidebartabGroup"/>
-  <buttongroup name="gcodemdibtnGroup"/>
-  <buttongroup name="feedtypebtnGroup"/>
-  <buttongroup name="rpmcontrolbtnGroup"/>
-  <buttongroup name="spindlerpmsourcebtnGroup"/>
   <buttongroup name="btngrpMdi"/>
+  <buttongroup name="sidebartabGroup"/>
+  <buttongroup name="feedtypebtnGroup"/>
+  <buttongroup name="gcodemdibtnGroup"/>
   <buttongroup name="lathecontrolpointbtngroup"/>
+  <buttongroup name="spindlerpmsourcebtnGroup"/>
+  <buttongroup name="rpmcontrolbtnGroup"/>
  </buttongroups>
 </ui>
