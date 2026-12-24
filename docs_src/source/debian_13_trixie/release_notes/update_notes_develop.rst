@@ -187,6 +187,26 @@ An update overwrites the files in the sample folders. Keep the configuration of 
 What Is New
 ~~~~~~~~~~~
 
+New backplot
+^^^^^^^^^^^^
+
+The program on the main screen is drawn by a new backplot. It uses Qt Quick 3D in place of VTK.
+
+.. image:: ../../images/release_notes/2026_12_backplot.png
+   :align: center
+   :alt: A lathe and a mill program part way through, with the tool on the path
+
+|
+
+- The tool is drawn on mills as well as on lathes.
+- The path moves with a G92 offset.
+- An edited program is drawn again when it is saved or reloaded. A program that cannot be read no longer leaves the previous one on the screen.
+- The machine box shows machine positions and the program box shows its size.
+- **Show Work Origins** in the VIEW menu marks each work offset the program uses with its name.
+- A linear axis on the table does not move the drawn path or the machine model.
+
+VTK is not needed any more. ``sudo apt autoremove`` removes it.
+
 ATC setup on the screen
 ^^^^^^^^^^^^^^^^^^^^^^^
 
