@@ -24,7 +24,7 @@ At minimum, ``MACHINE_PARTS`` must point to your YAML file. Axis ownership
 After VTK is configured, build the ``MACHINE_PARTS`` YAML.
 
 This guide shows how to build a ``MACHINE_PARTS`` YAML file for common machine
-kinematic combinations used by the VTK backplot machine simulation.
+kinematic combinations used by the backplot machine simulation.
 
 The YAML describes a machine as a parent-child assembly tree. Each moving node is
 configured as either:

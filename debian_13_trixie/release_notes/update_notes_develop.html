@@ -295,6 +295,24 @@ net tool-number    iocontrol.0.tool-prep-number  =&gt;  qtpyvcp_manualtoolchange
 </section>
 <section id="what-is-new">
 <h3>What Is New<a class="headerlink" href="#what-is-new" title="Link to this heading"></a></h3>
+<section id="new-backplot">
+<h4>New backplot<a class="headerlink" href="#new-backplot" title="Link to this heading"></a></h4>
+<p>The program on the main screen is drawn by a new backplot. It uses Qt Quick 3D in place of VTK.</p>
+<img alt="A lathe and a mill program part way through, with the tool on the path" class="align-center" src="../../_images/2026_12_backplot.png" />
+<div class="line-block">
+<div class="line"><br /></div>
+</div>
+<ul class="simple">
+<li><p>The tool is drawn on mills as well as on lathes.</p></li>
+<li><p>The path moves with a G92 offset.</p></li>
+<li><p>An edited program is drawn again when it is saved or reloaded. A program that cannot be read no longer leaves the previous one on the screen.</p></li>
+<li><p>The machine box shows machine positions and the program box shows its size.</p></li>
+<li><p><strong>Show Work Origins</strong> in the VIEW menu marks each work offset the program uses with its name.</p></li>
+<li><p><strong>Show G53 Moves</strong> in the VIEW menu, turned off, hides the rapids to and from machine positions (G53, G28, G30). <strong>Show Rapids</strong>, turned off, hides all rapids. Both are on again after a restart.</p></li>
+<li><p>A linear axis on the table does not move the drawn path or the machine model.</p></li>
+</ul>
+<p>VTK is not needed any more. <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">autoremove</span></code> removes it.</p>
+</section>
 <section id="atc-setup-on-the-screen">
 <h4>ATC setup on the screen<a class="headerlink" href="#atc-setup-on-the-screen" title="Link to this heading"></a></h4>
 <p>Each field on the carousel and rack setup pages is saved as soon as it is entered. The fields can be edited while the machine is on, homed and idle. On a rack, ATC RACK ID is worked out from the pocket positions, so the UPDATE button is gone.</p>
