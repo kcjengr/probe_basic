@@ -203,6 +203,7 @@ The program on the main screen is drawn by a new backplot. It uses Qt Quick 3D i
 - An edited program is drawn again when it is saved or reloaded. A program that cannot be read no longer leaves the previous one on the screen.
 - The machine box shows machine positions and the program box shows its size.
 - **Show Work Origins** in the VIEW menu marks each work offset the program uses with its name.
+- **Show G53 Moves** in the VIEW menu, turned off, hides the rapids to and from machine positions (G53, G28, G30). **Show Rapids**, turned off, hides all rapids. Both are on again after a restart.
 - A linear axis on the table does not move the drawn path or the machine model.
 
 VTK is not needed any more. ``sudo apt autoremove`` removes it.
