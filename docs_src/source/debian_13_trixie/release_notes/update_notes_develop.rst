@@ -294,6 +294,10 @@ Other changes
 - QtPyVCP starts on LinuxCNC 2.9 again.
 - The lathe samples have more tools in their tool tables, and the metric lathe sample uses round metric values.
 - The release notes link on the STATUS tab works again.
+- The plot shows the tool again, on mill and lathe.
+- A program saved again by a CAM program or an editor is read again by the plot and the editor, every time.
+- The E-stop button stays on E-stop while a physical E-stop is still pressed.
+- The toolpath turns back when the rotation of a work offset is set back to 0.
 
 July 17, 2026 - Develop Update Release Notes
 --------------------------------------------
