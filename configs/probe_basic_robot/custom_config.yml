@@ -14,9 +14,10 @@ data_plugins:
     provider: qtpyvcp.plugins.clock:Clock
 
   tooltable:
-    provider: qtpyvcp.plugins.tool_table:ToolTable
+    provider: qtpyvcp.plugins.db_tool_table:DBToolTable
     kwargs:
-        columns: TXYZABCDR
+      columns: {{ ini.DISPLAY.tool_table_columns }}
+      extras: mill
 
   persistent_data_manager:
     provider: qtpyvcp.plugins.persistent_data_manager:PersistentDataManager
