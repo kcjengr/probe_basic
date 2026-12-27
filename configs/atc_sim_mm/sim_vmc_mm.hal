@@ -6,10 +6,10 @@
 # load the vismach model
 loadusr -W ./vmcgui
 
-loadrt wcomp names=xlim,ylim,zlim,armsw,drawsw,locksw
+loadrt wcomp names=xlim,ylim,zlim,armsw,drawsw,locksw,atpocket,centered
 loadrt mux2 names=armpos,drawpos,lockpos,mux2.0
 loadrt mux4 names=cardir
-loadrt sum2 names=carpos,spindlepos
+loadrt sum2 names=carpos,spindlepos,enc,offcenter
 loadrt limit2 names=armlim,drawlim,locklim,spindlelim
 
 addf xlim servo-thread
@@ -64,8 +64,25 @@ net car-cw cardir.sel0
 net car-ccw cardir.sel1
 net car-dir cardir.out carpos.in0
 net car-pos carpos.out carpos.in1 vmcgui.carousel
+loadrt scale count=4
+
+# the encoder reads the pocket number, 1 to 12, and changes midway between two pockets
+# (pocket = position - 12 x whole turns + 1, the 1000 turns keep it above zero)
+addf scale.2 servo-thread
+addf to-sint.3 servo-thread
+addf to-real.2 servo-thread
+addf enc servo-thread
 addf to-uint.0 servo-thread
-net car-pos to-uint.0.in 
+setp scale.2.gain 0.0833333333333333
+setp scale.2.offset 1000.0416666666667
+setp enc.gain0 1
+setp enc.gain1 -12
+setp enc.offset 12001.5
+net car-pos scale.2.in enc.in0
+net enc-turns scale.2.out to-sint.3.in
+net enc-turns-int to-sint.3.out to-real.2.in
+net enc-turns-float to-real.2.out enc.in1
+net enc-pocket enc.out to-uint.0.in
 loadrt bin2gray
 addf bin2gray.0 servo-thread
 net sim-pocket-u to-uint.0.out bin2gray.0.in
@@ -82,29 +99,45 @@ net bit4 bitslice.0.out-04
 
 # pulse and index output variant (untidy modmaths)
 loadrt near count=3
-loadrt scale count=2
-addf to-real.0 servo-thread
+addf scale.3 servo-thread
 addf to-sint.0 servo-thread
+addf to-real.0 servo-thread
+addf offcenter servo-thread
+addf atpocket servo-thread
+addf centered servo-thread
 addf to-real.1 servo-thread
 addf to-sint.1 servo-thread
 addf scale.0 servo-thread
-addf near.1 servo-thread
 addf near.2 servo-thread
-net car-pos to-sint.0.in
+# how far the carousel is from the nearest pocket, -0.5 to 0.5 pocket (the 1000 keeps it above zero)
+setp scale.3.gain 1
+setp scale.3.offset 1000.5
+setp offcenter.gain1 -1
+setp offcenter.offset -0.5
+net car-pos scale.3.in
+net car-pos-shifted scale.3.out to-sint.0.in offcenter.in0
 net car-pos-int to-sint.0.out to-real.0.in
-net car-pos-float to-real.0.out near.1.in2
-net car-pos near.1.in1
-net pulse near.1.out
-setp near.1.difference 0.01
+net car-pos-float to-real.0.out offcenter.in1
+net car-off-center offcenter.out atpocket.in centered.in
+# the pocket sensor is on from 0.1 pocket before a pocket to 0.1 after it
+setp atpocket.min -0.1
+setp atpocket.max 0.1
+net pulse atpocket.out
+# the encoder reads the position when the carousel is centered on a pocket
+setp centered.min -0.01
+setp centered.max 0.01
+net enc-centered centered.out
 setp scale.0.gain 0.08333333
-setp scale.0.offset -1 # to show-off index homing
+# the 999 turns keep it above zero whichever way it turns, and the index comes on
+# 0.05 pocket before the pocket and goes off 0.05 after it
+setp scale.0.offset 999.0041667
 net car-pos scale.0.in
 net car-pos-div12 scale.0.out to-sint.1.in
 net car-pos-div12-int to-sint.1.out to-real.1.in
 net car-pos-div12-float to-real.1.out near.2.in2
 net car-pos-div12 near.2.in1
 net index near.2.out
-setp near.2.difference 0.009
+setp near.2.difference 0.0083333
 
 #simulated spindle
 addf spindlepos servo-thread

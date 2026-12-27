@@ -1,20 +1,74 @@
 # Probe Basic ATC Simulator
 
-The stock atc_carousle subroutines are build around the pulse/index tool change,
-so the gray-code carousel configs are untested and left as examples
-
 Metric version; the imperial one is in atc_sim
-vmc_index_mm.ini
-vmc_graycode_mm.ini
+
+vmc_index_mm.ini     carousel that counts pockets with a sensor (Geneva mechanism)
+vmc_stepper_mm.ini   carousel turned and positioned by a stepper or servo motor (toothed belt)
+vmc_graycode_mm.ini  carousel with a position encoder
+
+## The three kinds of carousel
+
+They differ only in how the carousel is turned. The arm, the drawbar, the tool change and the
+ATC setup page are the same for all three, and so is what the macros do: M10 P- goes to a
+pocket, M11 and M12 turn it one or more pockets, M13 finds or reads the position.
+
+### Pockets counted with a sensor: vmc_index_mm.ini
+
+HAL file toolchange_index.hal, macros in macros_sim.
+
+The motor runs until the pocket sensor has come on the right number of times. It suits a
+carousel with a Geneva mechanism, or anything else that stops it at the pocket by itself.
+It needs a home sensor and a pocket sensor. The home sensor comes on at pocket 1, together with
+the pocket sensor or shortly before it.
+
+### Stepper or servo motor: vmc_stepper_mm.ini
+
+HAL file toolchange_stepper.hal, macros in macros_stepper, settings in [CAROUSEL] in the INI.
+
+The motor turns the carousel to an exact position, so nothing has to count the pockets or stop
+the carousel mechanically. It is for a motor with step and direction inputs, from the parallel
+port or a Mesa card, and one home sensor anywhere on the turn.
+
+The home position is found with the first tool change after every start. It is forgotten when
+the machine is switched off, and when a turn is stopped halfway: the next tool change then finds
+it again before it goes on.
+
+For your own machine:
+
+1. Copy toolchange_stepper.hal and the macros_stepper folder to your config folder.
+2. In the INI, add toolchange_stepper.hal to the HAL files, put macros_stepper first in
+   SUBROUTINE_PATH (SUBROUTINE_PATH = macros_stepper:subroutines), and copy the [CAROUSEL]
+   section. sim_carousel_stepper.hal is for the simulation only.
+3. In toolchange_stepper.hal, connect the step and direction outputs and the home sensor. The
+   comments in the file say where.
+4. Work out SCALE, the motor steps for one pocket. Example: 200 steps for one motor turn, 8
+   microsteps, a 6:1 belt and 12 pockets give 200 x 8 x 6 / 12 = 800.
+5. Start with a low MAX_VELOCITY and MAX_ACCELERATION. Run M11: the carousel has to turn to the
+   next higher pocket number. If it turns the other way, make SCALE negative.
+6. Run M13. If pocket 1 is not in front afterwards, HOME_OFFSET is the distance it still has to
+   turn forward, in pockets.
+
+### Position encoder: vmc_graycode_mm.ini
+
+HAL file toolchange_gray.hal, macros in macros_encoder.
+
+The encoder reads which pocket the carousel is at, so there is no home sensor and nothing to
+find after a start. LinuxCNC's carousel component reads it and runs a forward and reverse motor.
+The example reads a gray code. The component also takes straight binary, BCD, or one sensor for
+every pocket: change encoding on the "loadrt carousel" line of toolchange_gray.hal, see
+"man carousel".
+
+For your own machine, copy toolchange_gray.hal and the macros_encoder folder, and put
+macros_encoder first in SUBROUTINE_PATH. The number of pockets on the "loadrt carousel" line
+has to be the same as on the ATC setup page.
 
 ## Tool table
 
-Both variants here run the unified database tool table
+All three run the unified database tool table
 ([EMCIO] DB_PROGRAM = ./tool_db.sh, TOOL_DB_FILE = mill_sim_tools_mm.db,
 custom_config.yml wires the DBToolTable plugin with the mill extras table)
 instead of a flat-file .tbl -- LinuxCNC and the tool page both read/write the
-same SQLite file, so they can never disagree. The index and graycode variants
-share mill_sim_tools_mm.db (same tool data, different carousel HAL encoding).
+same SQLite file, so they can never disagree. They share mill_sim_tools_mm.db.
 
 The tool page gets the unified table editor: core columns, the Mill Extras
 group, and user-defined custom columns (right-click the header).
@@ -80,7 +134,7 @@ hand it to the sim_pin window that already carries the carousel jog buttons. It 
 a momentary button (sim_pin mode=Hold: 1 while pressed, 0 on release), so a
 simulated manual removal runs exactly like a real one - press and release
 drawbar-button, then press resume on the dialog. The interlock is enabled in all
-four sim INIs; comment DRAWBAR_MONITOR_PIN out to run the sim without it.
+the sim INIs; comment DRAWBAR_MONITOR_PIN out to run the sim without it.
 
 UI buttons outside the dialog cannot help mid-change: MDI and action buttons are
 blocked while the remap macro is executing, and the modal dialog blocks clicks
@@ -108,9 +162,6 @@ This is a Vismach simulator config intended for testing out tool-changer configu
 The Vismach model combined with the sim_vmc.hal file features three axes
 with home and limit switches, a carousel with both gray-code and pulse/index outputs, 
 a locking bar and a power drawbar. 
-There are two alternative configs, one demonstrating gray-code carousel coding and the other demonstrating
-pulse/index.
-Note that the carousel component also supports straight-binary and individual sensors. 
 
 The "virtual" VMC is created by the sim_vmc.hal file and defines the following signals
 that my be used in the other HAL files

@@ -1,0 +1,41 @@
+o<carousel_move> sub
+
+; Stepper or servo carousel: turns it #1 pockets, + is forward (CW), - is reverse (CCW).
+; M10, M11 and M12 call this. The speeds and the home offset are in [CAROUSEL] in the INI.
+; The wiring is in toolchange_stepper.hal: M68 E2 sends the position in pockets from the
+; home sensor, M64 P3 lets the motor turn, input 4 is on once the carousel has arrived.
+
+#<speed> = #<_ini[CAROUSEL]MAX_VELOCITY>
+#<time_limit> = [ABS[#1] / #<speed> + #<speed> / #<_ini[CAROUSEL]MAX_ACCELERATION> + #<_ini[CAROUSEL]SETTLE_TIME> + 2]
+
+M66 E2 L0 ; the position now
+#<target> = [ROUND[#5399 - #<_ini[CAROUSEL]HOME_OFFSET>] + #1]
+#<pocket> = [[#<target> MOD #3973] + 1]
+
+(tells the atc widget how many steps to turn and which way)
+o100 if [#1 GT 0]
+    (DEBUG, EVAL[vcp.getWidget{"dynatc"}.rotate{#1, "cw"}])
+o100 else
+    #<reverse_steps> = [0 - #1]
+    (DEBUG, EVAL[vcp.getWidget{"dynatc"}.rotate{#<reverse_steps>, "ccw"}])
+o100 endif
+
+#3989 = 0 ; the home position counts as lost until the carousel has arrived
+M65 P3
+M68 E2 Q[#<target> + #<_ini[CAROUSEL]HOME_OFFSET>]
+M64 P3 ; turn
+M66 P4 L3 Q#<time_limit> ; wait until it has arrived
+#<arrived> = #5399
+M65 P3 ; motor stays where it is
+
+o110 if [#<arrived> LT 0]
+    (ABORT, The carousel did not reach the pocket in time)
+o110 endif
+
+#3989 = 1
+#3990 = #<pocket>
+#<_my_current_pocket> = #<pocket>
+
+o<carousel_move> endsub
+
+M2

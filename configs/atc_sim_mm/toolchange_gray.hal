@@ -1,28 +1,54 @@
-loadrt carousel pockets=10 dir=1 encoding=gray num_sense=4
-# to-sint.2 is loaded in hal_converters.tcl
-addf carousel.0 servo-thread
-addf to-sint.2 servo-thread # G-code analogue outputs are float-type
+# Tool changer with a carousel that has a gray code position encoder: the encoder always knows
+# which pocket the carousel is at, so there is no home sensor to find and nothing to count.
+# LinuxCNC's carousel part reads the encoder and runs a forward and reverse motor until the pocket
+# is there, the shorter way round. It also takes straight binary, BCD or one sensor for every pocket:
+# set encoding to binary, bcd or single, see "man carousel".
+#
+# It is used together with the macros in macros_encoder, which must come first in SUBROUTINE_PATH.
+#
+#   motion.digital-out-03   the macros ask for a turn
+#   motion.analog-out-02    the pocket to go to
+#   motion.analog-in-02     the pocket the encoder reads
+#   motion.digital-in-04    the carousel has arrived
 
-net car-enable motion.digital-out-00 carousel.0.enable
-net car-ready carousel.0.ready motion.digital-in-00
-net car-fwd carousel.0.motor-fwd
-#net car-rev carousel.0.motor-rev
+# pockets must be the same number as on the ATC setup page
+loadrt carousel pockets=12 dir=2 encoding=gray num_sense=4
+loadrt and2 names=car-there
+# to-sint.2 and to-real.3 are loaded in hal_converters.tcl
+addf to-sint.2 servo-thread # G-code analogue outputs are float-type
+addf carousel.0 servo-thread
+addf car-there servo-thread
+addf to-real.3 servo-thread
+
 net car-pos-req motion.analog-out-02 to-sint.2.in
 net car-pos-s32 to-sint.2.out carousel.0.pocket-number
+net car-enable motion.digital-out-03 carousel.0.enable car-there.in0
+net car-ready carousel.0.ready car-there.in1
+net car-arrived car-there.out motion.digital-in-04
+net car-pocket-s32 carousel.0.current-position to-real.3.in
+net car-pocket to-real.3.out motion.analog-in-02
+
+# The motor. On a real machine these go to the outputs for forward and reverse
+net car-cw carousel.0.motor-fwd
+net car-ccw carousel.0.motor-rev
+
+# The encoder. On a real machine these come from its four inputs
 net bit0 carousel.0.sense-0
 net bit1 carousel.0.sense-1
 net bit2 carousel.0.sense-2
 net bit3 carousel.0.sense-3
+# On when the carousel is centered on a pocket. Leave this line out if the encoder has no such
+# output, strobe is then always on
+net enc-centered carousel.0.strobe
 
-net car-lock motion.digital-out-01
-net car-locked motion.digital-in-01
+# Arm and drawbar, the same as with every other carousel
+net arm-act motion.digital-out-00
+net arm-in motion.digital-in-01
+net arm-out motion.digital-in-00
 
-net arm-act motion.digital-out-02
-net arm-in motion.digital-in-02
-net arm-out motion.digital-in-04
-
-net tool-release motion.digital-out-03
-net tool-released motion.digital-in-03
+net tool-release motion.digital-out-02
+net tool-released motion.digital-in-02
+net tool-locked motion.digital-in-05
 
 net tool-prep-loop iocontrol.0.tool-prepare iocontrol.0.tool-prepared
 net tool-change-loop iocontrol.0.tool-change iocontrol.0.tool-changed
@@ -36,5 +62,4 @@ net tool-change-loop iocontrol.0.tool-change iocontrol.0.tool-changed
 # be left latched on and silently defeat the interlock.
 net drawbar-button motion.digital-in-07
 
-loadusr sim_pin carousel.0.jog-fwd drawbar-button/mode=Hold
-
+loadusr sim_pin drawbar-button/mode=Hold

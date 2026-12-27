@@ -1,0 +1,58 @@
+o<m13> sub
+
+; Stepper or servo carousel: turn CW until the home sensor comes on, then go to pocket 1.
+; The wiring is in toolchange_stepper.hal: M64 P4 forgets the old home position, input 3 is on
+; once the home sensor has been found, HAL keeps the exact position where it came on.
+(PRINT, o<m13>)
+
+#<number_of_pockets> = #3973
+o100 if [#<number_of_pockets> LE 0]
+    (ABORT, ATC pocket count is not set, set it on the ATC setup page)
+o100 endif
+
+#<speed> = #<_ini[CAROUSEL]MAX_VELOCITY>
+#<ramp_time> = [#<speed> / #<_ini[CAROUSEL]MAX_ACCELERATION> + #<_ini[CAROUSEL]SETTLE_TIME> + 2]
+
+(DEBUG, EVAL[vcp.getWidget{"dynatc"}.atc_message{"REFERENCING"}])
+
+#3989 = 0
+M65 P3
+M64 P4 ; forget the old home position
+M68 E2 Q1 ; always one pocket ahead until the sensor is found, so it keeps turning
+M65 P4
+M64 P3 ; turn
+M66 P3 L3 Q[[#<number_of_pockets> + 1] / #<speed> + #<ramp_time>] ; one full turn at most
+o110 if [#5399 LT 0]
+    M65 P3
+    (DEBUG, EVAL[vcp.getWidget{"dynatc"}.atc_message{}])
+    (ABORT, The carousel made a full turn without finding its home sensor)
+o110 endif
+
+M68 E2 Q[#<_ini[CAROUSEL]HOME_OFFSET>] ; pocket 1
+M66 P4 L4 Q1
+M66 P4 L3 Q[[1 + ABS[#<_ini[CAROUSEL]HOME_OFFSET>]] / #<speed> + 2 * #<ramp_time>]
+#<arrived> = #5399
+M65 P3
+(DEBUG, EVAL[vcp.getWidget{"dynatc"}.atc_message{}])
+o120 if [#<arrived> LT 0]
+    (ABORT, The carousel did not reach pocket 1 after finding its home sensor)
+o120 endif
+
+#3989 = 1
+#3990 = 1
+#<_my_current_pocket> = 1
+(DEBUG, EVAL[vcp.getWidget{"dynatc"}.show_pocket{1}])
+
+#1 = 0
+o130 while [#1 LT #<number_of_pockets>]
+    #1 = [#1+1]
+    #2 = #[4000+#1]
+    (DEBUG, EVAL[vcp.getWidget{"dynatc"}.store_tool{#1, #2}])
+o130 endwhile
+
+M61 Q#3991 G43 H#3991
+
+(PRINT, o<m13> endsub)
+o<m13> endsub [1]
+
+M2

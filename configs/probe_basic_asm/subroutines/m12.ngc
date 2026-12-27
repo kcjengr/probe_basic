@@ -34,6 +34,9 @@ o125 endif
 (tells the atc widget how many steps to move and start moving reverse)
 (DEBUG, EVAL[vcp.getWidget{"dynatc"}.rotate{#<steps_to_move>, "ccw"}])
 
+; the pocket is not certain while it turns: a turn that is stopped halfway is followed by M13
+#3989 = 0
+
 M64 P3 ; Move atc motor REV
 
 o130 do
@@ -47,6 +50,7 @@ o130 do
 o130 while [#<steps_to_move> GT 0]
 
 M65 P3 ; Stop motor
+#3989 = 1
 
 #<_my_current_pocket> = #<current_pocket_runtime>
 

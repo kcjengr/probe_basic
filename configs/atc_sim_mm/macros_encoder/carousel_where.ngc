@@ -1,0 +1,14 @@
+o<carousel_where> sub
+
+; Carousel with a position encoder: returns the pocket the carousel is at, as #<_value>.
+
+; First use since start up, or the last turn did not finish: line the carousel picture up first
+o100 if [[EXISTS[#<_my_current_pocket>] EQ 0] OR [#3989 NE 1]]
+    M13
+o100 endif
+
+M66 E2 L0 ; the pocket the encoder reads
+
+o<carousel_where> endsub [#5399]
+
+M2

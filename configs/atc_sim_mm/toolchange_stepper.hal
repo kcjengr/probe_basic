@@ -1,0 +1,117 @@
+# Tool changer with a carousel turned by a stepper or servo motor with step and direction
+# inputs, for example through a toothed belt. The motor does the positioning: there is one home
+# sensor, and no Geneva mechanism and no sensor to count pockets with.
+#
+# The speeds, the steps per pocket and the home offset are in [CAROUSEL] in the INI file.
+# It is used together with the macros in macros_stepper, which must come first in SUBROUTINE_PATH.
+#
+# All positions here are in pockets: 1.0 is one pocket forward, to the next higher pocket number.
+#
+#   motion.digital-out-03   the macros let the motor turn
+#   motion.digital-out-04   the macros forget the old home position
+#   motion.analog-out-02    where to go, in pockets from the home sensor
+#   motion.analog-in-02     where the carousel is, in pockets from the home sensor
+#   motion.digital-in-03    the home position is known
+#   motion.digital-in-04    the carousel has arrived
+
+# ---- The motor -------------------------------------------------------------------------------
+# On a real machine with step outputs on the parallel port, add one more step generator to the
+# list you load for the axes, use its number in place of stepgen.0 below, and leave out the
+# three addf stepgen lines: your machine already has them. With a Mesa card, use the card's
+# step generator in the same way (position-scale, maxvel, maxaccel, enable, position-cmd and
+# position-fb have the same names there).
+loadrt stepgen step_type=0 ctrl_type=p
+
+loadrt and2 names=car-go,car-there
+loadrt lut5 names=car-forget
+loadrt flipflop names=car-homed
+loadrt tristate_float names=car-home
+loadrt offset names=car-from-home
+loadrt comp names=car-compare
+loadrt timedelay names=car-settle
+
+addf stepgen.make-pulses servo-thread
+addf stepgen.capture-position servo-thread
+addf car-forget servo-thread
+addf car-homed servo-thread
+addf car-home servo-thread
+addf car-from-home.update-feedback servo-thread
+addf car-from-home.update-output servo-thread
+addf car-go servo-thread
+addf stepgen.update-freq servo-thread
+addf car-compare servo-thread
+addf car-there servo-thread
+addf car-settle servo-thread
+
+# Steps for one pocket. A negative number turns the motor the other way.
+setp stepgen.0.position-scale [CAROUSEL]SCALE
+# Pockets per second, and pockets per second per second
+setp stepgen.0.maxvel [CAROUSEL]MAX_VELOCITY
+setp stepgen.0.maxaccel [CAROUSEL]MAX_ACCELERATION
+# Pulse timing in nanoseconds, from the manual of the motor drive
+setp stepgen.0.steplen 1
+setp stepgen.0.stepspace 1
+setp stepgen.0.dirhold 1
+setp stepgen.0.dirsetup 1
+
+net car-motor-cmd car-from-home.out => stepgen.0.position-cmd
+net car-motor-pos stepgen.0.position-fb => car-from-home.fb-in car-home.in
+
+# The two outputs to the motor drive. The enable input of the drive stays on for as long as the
+# machine is on, so that the motor holds the carousel.
+#net car-step stepgen.0.step => parport.0.pin-NN-out
+#net car-dir stepgen.0.dir => parport.0.pin-NN-out
+#net machine-on => parport.0.pin-NN-out
+
+# ---- The home sensor -------------------------------------------------------------------------
+# On a real machine: net car-home-sensor <= parport.0.pin-NN-in
+net car-home-sensor => car-homed.clk
+
+# The position where the sensor comes on is kept in car-home. It is forgotten when the macros ask
+# for it, and whenever the machine is off, because the carousel can be turned by hand then.
+# lut5 function 0xb: on when digital-out-04 is on or the machine is off
+net machine-on motion.motion-enabled => car-forget.in-1 car-go.in1
+net car-forget-home motion.digital-out-04 => car-forget.in-0
+setp car-forget.function 0xb
+net car-no-home car-forget.out => car-homed.reset
+setp car-homed.data 1
+net car-home-known car-homed.out => motion.digital-in-03
+net car-home-unknown car-homed.out-not => car-home.enable
+net car-home-pos car-home.out => car-from-home.offset
+
+# ---- Go there and say when it has arrived ----------------------------------------------------
+net car-turn motion.digital-out-03 => car-go.in0
+net car-enable car-go.out => stepgen.0.enable car-there.in1
+net car-target motion.analog-out-02 => car-from-home.in car-compare.in0
+net car-position car-from-home.fb-out => car-compare.in1 motion.analog-in-02
+
+# Arrived is within 0.01 pocket either way (hyst is twice that), for as long as SETTLE_TIME
+setp car-compare.hyst 0.02
+net car-on-target car-compare.equal => car-there.in0
+net car-stopped car-there.out => car-settle.in
+setp car-settle.on-delay [CAROUSEL]SETTLE_TIME
+setp car-settle.off-delay 0
+net car-arrived car-settle.out => motion.digital-in-04
+
+# ---- Arm and drawbar, the same as with every other carousel ----------------------------------
+net arm-act motion.digital-out-00
+net arm-in motion.digital-in-01
+net arm-out motion.digital-in-00
+
+net tool-release motion.digital-out-02
+net tool-released motion.digital-in-02
+net tool-locked motion.digital-in-05
+
+net tool-prep-loop iocontrol.0.tool-prepare iocontrol.0.tool-prepared
+net tool-change-loop iocontrol.0.tool-change iocontrol.0.tool-changed
+
+# Simulated drawbar button ([DISPLAY]DRAWBAR_MONITOR_PIN). The manual tool change
+# dialog keeps its resume button disabled through a removal until the drawbar
+# has been pressed AND released, which proves the tool actually came out of the
+# spindle. A sim has no panel button to satisfy that, so stand one in here.
+# mode=Hold is momentary (1 while pressed, 0 on release) just like the real
+# button; the capital H hides sim_pin's toggle/pulse radio buttons so it cannot
+# be left latched on and silently defeat the interlock.
+net drawbar-button motion.digital-in-07
+
+loadusr sim_pin drawbar-button/mode=Hold

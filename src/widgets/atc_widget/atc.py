@@ -36,6 +36,7 @@ class DynATC(QWidget):
     rotateSig   = Signal(int, int,   arguments=['steps', 'direction'])
     showToolSig = Signal(float, float, arguments=['pocket', 'tool_num'])
     hideToolSig = Signal(float,      arguments=['pocket'])
+    showPocketSig = Signal(int,      arguments=['pocket'])
     highlightPocketSig = Signal(float, bool, arguments=['pocket', 'highlight'])
     bgColorSig  = Signal(QColor,     arguments=['color'])
     homeMsgSig  = Signal(str,        arguments=['message'])
@@ -291,3 +292,11 @@ class DynATC(QWidget):
             self.rotateSig.emit(int(steps), 1)
         elif direction == "ccw":
             self.rotateSig.emit(int(steps), -1)
+
+    def show_pocket(self, pocket):
+        """Turn the drawing to a pocket, the shorter way round.
+
+        For the macros that find out where the carousel is (M13), as rotate()
+        only follows turns from the pocket the drawing already shows.
+        """
+        self.showPocketSig.emit(int(pocket))

@@ -1,0 +1,60 @@
+o<carousel_move> sub
+
+; Carousel with a position encoder: turns it #1 pockets, + is forward (CW), - is reverse (CCW).
+; M10, M11 and M12 call this. The wiring is in toolchange_gray.hal: M68 E2 sends the pocket number,
+; M64 P3 starts the turn, input 4 is on once the encoder reads that pocket.
+
+#<number_of_pockets> = #3973
+#<steps_left> = #1
+
+M66 E2 L0 ; the pocket the encoder reads
+#<pocket> = #5399
+
+(tells the atc widget how many steps to turn and which way)
+o100 if [#1 GT 0]
+    (DEBUG, EVAL[vcp.getWidget{"dynatc"}.rotate{#1, "cw"}])
+o100 else
+    #<reverse_steps> = [0 - #1]
+    (DEBUG, EVAL[vcp.getWidget{"dynatc"}.rotate{#<reverse_steps>, "ccw"}])
+o100 endif
+
+; LinuxCNC turns the shorter way, so half a turn or more is done in two parts
+#<most_steps> = FIX[[#<number_of_pockets> - 1] / 2]
+o110 if [#<most_steps> LT 1]
+    #<most_steps> = 1
+o110 endif
+
+#3989 = 0 ; 1 again once the carousel has arrived
+o120 while [#<steps_left> NE 0]
+    #<steps> = #<steps_left>
+    o121 if [#<steps> GT #<most_steps>]
+        #<steps> = #<most_steps>
+    o121 elseif [#<steps> LT -#<most_steps>]
+        #<steps> = -#<most_steps>
+    o121 endif
+    #<steps_left> = [#<steps_left> - #<steps>]
+    #<pocket> = [[[#<pocket> - 1 + #<steps>] MOD #<number_of_pockets>] + 1]
+
+    M65 P3
+    M68 E2 Q#<pocket>
+    M64 P3 ; turn
+    M66 P4 L3 Q[3 * ABS[#<steps>]] ; wait until it has arrived, 3 seconds a pocket
+    o122 if [#5399 LT 0]
+        M65 P3 ; stop
+        (ABORT, The carousel did not reach the pocket in time)
+    o122 endif
+o120 endwhile
+
+M65 P3
+M66 E2 L0
+o130 if [#5399 NE #<pocket>]
+    (ABORT, The carousel encoder reads another pocket than the one asked for)
+o130 endif
+
+#3989 = 1
+#3990 = #<pocket>
+#<_my_current_pocket> = #<pocket>
+
+o<carousel_move> endsub
+
+M2

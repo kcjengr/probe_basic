@@ -503,22 +503,36 @@ Rectangle {
     property int rotation_duration: 100;
 
 
+    // Turns add up from where the last one ends, so one that starts while the
+    // drawing is still moving does not leave it between two pockets.
     function rotate(steps, direction) {
         if (pocket_slots <= 0)
             return;
-        var step_angle = (360 / pocket_slots) * steps;
-        var current_angle = rectangle.carousel_angle;
-
-        if (direction === 1)
-            anim_to = current_angle + step_angle;
-        else if (direction === -1)
-            anim_to = current_angle - step_angle;
-        else
+        if (direction !== 1 && direction !== -1)
             return;
+        turn_to(anim_to + direction * steps * 360 / pocket_slots, steps);
+    }
 
+    // Pocket 1 is in front at angle 0
+    function show_pocket(pocket) {
+        if (pocket_slots <= 0)
+            return;
+        var step_angle = 360 / pocket_slots;
+        var turn = ((pocket - 1) * step_angle - anim_to) % 360;
+        if (turn > 180)
+            turn -= 360;
+        else if (turn < -180)
+            turn += 360;
+        if (Math.abs(turn) < step_angle / 100)
+            return;
+        turn_to(anim_to + turn, turn / step_angle);
+    }
+
+    function turn_to(angle, steps) {
+        anim_to = angle;
         anim_duration = Math.max(1, rotation_duration * Math.abs(steps));
 
-        rotate_atc(atc_anim, anim_duration, current_angle, anim_to);
+        rotate_atc(atc_anim, anim_duration, rectangle.carousel_angle, anim_to);
     }
 
     Connections {
@@ -578,6 +592,10 @@ Rectangle {
 
         function onRotateSig(steps, direction) {
             rotate(steps, direction);
+        }
+
+        function onShowPocketSig(pocket) {
+            show_pocket(pocket);
         }
 
         function onHomeMsgSig(message) {

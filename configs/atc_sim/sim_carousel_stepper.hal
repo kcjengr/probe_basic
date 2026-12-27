@@ -1,0 +1,12 @@
+# Simulation only, a real machine does not load this file.
+# Loaded after toolchange_stepper.hal: the simulated carousel now follows the stepper motor
+# instead of the forward and reverse motor of sim_vmc.hal, and its index sensor is the home sensor.
+unlinkp carpos.in0
+unlinkp carpos.in1
+setp carpos.in1 0
+# the model turns the other way for forward
+setp carpos.gain0 -1
+net car-motor-pos => carpos.in0
+
+unlinkp car-homed.clk
+net index => car-homed.clk

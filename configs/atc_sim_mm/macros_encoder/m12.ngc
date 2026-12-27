@@ -1,0 +1,23 @@
+o<m12> sub
+
+; Turn the carousel CCW (reverse, to lower pocket numbers), P is the number of pockets
+; Without parameter one pocket CCW (reverse, to lower pocket numbers).
+(PRINT, o<m12>)
+
+o100 if [#3973 LE 0]
+    (ABORT, ATC pocket count is not set, set it on the ATC setup page)
+o100 endif
+
+o110 if [EXISTS[#<p>]]
+    #<steps> = #<p>
+o110 else
+    #<steps> = 1
+o110 endif
+
+o<carousel_where> call ; finds the home position first if it is not known
+o<carousel_move> call [-#<steps>]
+
+(PRINT, o<m12> endsub)
+o<m12> endsub [1]
+
+M2

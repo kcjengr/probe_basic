@@ -1,0 +1,36 @@
+o<m13> sub
+
+; Carousel with a position encoder: there is no home position to find, the encoder always knows
+; the pocket. This lines the carousel picture up with it and shows the tools in their pockets.
+(PRINT, o<m13>)
+
+#<number_of_pockets> = #3973
+o100 if [#<number_of_pockets> LE 0]
+    (ABORT, ATC pocket count is not set, set it on the ATC setup page)
+o100 endif
+
+M66 E2 L0 ; the pocket the encoder reads
+#<pocket> = #5399
+o110 if [[#<pocket> LT 1] OR [#<pocket> GT #<number_of_pockets>]]
+    (ABORT, The carousel encoder reads a pocket the carousel does not have)
+o110 endif
+
+#3989 = 1
+#3990 = #<pocket>
+#<_my_current_pocket> = #<pocket>
+(DEBUG, EVAL[vcp.getWidget{"dynatc"}.atc_message{}])
+(DEBUG, EVAL[vcp.getWidget{"dynatc"}.show_pocket{#<pocket>}])
+
+#1 = 0
+o120 while [#1 LT #<number_of_pockets>]
+    #1 = [#1+1]
+    #2 = #[4000+#1]
+    (DEBUG, EVAL[vcp.getWidget{"dynatc"}.store_tool{#1, #2}])
+o120 endwhile
+
+M61 Q#3991 G43 H#3991
+
+(PRINT, o<m13> endsub)
+o<m13> endsub [1]
+
+M2

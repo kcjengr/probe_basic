@@ -1,0 +1,32 @@
+o<m10> sub
+
+; Turn the carousel to pocket P, the shorter way round
+(PRINT, o<m10> P#<p>)
+
+; pocket count from the ATC setup page (parameter #3973)
+#<number_of_pockets> = #3973
+o100 if [#<number_of_pockets> LE 0]
+    (ABORT, ATC pocket count is not set, set it on the ATC setup page)
+o100 endif
+
+o110 if [[#<p> LT 1] OR [#<p> GT #<number_of_pockets>]]
+    (ABORT, The carousel has no pocket with that number)
+o110 endif
+
+o<carousel_where> call ; the pocket it is at now
+#<steps> = [#<p> - #<_value>]
+
+o120 if [#<steps> GT [#<number_of_pockets> / 2]]
+    #<steps> = [#<steps> - #<number_of_pockets>]
+o120 elseif [#<steps> LT -[#<number_of_pockets> / 2]]
+    #<steps> = [#<steps> + #<number_of_pockets>]
+o120 endif
+
+o130 if [#<steps> NE 0]
+    o<carousel_move> call [#<steps>]
+o130 endif
+
+(PRINT, o<m10> endsub)
+o<m10> endsub [1]
+
+M2

@@ -1,0 +1,17 @@
+o<carousel_where> sub
+
+; Stepper or servo carousel: returns the pocket the carousel is at, as #<_value>.
+; Finds the home sensor first when the position is not known: after start up, after
+; the machine was off, and after a turn that did not finish (#3989 is 0).
+
+M66 P3 L0 ; is the home position known
+o100 if [[#5399 NE 1] OR [#3989 NE 1]]
+    M13
+o100 endif
+
+M66 E2 L0 ; the position in pockets from the home sensor
+#<pocket> = [[ROUND[#5399 - #<_ini[CAROUSEL]HOME_OFFSET>] MOD #3973] + 1]
+
+o<carousel_where> endsub [#<pocket>]
+
+M2

@@ -466,12 +466,52 @@ Manual change position
 Carousel ATC
 ~~~~~~~~~~~~
 
-   The ``subroutines`` folder copied in Step 2 holds the carousel macros.
    The carousel hardware (motor, position sensing, tool clamp, drawbar) is
-   wired in your HAL files: ``configs/atc_sim/toolchange_index.hal`` and
-   ``toolchange_gray.hal`` are working references, and the ``atc_sim``
-   README documents the macros and the HAL wiring in detail. A carousel needs
-   ``num_dio=8`` on the motion line from Step 5, in place of ``num_dio=6``.
+   wired in your HAL files. Choose the kind of carousel your machine has. The
+   HAL files and the macro folders are in ``configs/atc_sim``, and each kind
+   has a sim there to try it with.
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 34 22 22 22
+
+      * - Carousel
+        - HAL file
+        - Macros
+        - Sim
+      * - Pockets counted with a sensor, for example a Geneva mechanism
+        - ``toolchange_index.hal``
+        - ``subroutines``, copied in Step 2
+        - ``vmc_index.ini``
+      * - Turned and positioned by a stepper or servo motor, for example
+          through a toothed belt
+        - ``toolchange_stepper.hal``
+        - ``macros_stepper``
+        - ``vmc_stepper.ini``
+      * - Position encoder: gray code, binary, BCD, or one sensor for every
+          pocket
+        - ``toolchange_gray.hal``
+        - ``macros_encoder``
+        - ``vmc_graycode.ini``
+
+   ``macros_stepper`` and ``macros_encoder`` hold only the macros that turn the
+   carousel. Copy the folder to your config folder and put it first in the
+   ``[RS274NGC]`` section, so that the others still come from ``subroutines``:
+
+   .. code-block:: ini
+
+      SUBROUTINE_PATH = macros_stepper:subroutines
+
+   A stepper or servo carousel also needs a ``[CAROUSEL]`` section in the INI
+   file, with the motor steps for one pocket, the speed, the acceleration and
+   the home offset. Copy it from ``vmc_stepper.ini``. It needs one home sensor
+   and a motor with step and direction inputs. The home position is found with
+   the first tool change after every start, and again after the machine was
+   switched off or a turn was stopped halfway.
+
+   The ``atc_sim`` README has the steps for each kind in detail. A carousel
+   needs ``num_dio=8`` on the motion line from Step 5, in place of
+   ``num_dio=6``.
 
    Set the carousel up on the SETUP tab of the ATC tab:
 
