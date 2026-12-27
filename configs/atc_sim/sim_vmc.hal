@@ -81,12 +81,11 @@ net car-cw cardir.sel1
 net car-ccw cardir.sel0
 net car-dir cardir.out carpos.in0
 net car-pos carpos.out carpos.in1 vmcgui.carousel
-loadrt conv_float_u32
-addf conv-float-u32.0 servo-thread
-net car-pos conv-float-u32.0.in 
+addf to-uint.0 servo-thread
+net car-pos to-uint.0.in 
 loadrt bin2gray
 addf bin2gray.0 servo-thread
-net sim-pocket-u conv-float-u32.0.out bin2gray.0.in
+net sim-pocket-u to-uint.0.out bin2gray.0.in
 loadrt bitslice personality=5
 addf bitslice.0 servo-thread
 net graycode bin2gray.0.out bitslice.0.in
@@ -99,29 +98,27 @@ net bit4 bitslice.0.out-04
 
 
 # pulse and index output variant (untidy modmaths)
-loadrt conv_s32_float count=2
-loadrt conv_float_s32 count=3
 loadrt near count=3
 loadrt scale count=2
-addf conv-s32-float.0 servo-thread
-addf conv-float-s32.0 servo-thread
-addf conv-s32-float.1 servo-thread
-addf conv-float-s32.1 servo-thread
+addf to-real.0 servo-thread
+addf to-sint.0 servo-thread
+addf to-real.1 servo-thread
+addf to-sint.1 servo-thread
 addf scale.0 servo-thread
 addf near.1 servo-thread
 addf near.2 servo-thread
-net car-pos conv-float-s32.0.in
-net car-pos-int conv-float-s32.0.out conv-s32-float.0.in
-net car-pos-float conv-s32-float.0.out near.1.in2
+net car-pos to-sint.0.in
+net car-pos-int to-sint.0.out to-real.0.in
+net car-pos-float to-real.0.out near.1.in2
 net car-pos near.1.in1
 net pulse near.1.out
 setp near.1.difference 0.01
 setp scale.0.gain 0.08333333
 setp scale.0.offset -1 # to show-off index homing
 net car-pos scale.0.in
-net car-pos-div12 scale.0.out conv-float-s32.1.in
-net car-pos-div12-int conv-float-s32.1.out conv-s32-float.1.in
-net car-pos-div12-float conv-s32-float.1.out near.2.in2
+net car-pos-div12 scale.0.out to-sint.1.in
+net car-pos-div12-int to-sint.1.out to-real.1.in
+net car-pos-div12-float to-real.1.out near.2.in2
 net car-pos-div12 near.2.in1
 net index near.2.out
 setp near.2.difference 0.009
