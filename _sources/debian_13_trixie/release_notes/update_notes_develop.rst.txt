@@ -149,6 +149,11 @@ Step 4: Install the new macros
 6. If your INI has ``DRAWBAR_MONITOR_PIN``, move it from ``[ATC]`` to ``[DISPLAY]``.
 7. Make the first tool changes with the rapid override turned down.
 
+If you installed the new macros from an earlier December update, copy ``m11.ngc``, ``m12.ngc``, ``m13.ngc`` and ``on_abort.ngc`` again (on a rack only ``on_abort.ngc``):
+
+- **M13 turns to the home sensor.** The earlier macro stopped at the next pocket and took it for pocket 1, wherever the carousel was. M13 needs the home sensor on digital input 3 and the pocket sensor on digital input 4. Check with M13 that pocket 1 is in front before the first tool change.
+- **Abort stops the carousel.** With the earlier macros the motor kept turning after Abort. A turn that is stopped halfway is now followed by M13 at the next tool change.
+
 Step 5: Rack macros
 ^^^^^^^^^^^^^^^^^^^
 
@@ -250,6 +255,16 @@ With the new macros, the ATC parks and a window asks for the tool when:
 - **Manual tool change position, optional.** The head moves to a set X, Y and Z before the window appears, so the spindle comes to the operator.
 
 Both are described in the :ref:`ATC section of the setup guide <atc-setup>`.
+
+Stepper, servo and encoder carousels
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A carousel no longer needs a Geneva mechanism and a sensor to count the pockets. Two more kinds are ready to use, each with a sim in inch and metric:
+
+- **Stepper or servo motor**, for example through a toothed belt. The motor turns the carousel to the exact position, and one home sensor is enough. Try it with ``atc_sim/vmc_stepper.ini``.
+- **Position encoder** with gray code, binary, BCD, or one sensor for every pocket. There is no home position to find. Try it with ``atc_sim/vmc_graycode.ini``.
+
+How to set them up is in the :ref:`ATC section of the setup guide <atc-setup>`.
 
 Tool changes stop until the heights are set
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

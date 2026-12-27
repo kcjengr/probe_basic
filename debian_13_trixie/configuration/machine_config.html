@@ -550,12 +550,59 @@ the LinuxCNC INI documentation.</p>
 <section id="carousel-atc">
 <h4>Carousel ATC<a class="headerlink" href="#carousel-atc" title="Link to this heading"></a></h4>
 <blockquote>
-<div><p>The <code class="docutils literal notranslate"><span class="pre">subroutines</span></code> folder copied in Step 2 holds the carousel macros.
-The carousel hardware (motor, position sensing, tool clamp, drawbar) is
-wired in your HAL files: <code class="docutils literal notranslate"><span class="pre">configs/atc_sim/toolchange_index.hal</span></code> and
-<code class="docutils literal notranslate"><span class="pre">toolchange_gray.hal</span></code> are working references, and the <code class="docutils literal notranslate"><span class="pre">atc_sim</span></code>
-README documents the macros and the HAL wiring in detail. A carousel needs
-<code class="docutils literal notranslate"><span class="pre">num_dio=8</span></code> on the motion line from Step 5, in place of <code class="docutils literal notranslate"><span class="pre">num_dio=6</span></code>.</p>
+<div><p>The carousel hardware (motor, position sensing, tool clamp, drawbar) is
+wired in your HAL files. Choose the kind of carousel your machine has. The
+HAL files and the macro folders are in <code class="docutils literal notranslate"><span class="pre">configs/atc_sim</span></code>, and each kind
+has a sim there to try it with.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 34.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Carousel</p></th>
+<th class="head"><p>HAL file</p></th>
+<th class="head"><p>Macros</p></th>
+<th class="head"><p>Sim</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pockets counted with a sensor, for example a Geneva mechanism</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">toolchange_index.hal</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">subroutines</span></code>, copied in Step 2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vmc_index.ini</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Turned and positioned by a stepper or servo motor, for example
+through a toothed belt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">toolchange_stepper.hal</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">macros_stepper</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vmc_stepper.ini</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Position encoder: gray code, binary, BCD, or one sensor for every
+pocket</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">toolchange_gray.hal</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">macros_encoder</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vmc_graycode.ini</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">macros_stepper</span></code> and <code class="docutils literal notranslate"><span class="pre">macros_encoder</span></code> hold only the macros that turn the
+carousel. Copy the folder to your config folder and put it first in the
+<code class="docutils literal notranslate"><span class="pre">[RS274NGC]</span></code> section, so that the others still come from <code class="docutils literal notranslate"><span class="pre">subroutines</span></code>:</p>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><span class="na">SUBROUTINE_PATH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">macros_stepper:subroutines</span>
+</pre></div>
+</div>
+<p>A stepper or servo carousel also needs a <code class="docutils literal notranslate"><span class="pre">[CAROUSEL]</span></code> section in the INI
+file, with the motor steps for one pocket, the speed, the acceleration and
+the home offset. Copy it from <code class="docutils literal notranslate"><span class="pre">vmc_stepper.ini</span></code>. It needs one home sensor
+and a motor with step and direction inputs. The home position is found with
+the first tool change after every start, and again after the machine was
+switched off or a turn was stopped halfway.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">atc_sim</span></code> README has the steps for each kind in detail. A carousel
+needs <code class="docutils literal notranslate"><span class="pre">num_dio=8</span></code> on the motion line from Step 5, in place of
+<code class="docutils literal notranslate"><span class="pre">num_dio=6</span></code>.</p>
 <p>Set the carousel up on the SETUP tab of the ATC tab:</p>
 <table class="docutils align-default">
 <colgroup>

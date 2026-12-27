@@ -247,6 +247,11 @@ net tool-number    iocontrol.0.tool-prep-number  =&gt;  qtpyvcp_manualtoolchange
 <li><p>If your INI has <code class="docutils literal notranslate"><span class="pre">DRAWBAR_MONITOR_PIN</span></code>, move it from <code class="docutils literal notranslate"><span class="pre">[ATC]</span></code> to <code class="docutils literal notranslate"><span class="pre">[DISPLAY]</span></code>.</p></li>
 <li><p>Make the first tool changes with the rapid override turned down.</p></li>
 </ol>
+<p>If you installed the new macros from an earlier December update, copy <code class="docutils literal notranslate"><span class="pre">m11.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">m12.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">m13.ngc</span></code> and <code class="docutils literal notranslate"><span class="pre">on_abort.ngc</span></code> again (on a rack only <code class="docutils literal notranslate"><span class="pre">on_abort.ngc</span></code>):</p>
+<ul class="simple">
+<li><p><strong>M13 turns to the home sensor.</strong> The earlier macro stopped at the next pocket and took it for pocket 1, wherever the carousel was. M13 needs the home sensor on digital input 3 and the pocket sensor on digital input 4. Check with M13 that pocket 1 is in front before the first tool change.</p></li>
+<li><p><strong>Abort stops the carousel.</strong> With the earlier macros the motor kept turning after Abort. A turn that is stopped halfway is now followed by M13 at the next tool change.</p></li>
+</ul>
 </section>
 <section id="step-5-rack-macros">
 <h4>Step 5: Rack macros<a class="headerlink" href="#step-5-rack-macros" title="Link to this heading"></a></h4>
@@ -347,6 +352,15 @@ net tool-number    iocontrol.0.tool-prep-number  =&gt;  qtpyvcp_manualtoolchange
 <li><p><strong>Manual tool change position, optional.</strong> The head moves to a set X, Y and Z before the window appears, so the spindle comes to the operator.</p></li>
 </ul>
 <p>Both are described in the <a class="reference internal" href="../configuration/machine_config.html#atc-setup"><span class="std std-ref">ATC section of the setup guide</span></a>.</p>
+</section>
+<section id="stepper-servo-and-encoder-carousels">
+<h4>Stepper, servo and encoder carousels<a class="headerlink" href="#stepper-servo-and-encoder-carousels" title="Link to this heading"></a></h4>
+<p>A carousel no longer needs a Geneva mechanism and a sensor to count the pockets. Two more kinds are ready to use, each with a sim in inch and metric:</p>
+<ul class="simple">
+<li><p><strong>Stepper or servo motor</strong>, for example through a toothed belt. The motor turns the carousel to the exact position, and one home sensor is enough. Try it with <code class="docutils literal notranslate"><span class="pre">atc_sim/vmc_stepper.ini</span></code>.</p></li>
+<li><p><strong>Position encoder</strong> with gray code, binary, BCD, or one sensor for every pocket. There is no home position to find. Try it with <code class="docutils literal notranslate"><span class="pre">atc_sim/vmc_graycode.ini</span></code>.</p></li>
+</ul>
+<p>How to set them up is in the <a class="reference internal" href="../configuration/machine_config.html#atc-setup"><span class="std std-ref">ATC section of the setup guide</span></a>.</p>
 </section>
 <section id="tool-changes-stop-until-the-heights-are-set">
 <h4>Tool changes stop until the heights are set<a class="headerlink" href="#tool-changes-stop-until-the-heights-are-set" title="Link to this heading"></a></h4>
