@@ -285,7 +285,6 @@ Step 3: Edit INI files
          REMAP=M23 modalgroup=6 ngc=m23
          REMAP=M24 modalgroup=6 ngc=m24
          REMAP=M25 modalgroup=6 ngc=m25
-         REMAP=M26 modalgroup=6 ngc=m26
          
          [HAL]
          HALUI = halui
