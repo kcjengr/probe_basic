@@ -175,6 +175,8 @@
 <dt>PROBE POSITION ONLY:</dt><dd><p>This button when active (BLUE) will NOT set the currently active work offset to zero when a probe event occurs. It will record the probed positions and calculate Diameter, and X Y probe widths along with the Z position probed. This is useful for measuring or reverse engineering objects by using the probe tool.</p>
 <p>When not active, all probe events will set the currently active work offset to zero for each probed axis position recorded. The inactive mode should be used for setting work coordinates to zero for stock or part programs.</p>
 </dd>
+<dt>WORK ROTATION ACTIVE:</dt><dd><p>This message shows beside the probe picture, with the angle, while the active work offset has a rotation. The probe then moves along the rotated X and Y, and the zero is set for the rotated work offset. The edge angle routines are the exception: they probe along the axes of the machine.</p>
+</dd>
 </dl>
 </div></blockquote>
 </section>
@@ -185,6 +187,7 @@
 <div class="line-block">
 <div class="line"><br /></div>
 </div>
+<p>Enter all distances and feed rates in the units of the machine (<code class="docutils literal notranslate"><span class="pre">LINEAR_UNITS</span></code> in the INI). The probing routines use these units whether G20 or G21 is active.</p>
 <ul class="simple">
 <li><dl class="simple">
 <dt>PROBE TOOL#:</dt><dd><p>This should be set to match the probe entry in your tool table.</p>

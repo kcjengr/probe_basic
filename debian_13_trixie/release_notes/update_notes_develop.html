@@ -114,22 +114,25 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Mill or lathe without an ATC</p></td>
-<td><p>Nothing</p></td>
+<tr class="row-even"><td><p>Mill without an ATC</p></td>
+<td><p>Step 7</p></td>
 </tr>
-<tr class="row-odd"><td><p>Carousel ATC, keeping your present macros</p></td>
-<td><p>Steps 1 and 2</p></td>
+<tr class="row-odd"><td><p>Lathe</p></td>
+<td><p>Step 8</p></td>
 </tr>
-<tr class="row-even"><td><p>Carousel ATC, changing to the new macros</p></td>
-<td><p>Steps 1, 2, 3 and 4</p></td>
+<tr class="row-even"><td><p>Carousel ATC, keeping your present macros</p></td>
+<td><p>Steps 1, 2 and 7</p></td>
 </tr>
-<tr class="row-odd"><td><p>Rack ATC, keeping your present macros</p></td>
-<td><p>Step 1</p></td>
+<tr class="row-odd"><td><p>Carousel ATC, changing to the new macros</p></td>
+<td><p>Steps 1, 2, 3, 4 and 7</p></td>
 </tr>
-<tr class="row-even"><td><p>Rack ATC, changing to the new macros</p></td>
-<td><p>Steps 1, 3, 4 and 5</p></td>
+<tr class="row-even"><td><p>Rack ATC, keeping your present macros</p></td>
+<td><p>Steps 1 and 7</p></td>
 </tr>
-<tr class="row-odd"><td><p>One of the sample (sim) configurations</p></td>
+<tr class="row-odd"><td><p>Rack ATC, changing to the new macros</p></td>
+<td><p>Steps 1, 3, 4, 5 and 7</p></td>
+</tr>
+<tr class="row-even"><td><p>One of the sample (sim) configurations</p></td>
 <td><p>Step 6</p></td>
 </tr>
 </tbody>
@@ -297,6 +300,70 @@ net tool-number    iocontrol.0.tool-prep-number  =&gt;  qtpyvcp_manualtoolchange
 </div>
 <p>An update overwrites the files in the sample folders. Keep the configuration of a real machine in a folder with a name of its own.</p>
 </section>
+<section id="step-7-mill-probing-and-tool-touch-off-routines">
+<h4>Step 7: Mill probing and tool touch off routines<a class="headerlink" href="#step-7-mill-probing-and-tool-touch-off-routines" title="Link to this heading"></a></h4>
+<p>The mill probing routines are version 0.7, dated 12/28/26. The number is at the top of each file, so a routine with a lower number is an earlier one. <code class="docutils literal notranslate"><span class="pre">probe_x_plus.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">probe_x_minus.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">probe_y_plus.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">probe_y_minus.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">probe_z_minus_sub.ngc</span></code> and <code class="docutils literal notranslate"><span class="pre">probe_cal_reset.ngc</span></code> have not changed.</p>
+<p>What the earlier routines do:</p>
+<ul class="simple">
+<li><p>With G20 active on a metric machine, for example after an inch program, they read the probe settings as inches. The probe then moves at the full speed of the machine and does not stop in time.</p></li>
+<li><p>With a WCO rotation active, they set the zero in the wrong place, by more the further the part is from the earlier zero. Now a corner, boss or pocket can be probed after an edge angle has set the rotation.</p></li>
+<li><p>The left, right, front and back edge angle routines leave out the work offset already set along the edge, so the zero of that axis is wrong by that amount.</p></li>
+<li><p>The valley and pocket routines that start above the wall leave the machine in G91.</p></li>
+<li><p>The ridge routines leave out the XY clearance on the way to the second side, so the probe can come down on the part.</p></li>
+<li><p>The edge angle routines clear the WCO rotation even with PROBE POSITION ONLY on, and when they do not finish.</p></li>
+<li><p>The calibration routines do not read the CAL ON AVG XY ERROR, CAL ON X ERROR and CAL ON Y ERROR buttons, so the offset they save can be the wrong one of the three.</p></li>
+<li><p>SET TOOL TOUCH OFF POS saves the position but shows three error messages.</p></li>
+<li><p>The tool touch off routine goes to a wrong position, or refuses to move, when the active units (G20, G21) are not the units of the machine.</p></li>
+<li><p>Pocket and valley routines copied before July 9, 2026 move between the touches at 3017 per minute instead of the traverse feed.</p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The probe and tool setter settings are read in the units of the machine (<code class="docutils literal notranslate"><span class="pre">LINEAR_UNITS</span></code> in the INI), whether G20 or G21 is active. If you have entered them in the other units, enter them again before you probe or touch off a tool. Millimeter values on an inch machine would be read as inches: 10 mm becomes 10 inches.</p>
+</div>
+<ol class="arabic">
+<li><p>Copy these files from <code class="docutils literal notranslate"><span class="pre">~/linuxcnc/configs/machine_setup_files/subroutines</span></code> into your <code class="docutils literal notranslate"><span class="pre">subroutines</span></code> folder. They are already there if you did step 4.</p>
+<ul class="simple">
+<li><p>all files whose names start with <code class="docutils literal notranslate"><span class="pre">probe_</span></code>. They work together, so copy all of them. <code class="docutils literal notranslate"><span class="pre">probe_start.ngc</span></code>, <code class="docutils literal notranslate"><span class="pre">probe_restore.ngc</span></code> and <code class="docutils literal notranslate"><span class="pre">probe_set_zero.ngc</span></code> are new.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">on_abort.ngc</span></code>. It puts back the units and the WCO rotation when a probing routine stops early.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">tool_touch_off.ngc</span></code>, version 0.3. If you have added your own tool diameter code to it, carry that over.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">set_g30_position.ngc</span></code></p></li>
+</ul>
+</li>
+<li><p>Close LinuxCNC and add any of these lines that are missing from the var file, in numeric order. One of the three has to be 1.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>3048      1.000000
+3049      0.000000
+3050      0.000000
+</pre></div>
+</div>
+</li>
+<li><p>Choose one of the three CAL ON buttons and calibrate the probe again.</p></li>
+</ol>
+</section>
+<section id="step-8-lathe-tool-call-and-probing-routines">
+<h4>Step 8: Lathe tool call and probing routines<a class="headerlink" href="#step-8-lathe-tool-call-and-probing-routines" title="Link to this heading"></a></h4>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Leave USE TOOL CHANGE POSITION FOR M6 off until the new files are in place. With it on, the earlier routines do not change the tool. They also move X to half the stored position in diameter mode (G7), and to a wrong position in X and Z when the program units (G20, G21) are not the units of the machine.</p>
+</div>
+<ol class="arabic">
+<li><p>Copy these files from <code class="docutils literal notranslate"><span class="pre">~/linuxcnc/configs/probe_basic_lathe/subroutines</span></code> into your <code class="docutils literal notranslate"><span class="pre">subroutines</span></code> folder.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">m6_tool_call_main_panel.ngc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">m6_tool_call_touch_panel.ngc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reset_all_data.ngc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x_data_reset.ngc</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">z_data_reset.ngc</span></code></p></li>
+</ul>
+</li>
+<li><p>Close LinuxCNC and add any of these lines that are missing from the var file, in numeric order. Without them, the PROBE POSITION ONLY and USE TOOL CHANGE POSITION FOR M6 buttons are off again after every restart.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>3030      0.000000
+3972      0.000000
+</pre></div>
+</div>
+</li>
+<li><p>Make the first tool change with USE TOOL CHANGE POSITION FOR M6 on with the rapid override turned down. The machine moves Z to the stored position first, then X.</p></li>
+</ol>
+</section>
 </section>
 <section id="what-is-new">
 <h3>What Is New<a class="headerlink" href="#what-is-new" title="Link to this heading"></a></h3>
@@ -390,6 +457,11 @@ net tool-number    iocontrol.0.tool-prep-number  =&gt;  qtpyvcp_manualtoolchange
 <section id="other-changes">
 <h4>Other changes<a class="headerlink" href="#other-changes" title="Link to this heading"></a></h4>
 <ul class="simple">
+<li><p>The probe lockout follows <strong>Probe Tool #</strong> on the PROBING tab, where it was tied to T99. While that tool is in the spindle, CYCLE START is off, and on the mill FWD and REV too. With 0 entered there is no lockout. A move held with the probe in the spindle can be resumed.</p></li>
+<li><p>CYCLE START in MDI mode no longer switches off the feed hold input (<code class="docutils literal notranslate"><span class="pre">motion.feed-hold</span></code>). With a program loaded, the first press starts the program.</p></li>
+<li><p>A probe calibration that is refused keeps the offset already saved.</p></li>
+<li><p>The probing and tool touch off routines use the units of the machine and then put back the units that were active. The probing routines work with a WCO rotation active. The edge angle routines move along the edge at the traverse feed.</p></li>
+<li><p>The PROBING tab shows PROBING WITH … WORK ROTATION ACTIVE, with the angle, beside the probe picture while the active work offset has a WCO rotation.</p></li>
 <li><p><strong>FIND M6</strong> stops only at real tool changes. It skips comments and codes such as M60, and starts from the top when a program is loaded.</p></li>
 <li><p>The screen shows the spindle direction (M3, M4, M5) correctly while a program runs.</p></li>
 <li><p>QtPyVCP starts on LinuxCNC 2.9 again.</p></li>

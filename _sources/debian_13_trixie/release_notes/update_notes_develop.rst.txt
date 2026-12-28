@@ -22,16 +22,18 @@ Find your machine in the table and follow the steps it lists.
 
    * - Your machine
      - What to do
-   * - Mill or lathe without an ATC
-     - Nothing
+   * - Mill without an ATC
+     - Step 7
+   * - Lathe
+     - Step 8
    * - Carousel ATC, keeping your present macros
-     - Steps 1 and 2
+     - Steps 1, 2 and 7
    * - Carousel ATC, changing to the new macros
-     - Steps 1, 2, 3 and 4
+     - Steps 1, 2, 3, 4 and 7
    * - Rack ATC, keeping your present macros
-     - Step 1
+     - Steps 1 and 7
    * - Rack ATC, changing to the new macros
-     - Steps 1, 3, 4 and 5
+     - Steps 1, 3, 4, 5 and 7
    * - One of the sample (sim) configurations
      - Step 6
 
@@ -189,6 +191,69 @@ Start the new name from now on. The earlier INI files stay in your folder after 
 
 An update overwrites the files in the sample folders. Keep the configuration of a real machine in a folder with a name of its own.
 
+Step 7: Mill probing and tool touch off routines
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The mill probing routines are version 0.7, dated 12/28/26. The number is at the top of each file, so a routine with a lower number is an earlier one. ``probe_x_plus.ngc``, ``probe_x_minus.ngc``, ``probe_y_plus.ngc``, ``probe_y_minus.ngc``, ``probe_z_minus_sub.ngc`` and ``probe_cal_reset.ngc`` have not changed.
+
+What the earlier routines do:
+
+- With G20 active on a metric machine, for example after an inch program, they read the probe settings as inches. The probe then moves at the full speed of the machine and does not stop in time.
+- With a WCO rotation active, they set the zero in the wrong place, by more the further the part is from the earlier zero. Now a corner, boss or pocket can be probed after an edge angle has set the rotation.
+- The left, right, front and back edge angle routines leave out the work offset already set along the edge, so the zero of that axis is wrong by that amount.
+- The valley and pocket routines that start above the wall leave the machine in G91.
+- The ridge routines leave out the XY clearance on the way to the second side, so the probe can come down on the part.
+- The edge angle routines clear the WCO rotation even with PROBE POSITION ONLY on, and when they do not finish.
+- The calibration routines do not read the CAL ON AVG XY ERROR, CAL ON X ERROR and CAL ON Y ERROR buttons, so the offset they save can be the wrong one of the three.
+- SET TOOL TOUCH OFF POS saves the position but shows three error messages.
+- The tool touch off routine goes to a wrong position, or refuses to move, when the active units (G20, G21) are not the units of the machine.
+- Pocket and valley routines copied before July 9, 2026 move between the touches at 3017 per minute instead of the traverse feed.
+
+.. warning::
+
+   The probe and tool setter settings are read in the units of the machine (``LINEAR_UNITS`` in the INI), whether G20 or G21 is active. If you have entered them in the other units, enter them again before you probe or touch off a tool. Millimeter values on an inch machine would be read as inches: 10 mm becomes 10 inches.
+
+1. Copy these files from ``~/linuxcnc/configs/machine_setup_files/subroutines`` into your ``subroutines`` folder. They are already there if you did step 4.
+
+   - all files whose names start with ``probe_``. They work together, so copy all of them. ``probe_start.ngc``, ``probe_restore.ngc`` and ``probe_set_zero.ngc`` are new.
+   - ``on_abort.ngc``. It puts back the units and the WCO rotation when a probing routine stops early.
+   - ``tool_touch_off.ngc``, version 0.3. If you have added your own tool diameter code to it, carry that over.
+   - ``set_g30_position.ngc``
+
+2. Close LinuxCNC and add any of these lines that are missing from the var file, in numeric order. One of the three has to be 1.
+
+   .. code-block:: text
+
+      3048	1.000000
+      3049	0.000000
+      3050	0.000000
+
+3. Choose one of the three CAL ON buttons and calibrate the probe again.
+
+Step 8: Lathe tool call and probing routines
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. warning::
+
+   Leave USE TOOL CHANGE POSITION FOR M6 off until the new files are in place. With it on, the earlier routines do not change the tool. They also move X to half the stored position in diameter mode (G7), and to a wrong position in X and Z when the program units (G20, G21) are not the units of the machine.
+
+1. Copy these files from ``~/linuxcnc/configs/probe_basic_lathe/subroutines`` into your ``subroutines`` folder.
+
+   - ``m6_tool_call_main_panel.ngc``
+   - ``m6_tool_call_touch_panel.ngc``
+   - ``reset_all_data.ngc``
+   - ``x_data_reset.ngc``
+   - ``z_data_reset.ngc``
+
+2. Close LinuxCNC and add any of these lines that are missing from the var file, in numeric order. Without them, the PROBE POSITION ONLY and USE TOOL CHANGE POSITION FOR M6 buttons are off again after every restart.
+
+   .. code-block:: text
+
+      3030	0.000000
+      3972	0.000000
+
+3. Make the first tool change with USE TOOL CHANGE POSITION FOR M6 on with the rapid override turned down. The machine moves Z to the stored position first, then X.
+
 What Is New
 ~~~~~~~~~~~
 
@@ -304,6 +369,11 @@ Each sample has its metric version in a folder beside it: ``probe_basic_mm``, ``
 Other changes
 ^^^^^^^^^^^^^
 
+- The probe lockout follows **Probe Tool #** on the PROBING tab, where it was tied to T99. While that tool is in the spindle, CYCLE START is off, and on the mill FWD and REV too. With 0 entered there is no lockout. A move held with the probe in the spindle can be resumed.
+- CYCLE START in MDI mode no longer switches off the feed hold input (``motion.feed-hold``). With a program loaded, the first press starts the program.
+- A probe calibration that is refused keeps the offset already saved.
+- The probing and tool touch off routines use the units of the machine and then put back the units that were active. The probing routines work with a WCO rotation active. The edge angle routines move along the edge at the traverse feed.
+- The PROBING tab shows PROBING WITH … WORK ROTATION ACTIVE, with the angle, beside the probe picture while the active work offset has a WCO rotation.
 - **FIND M6** stops only at real tool changes. It skips comments and codes such as M60, and starts from the top when a program is loaded.
 - The screen shows the spindle direction (M3, M4, M5) correctly while a program runs.
 - QtPyVCP starts on LinuxCNC 2.9 again.
