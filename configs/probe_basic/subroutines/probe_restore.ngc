@@ -1,0 +1,29 @@
+(author: Chris P)
+(version: 0.7)
+(date: 12/28/26)
+
+(Called at the end of every probing routine, and by on_abort.ngc when one stops early)
+(Puts back the units that were active before, and the WCO rotation if an edge angle)
+(routine only measured or did not finish)
+
+o<probe_restore> sub
+
+  o100 if [EXISTS[#<_probe_rotation_wco>]]
+      o110 if [#<_probe_rotation_wco> GT 0]
+          G10 L2 P[#<_probe_rotation_wco>] R[#<_probe_rotation>]
+          #<_probe_rotation_wco> = 0
+      o110 endif
+  o100 endif
+
+  o120 if [EXISTS[#<_probe_units>]]
+      o130 if [#<_probe_units> EQ 20]
+          G20
+      o130 else if [#<_probe_units> EQ 21]
+          G21
+      o130 endif
+      #<_probe_units> = 0
+  o120 endif
+
+o<probe_restore> endsub
+
+M2 (end program)

@@ -12565,6 +12565,36 @@ border: none;
                           <string>probe-in</string>
                          </property>
                         </widget>
+                        <widget class="StatusLabel" name="wco_rotation_label">
+                         <property name="geometry">
+                          <rect>
+                           <x>20</x>
+                           <y>10</y>
+                           <width>121</width>
+                           <height>71</height>
+                          </rect>
+                         </property>
+                         <property name="styleSheet">
+                          <string notr="true">color: rgb(231, 233, 71);
+border-style: solid;
+border-color: rgb(231, 233, 71);
+border-width: 2px;
+border-radius: 8px;
+font: 14pt &quot;Probe Basic Bebas Mono&quot;;</string>
+                         </property>
+                         <property name="text">
+                          <string/>
+                         </property>
+                         <property name="alignment">
+                          <set>Qt::AlignmentFlag::AlignCenter</set>
+                         </property>
+                         <property name="wordWrap">
+                          <bool>true</bool>
+                         </property>
+                         <property name="rules" stdset="0">
+                          <string>[{&quot;name&quot;: &quot;work_rotation_warning&quot;, &quot;property&quot;: &quot;Text&quot;, &quot;expression&quot;: &quot;'PROBING WITH {:.3f}\u00b0 WORK ROTATION ACTIVE'.format(ch[0]) if ch[0] else ''&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:rotation_xy&quot;, &quot;trigger&quot;: true}]}, {&quot;name&quot;: &quot;border_display&quot;, &quot;property&quot;: &quot;Visible&quot;, &quot;expression&quot;: &quot;ch[0] != 0&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:rotation_xy&quot;, &quot;trigger&quot;: true}]}]</string>
+                         </property>
+                        </widget>
                        </widget>
                       </item>
                       <item>
@@ -12695,8 +12725,8 @@ SubCallButton:checked[option=&quot;false&quot;] {
                                  </attribute>
                                 </widget>
                                </item>
-                               <item row="0" column="4">
-                                <widget class="SubCallButton" name="probe_back_right_top_corner">
+                               <item row="1" column="0">
+                                <widget class="SubCallButton" name="probe_left_top_side">
                                  <property name="sizePolicy">
                                   <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                                    <horstretch>0</horstretch>
@@ -12726,7 +12756,7 @@ SubCallButton:checked[option=&quot;false&quot;] {
                                  </property>
                                  <property name="icon">
                                   <iconset resource="probe_basic.qrc">
-                                   <normaloff>:/images/back_right_outside_corner.png</normaloff>:/images/back_right_outside_corner.png</iconset>
+                                   <normaloff>:/images/left_side_edge.png</normaloff>:/images/left_side_edge.png</iconset>
                                  </property>
                                  <property name="iconSize">
                                   <size>
@@ -12735,7 +12765,7 @@ SubCallButton:checked[option=&quot;false&quot;] {
                                   </size>
                                  </property>
                                  <property name="filename" stdset="0">
-                                  <string>probe_back_right_top_corner.ngc</string>
+                                  <string>probe_left_top_side.ngc</string>
                                  </property>
                                  <attribute name="buttonGroup">
                                   <string notr="true">proberoutinebtnGroup</string>
@@ -12790,8 +12820,8 @@ SubCallButton:checked[option=&quot;false&quot;] {
                                  </attribute>
                                 </widget>
                                </item>
-                               <item row="1" column="3">
-                                <widget class="SubCallButton" name="probe_z_minus_wco_edge">
+                               <item row="0" column="4">
+                                <widget class="SubCallButton" name="probe_back_right_top_corner">
                                  <property name="sizePolicy">
                                   <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                                    <horstretch>0</horstretch>
@@ -12821,7 +12851,7 @@ SubCallButton:checked[option=&quot;false&quot;] {
                                  </property>
                                  <property name="icon">
                                   <iconset resource="probe_basic.qrc">
-                                   <normaloff>:/images/z_top.png</normaloff>:/images/z_top.png</iconset>
+                                   <normaloff>:/images/back_right_outside_corner.png</normaloff>:/images/back_right_outside_corner.png</iconset>
                                  </property>
                                  <property name="iconSize">
                                   <size>
@@ -12830,7 +12860,7 @@ SubCallButton:checked[option=&quot;false&quot;] {
                                   </size>
                                  </property>
                                  <property name="filename" stdset="0">
-                                  <string>probe_z_minus_wco.ngc</string>
+                                  <string>probe_back_right_top_corner.ngc</string>
                                  </property>
                                  <attribute name="buttonGroup">
                                   <string notr="true">proberoutinebtnGroup</string>
@@ -12978,6 +13008,53 @@ SubCallButton:checked[option=&quot;false&quot;] {
                                  </attribute>
                                 </widget>
                                </item>
+                               <item row="1" column="3">
+                                <widget class="SubCallButton" name="probe_z_minus_wco_edge">
+                                 <property name="sizePolicy">
+                                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+                                   <horstretch>0</horstretch>
+                                   <verstretch>0</verstretch>
+                                  </sizepolicy>
+                                 </property>
+                                 <property name="minimumSize">
+                                  <size>
+                                   <width>140</width>
+                                   <height>140</height>
+                                  </size>
+                                 </property>
+                                 <property name="maximumSize">
+                                  <size>
+                                   <width>140</width>
+                                   <height>140</height>
+                                  </size>
+                                 </property>
+                                 <property name="focusPolicy">
+                                  <enum>Qt::FocusPolicy::NoFocus</enum>
+                                 </property>
+                                 <property name="styleSheet">
+                                  <string notr="true"/>
+                                 </property>
+                                 <property name="text">
+                                  <string/>
+                                 </property>
+                                 <property name="icon">
+                                  <iconset resource="probe_basic.qrc">
+                                   <normaloff>:/images/z_top.png</normaloff>:/images/z_top.png</iconset>
+                                 </property>
+                                 <property name="iconSize">
+                                  <size>
+                                   <width>130</width>
+                                   <height>130</height>
+                                  </size>
+                                 </property>
+                                 <property name="filename" stdset="0">
+                                  <string>probe_z_minus_wco.ngc</string>
+                                 </property>
+                                 <attribute name="buttonGroup">
+                                  <string notr="true">proberoutinebtnGroup</string>
+                                 </attribute>
+                                </widget>
+                               </item>
                                <item row="2" column="4">
                                 <widget class="SubCallButton" name="probe_front_right_top_corner">
                                  <property name="sizePolicy">
@@ -13019,53 +13096,6 @@ SubCallButton:checked[option=&quot;false&quot;] {
                                  </property>
                                  <property name="filename" stdset="0">
                                   <string>probe_front_right_top_corner.ngc</string>
-                                 </property>
-                                 <attribute name="buttonGroup">
-                                  <string notr="true">proberoutinebtnGroup</string>
-                                 </attribute>
-                                </widget>
-                               </item>
-                               <item row="1" column="0">
-                                <widget class="SubCallButton" name="probe_left_top_side">
-                                 <property name="sizePolicy">
-                                  <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
-                                   <horstretch>0</horstretch>
-                                   <verstretch>0</verstretch>
-                                  </sizepolicy>
-                                 </property>
-                                 <property name="minimumSize">
-                                  <size>
-                                   <width>140</width>
-                                   <height>140</height>
-                                  </size>
-                                 </property>
-                                 <property name="maximumSize">
-                                  <size>
-                                   <width>140</width>
-                                   <height>140</height>
-                                  </size>
-                                 </property>
-                                 <property name="focusPolicy">
-                                  <enum>Qt::FocusPolicy::NoFocus</enum>
-                                 </property>
-                                 <property name="styleSheet">
-                                  <string notr="true"/>
-                                 </property>
-                                 <property name="text">
-                                  <string/>
-                                 </property>
-                                 <property name="icon">
-                                  <iconset resource="probe_basic.qrc">
-                                   <normaloff>:/images/left_side_edge.png</normaloff>:/images/left_side_edge.png</iconset>
-                                 </property>
-                                 <property name="iconSize">
-                                  <size>
-                                   <width>130</width>
-                                   <height>130</height>
-                                  </size>
-                                 </property>
-                                 <property name="filename" stdset="0">
-                                  <string>probe_left_top_side.ngc</string>
                                  </property>
                                  <attribute name="buttonGroup">
                                   <string notr="true">proberoutinebtnGroup</string>
@@ -32294,18 +32324,18 @@ font: 11pt Probe Basic Bebas Mono;
   </property>
  </designerdata>
  <buttongroups>
-  <buttongroup name="proberoutinebtnGroup"/>
-  <buttongroup name="gcodemdibtnGroup"/>
-  <buttongroup name="probehelpGroup"/>
-  <buttongroup name="customwcsbtnGroup"/>
-  <buttongroup name="probetabGroup"/>
-  <buttongroup name="spindlerpmsourcebtnGroup"/>
-  <buttongroup name="settertabGroup"/>
-  <buttongroup name="probepagewcsbtnGroup"/>
-  <buttongroup name="sidebartabGroup"/>
   <buttongroup name="mainorthoperspbtnGroup"/>
-  <buttongroup name="xycalbtnGroup"/>
+  <buttongroup name="spindlerpmsourcebtnGroup"/>
+  <buttongroup name="gcodemdibtnGroup"/>
+  <buttongroup name="customwcsbtnGroup"/>
+  <buttongroup name="proberoutinebtnGroup"/>
+  <buttongroup name="sidebartabGroup"/>
   <buttongroup name="tooloffsetdirbtnGroup"/>
   <buttongroup name="btngrpMdi"/>
+  <buttongroup name="probepagewcsbtnGroup"/>
+  <buttongroup name="xycalbtnGroup"/>
+  <buttongroup name="settertabGroup"/>
+  <buttongroup name="probetabGroup"/>
+  <buttongroup name="probehelpGroup"/>
  </buttongroups>
 </ui>

@@ -1,6 +1,6 @@
 (author: Chris P)
-(version: 0.2)
-(date: 06/27/24)
+(version: 0.7)
+(date: 12/28/26)
 
 (Probe Z Minus direction and set Z 0 in current WCO)
 (Start probe position is over stock within max z distance)
@@ -17,6 +17,9 @@ o<probe_z_minus_wco> sub
   #<max_z_distance> = #3020       (=0.5000)
   #<z_clearance> = #3021          (=0.1000)
   #<probe_mode> = #3030           (=0)
+
+  (Run in the units of the machine, the probe settings are in these)
+  o<probe_start> call
 
   (Cancel G92 offsets)
   G92.1
@@ -81,6 +84,9 @@ o<probe_z_minus_wco> sub
 
   (Reinstate Feedrate Override)
   M50 P1
+
+  (Put back the units that were active before)
+  o<probe_restore> call
 
 o<probe_z_minus_wco> endsub
 

@@ -90,6 +90,9 @@ Work Offsets
 
       When not active, all probe events will set the currently active work offset to zero for each probed axis position recorded. The inactive mode should be used for setting work coordinates to zero for stock or part programs.
 
+   WORK ROTATION ACTIVE:
+      This message shows beside the probe picture, with the angle, while the active work offset has a rotation. The probe then moves along the rotated X and Y, and the zero is set for the rotated work offset. The edge angle routines are the exception: they probe along the axes of the machine.
+
 Parameters
 ----------
 
@@ -97,6 +100,8 @@ Parameters
       :align: center
 
    |
+
+   Enter all distances and feed rates in the units of the machine (``LINEAR_UNITS`` in the INI). The probing routines use these units whether G20 or G21 is active.
 
    - PROBE TOOL#:
       This should be set to match the probe entry in your tool table.

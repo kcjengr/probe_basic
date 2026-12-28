@@ -1,9 +1,14 @@
+(version: 0.2)
+(date: 12/28/26)
+
 o<on_abort> sub
 
 M5 (Spindle Stop)
 M9 (Coolant Off)
 M50 P1
 M65 P5 (Put away the manual tool change dialog if a change was in progress)
+; A probing routine that stopped early: put back the units and the WCO rotation from before it
+o<probe_restore> call
 G90 (Absolute Positioning)
 G40 (Cancel Cutter Radius Compensation)
 

@@ -1,0 +1,27 @@
+(author: Chris P)
+(version: 0.7)
+(date: 12/28/26)
+
+(Called by the probing routines to set the new X and Y zero in the active WCO)
+(X and Y are read in the active WCO, which can be rotated, but the work offset is)
+(stored along the axes of the machine. The new zero is turned by the WCO rotation)
+(before it is added to the work offset. The rotation itself stays as it is)
+(An axis called with 0 keeps its zero)
+
+o<probe_set_zero> sub
+
+  #<x_new_zero> = #1
+  #<y_new_zero> = #2
+
+  #<workspace_x> = #[5201 + [20 * #5220]]
+  #<workspace_y> = #[5202 + [20 * #5220]]
+  #<rotation> = #[5210 + [20 * #5220]]
+
+  #<x_shift> = [#<x_new_zero> * COS[#<rotation>] - #<y_new_zero> * SIN[#<rotation>]]
+  #<y_shift> = [#<x_new_zero> * SIN[#<rotation>] + #<y_new_zero> * COS[#<rotation>]]
+
+  G10 L2 P#5220 X[#<workspace_x> + #<x_shift>] Y[#<workspace_y> + #<y_shift>]
+
+o<probe_set_zero> endsub
+
+M2 (end program)

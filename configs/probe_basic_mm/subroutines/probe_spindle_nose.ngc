@@ -1,6 +1,6 @@
 (author: Chris P)
-(version: 0.1)
-(date: 01/28/26)
+(version: 0.7)
+(date: 12/28/26)
 
 (Probe Spindle Nose in Z Minus direction over tool setter and set Spindle Zero Distance)
 (Start probe position is over toolsetter platter within max z distance)
@@ -16,6 +16,9 @@ o<probe_spindle_nose> sub
   #<probe_traverse_fr> = #3006    (=50)
   #<max_z_distance> = #3007       (=12.5)
   #<retract_distance> = #3009     (=0.1000)
+
+  (Run in the units of the machine, the probe settings are in these)
+  o<probe_start> call
 
   (Cancel G92 offsets)
   G92.1
@@ -74,6 +77,9 @@ o<probe_spindle_nose> sub
   G53 G0 Z0.0
 
   M50 P1 (Reinstate Feedrate Override)
+
+  (Put back the units that were active before)
+  o<probe_restore> call
 
 o<probe_spindle_nose> endsub
 

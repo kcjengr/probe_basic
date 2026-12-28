@@ -1,25 +1,23 @@
 (author: Chris P)
-(version: 0.1)
-(date: 05/30/20)
+(version: 0.2)
+(date: 12/28/26)
 
 (m6 tool call with g43 offset applied)
 
 o<m6_tool_call_touch_panel> sub
 
 #<tool_number_entry_touch_panel> = #1
-#<x_tool_change_position> = #5181
-#<z_tool_change_position> = #5183
 #<use_tcp_mode> = #3972
 
 G49
 
-(probe mode rules for WCO, Rotation and probe position measuring only)
+(with USE TOOL CHANGE POSITION FOR M6 on, go to the stored position first: Z, then X)
+(G30 goes to the stored machine position itself, so G7, G8, G20 and G21 do not change it)
 o100 if [#<use_tcp_mode> EQ 1]
-  (move to stored tool change position for m6 call)
-  G90
-  G53 G0 Z#<z_tool_change_position>
-  G53 G0 X#<x_tool_change_position>
-  o<m6_tool_call_touch_panel> return
+    G91
+    G30 Z0
+    G30 X0
+    G90
 o100 endif
 
 T#<tool_number_entry_touch_panel> M6 g43

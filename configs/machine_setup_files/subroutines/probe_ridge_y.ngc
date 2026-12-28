@@ -1,6 +1,6 @@
 (author: Chris P)
-(version: 0.3)
-(date: 01/28/26)
+(version: 0.7)
+(date: 12/28/26)
 
 (Probe Ridge in Y Axis to find center and z 0 position)
 (Start probe position is over center of stock in the Y axis)
@@ -26,13 +26,15 @@ o<probe_ridge_y> sub
   #<probe_mode> = #3030
   #<calibration_offset> = #3032
 
+  (Run in the units of the machine, the probe settings are in these)
+  o<probe_start> call
+
   (Cancel G92 offsets)
   G92.1
 
   (Cancel Feedrate Override)
   M50 P0
 
-  #<workspace_y> = #[5202 + [20 * #5220]]
   #<workspace_z> = #[5203 + [20 * #5220]]
 
   (Probe Tool Safety Check)
@@ -76,9 +78,9 @@ o<probe_ridge_y> sub
   F[#<probe_traverse_fr>]
   G38.3 Z[#<z_probe_stack>]
 
-  (Positioning move in Y, Y Hint + Step Off Width at Rapid Speed)
+  (Positioning move in Y, Y Hint + Step Off Width + XY Clearance at Rapid Speed)
   F[#<probe_traverse_fr>]
-  G38.3 Y[#<y_hint_ridge_valley> + #<step_off_width>]
+  G38.3 Y[#<y_hint_ridge_valley> + #<step_off_width> + #<xy_clearance>]
 
   (Probe Y Positioning Move, to Probing Depth)
   F[#<probe_fast_fr>]
@@ -115,12 +117,15 @@ o<probe_ridge_y> sub
   (probe mode rules for WCO or probe position measuring only)
   o110 if [#<probe_mode> EQ 0]
       (Record Y Zero in selected WCO)
-      G10 L2 P#5220 Y[#<y_center_probed> + #<workspace_y>]
+      o<probe_set_zero> call [0][#<y_center_probed>]
       (Probe Completion Move to Z Clearance Plane, and X Zero, Y Zero)
   o110 endif
 
   (Reinstate Feedrate Override)
   M50 P1
+
+  (Put back the units that were active before)
+  o<probe_restore> call
 
 o<probe_ridge_y> endsub
 

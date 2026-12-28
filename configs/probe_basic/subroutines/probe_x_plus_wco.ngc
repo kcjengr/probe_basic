@@ -1,6 +1,6 @@
 (author: Chris P)
-(version: 0.3)
-(date: 01/28/26)
+(version: 0.7)
+(date: 12/28/26)
 
 (Probe X plus direction and set X 0 in current WCO)
 (Start probe position to the left side edge of stock)
@@ -24,13 +24,14 @@ o<probe_x_plus_wco> sub
   #<probe_mode> = #3030           (=0)
   #<calibration_offset> = #3032   (=0)
 
+  (Run in the units of the machine, the probe settings are in these)
+  o<probe_start> call
+
   (Cancel G92 offsets)
   G92.1
 
   (Cancel Feedrate Override)
   M50 P0
-
-  #<workspace_x> = #[5201 + [20 * #5220]]
 
   (Probe Tool Safety Check)
   o100 if [#5400 NE #<probe_tool_number>]
@@ -91,11 +92,14 @@ o<probe_x_plus_wco> sub
   (probe mode rule for WCO or probe position measuring only)
   o130 if [#<probe_mode> EQ 0]
       (Record X Zero in selected WCO)
-      G10 L2 P#5220 X[#<x_plus_zero_edge> + #<workspace_x>]
+      o<probe_set_zero> call [#<x_plus_zero_edge>][0]
   o130 endif
 
   (Reinstate Feedrate Override)
   M50 P1
+
+  (Put back the units that were active before)
+  o<probe_restore> call
 
 o<probe_x_plus_wco> endsub
 

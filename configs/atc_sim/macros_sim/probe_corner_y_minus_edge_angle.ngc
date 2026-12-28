@@ -1,6 +1,6 @@
 (author: Chris P)
-(version: 0.3)
-(date: 01/28/26)
+(version: 0.7)
+(date: 12/28/26)
 
 (Probe Corner Y minus Edge Angle for x,y,z 0,0,0 position)
 (Start probe position is over back right corner of stock)
@@ -26,12 +26,19 @@ o<probe_corner_y_minus_edge_angle> sub
   #<wco_rotation> = #3031         (=0)
   #<calibration_offset> = #3032   (=0)
 
+  (Run in the units of the machine, the probe settings are in these)
+  o<probe_start> call
+
   (Cancel G92 offsets)
   G92.1
 
   (Cancel Feedrate Override)
   M50 P0
   
+  (Keep the WCO rotation, it is put back when only measuring or if the cycle does not finish)
+  #<_probe_rotation> = #[5210 + [20 * #5220]]
+  #<_probe_rotation_wco> = #5220
+
   (set rotation offset to zero for new probe cycle)
   G10 L2 P[#5220] R0
 
@@ -104,7 +111,7 @@ o<probe_corner_y_minus_edge_angle> sub
 
   (edge width move to edge second probing point)
   G91
-  F[#<probe_fast_fr>]
+  F[#<probe_traverse_fr>]
   G38.3 X-[#<edge_width>]
 
   #<p3x> = #5420
@@ -159,6 +166,14 @@ o<probe_corner_y_minus_edge_angle> sub
 
   (Reinstate Feedrate Override)
   M50 P1
+
+  (A new zero was set, the WCO rotation from before is not needed)
+  o160 if [#<probe_mode> EQ 0]
+      #<_probe_rotation_wco> = 0
+  o160 endif
+
+  (Put back the units that were active before, and the WCO rotation when only measuring)
+  o<probe_restore> call
 
 o<probe_corner_y_minus_edge_angle> endsub
 

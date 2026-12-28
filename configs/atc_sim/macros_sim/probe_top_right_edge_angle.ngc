@@ -1,6 +1,6 @@
 (author: Chris P)
-(version: 0.5)
-(date: 01/28/26)
+(version: 0.7)
+(date: 12/28/26)
 
 (Probe top right edge angle for y,z 0,0 position and edge angle)
 (Start probe position is over right edge of stock, set edge width,)
@@ -26,16 +26,24 @@ o<probe_top_right_edge_angle> sub
   #<wco_rotation> = #3031         (=0)
   #<calibration_offset> = #3032   (=0)
 
+  (Run in the units of the machine, the probe settings are in these)
+  o<probe_start> call
+
   (Cancel G92 offsets)
   G92.1
 
   (Cancel Feedrate Override)
   M50 P0
 
+  (Keep the WCO rotation, it is put back when only measuring or if the cycle does not finish)
+  #<_probe_rotation> = #[5210 + [20 * #5220]]
+  #<_probe_rotation_wco> = #5220
+
   (set rotation offset to zero for new probe cycle)
   G10 L2 P[#5220] R0
 
   #<workspace_x> = #[5201 + [20 * #5220]]
+  #<workspace_y> = #[5202 + [20 * #5220]]
 
   (Probe Tool Safety Check)
   o100 if [#5400 NE #<probe_tool_number>]
@@ -74,7 +82,7 @@ o<probe_top_right_edge_angle> sub
 
   (edge width move to edge second probing point)
   G91
-  F[#<probe_fast_fr>]
+  F[#<probe_traverse_fr>]
   G38.3 Y[#<edge_width>]
 
   (Call sub "probe_x_minus" to Probe x- side of Workpiece)
@@ -108,17 +116,25 @@ o<probe_top_right_edge_angle> sub
   (probe mode rules for WCO, Rotation and probe position measuring only)
   o130 if [#<probe_mode> EQ 0 AND #<wco_rotation> EQ 0]
       (Record Zero in selected axes and WCO)
-      G10 L2 P#5220 X[#<x_minus_zero_edge_start> + #<workspace_x>] Y[#<y_start_position>]
+      G10 L2 P#5220 X[#<x_minus_zero_edge_start> + #<workspace_x>] Y[#<y_start_position> + #<workspace_y>]
   o130 endif
 
   (probe mode rules for WCO, Rotation and probe position measuring only)
   o140 if [#<probe_mode> EQ 0 AND #<wco_rotation> EQ 1]
       (Record Zero in selected axes and WCO)
-      G10 L2 P#5220 X[#<x_minus_zero_edge_start> + #<workspace_x>] Y[#<y_start_position>] R[#<edge_angle>]
+      G10 L2 P#5220 X[#<x_minus_zero_edge_start> + #<workspace_x>] Y[#<y_start_position> + #<workspace_y>] R[#<edge_angle>]
   o140 endif
 
   (Reinstate Feedrate Override)
   M50 P1
+
+  (A new zero was set, the WCO rotation from before is not needed)
+  o160 if [#<probe_mode> EQ 0]
+      #<_probe_rotation_wco> = 0
+  o160 endif
+
+  (Put back the units that were active before, and the WCO rotation when only measuring)
+  o<probe_restore> call
 
 o<probe_top_right_edge_angle> endsub
 

@@ -1,3 +1,6 @@
+(version: 0.2)
+(date: 12/28/26)
+
 o<on_abort> sub
 
 M5 (Spindle Stop)
@@ -17,6 +20,8 @@ o100 if [EXISTS[#<_ini[display]atc_tab_display>]]
     o110 endif
 o100 endif
 
+; A probing routine that stopped early: put back the units and the WCO rotation from before it
+o<probe_restore> call
 G90 (Absolute Positioning)
 G40 (Cancel Cutter Radius Compensation)
 

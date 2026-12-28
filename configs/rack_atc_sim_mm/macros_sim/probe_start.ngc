@@ -1,0 +1,23 @@
+(author: Chris P)
+(version: 0.7)
+(date: 12/28/26)
+
+(Called at the start of every probing routine)
+(The probe settings and the stored work offsets are in the units of the machine,)
+(so the probing routine runs in these units. The units that were active before)
+(are kept for probe_restore.ngc)
+
+o<probe_start> sub
+
+  (20 for G20, 21 for G21)
+  #<_probe_units> = [20 + #<_metric>]
+
+  o100 if [#<_metric_machine> EQ 1]
+      G21
+  o100 else
+      G20
+  o100 endif
+
+o<probe_start> endsub
+
+M2 (end program)
