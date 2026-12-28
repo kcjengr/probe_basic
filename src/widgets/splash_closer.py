@@ -7,9 +7,7 @@ from qtpyvcp.utilities import logger
 
 LOG = logger.getLogger(__name__)
 
-# LinuxCNC's own way to close its splash screen, see ErrorCheck() in the
-# linuxcnc start script. AXIS sends the same message when it is ready.
-CLOSE_SPLASH = 'wm withdraw .; catch {send -async popimage destroy .}; destroy .\n'
+CLOSE_SPLASH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'close_splash.tcl')
 
 
 class SplashCloser(QObject):
@@ -42,10 +40,5 @@ class SplashCloser(QObject):
             LOG.debug("Splash screen not closed: not started by LinuxCNC")
             return
         # A process of its own, so the screen doesn't wait for it.
-        process = QProcess(self)
-        process.finished.connect(process.deleteLater)
-        process.errorOccurred.connect(
-            lambda error: LOG.debug("Splash screen not closed: %s", error))
-        process.start(wish, [])
-        process.write(CLOSE_SPLASH.encode())
-        process.closeWriteChannel()
+        if not QProcess.startDetached(wish, [CLOSE_SPLASH])[0]:
+            LOG.debug("Splash screen not closed: could not start %s", wish)
