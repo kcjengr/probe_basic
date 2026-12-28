@@ -21,6 +21,8 @@ from qtpyvcp.utilities.runtime_ui_loader import load_ui as load_runtime_ui
 from qtpyvcp.widgets.form_widgets.main_window import VCPMainWindow
 from qtpyvcp.utilities.settings import getSetting, setSetting
 
+from widgets.splash_closer import SplashCloser
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from . import probe_basic_lathe_rc  # noqa: F401 - registers Qt resources
 
@@ -166,6 +168,7 @@ class ProbeBasicLathe(VCPMainWindow):
     """Main window class for the ProbeBasic VCP."""
     def __init__(self, *args, **kwargs):
         super(ProbeBasicLathe, self).__init__(*args, **kwargs)
+        SplashCloser(self)
         self.run_from_line_Num.setValidator(QRegularExpressionValidator(QRegularExpression("[0-9]*")))
         self.btnMdiBksp.clicked.connect(self.mdiBackSpace_clicked)
         self.btnMdiSpace.clicked.connect(self.mdiSpace_clicked)

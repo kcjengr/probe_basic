@@ -21,6 +21,8 @@ from qtpyvcp.utilities.runtime_ui_loader import load_ui as load_runtime_ui
 from qtpyvcp.widgets.form_widgets.main_window import VCPMainWindow
 from qtpyvcp.utilities.settings import getSetting, setSetting
 
+from widgets.splash_closer import SplashCloser
+
 from . import probe_basic_rc  # noqa: F401 - registers Qt resources
 
 LOG = logger.getLogger('QtPyVCP.' + __name__)
@@ -153,6 +155,7 @@ class ProbeBasic(VCPMainWindow):
     """Main window class for the ProbeBasic VCP."""
     def __init__(self, *args, **kwargs):
         super(ProbeBasic, self).__init__(*args, **kwargs)
+        SplashCloser(self)
         self.filesystemtable.sortByColumn(3, Qt.DescendingOrder)
         self.filesystemtable_2.sortByColumn(3, Qt.DescendingOrder)
         self.run_from_line_Num.setValidator(QRegularExpressionValidator(QRegularExpression("[0-9]*")))

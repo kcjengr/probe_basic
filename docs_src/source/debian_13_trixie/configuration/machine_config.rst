@@ -140,7 +140,7 @@ Step 3: Edit INI files
          #  this is safest not set to zero to prevent spindle damage
 
          INTRO_GRAPHIC = pbsplash.png
-         INTRO_TIME = 3
+         INTRO_TIME = 5
          #  These settings set the splash screen graphic and
          #  the time in seconds to display it during startup.
 
