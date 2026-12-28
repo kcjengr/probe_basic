@@ -19408,7 +19408,7 @@ QPushButton[style='active'][flashState='false']{
               <string>active</string>
              </property>
              <property name="rules" stdset="0">
-              <string>[{&quot;name&quot;: &quot;probe_safety_lockout&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;False if ch[0]['T'] == 99 else True&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;tooltable:current_tool&quot;, &quot;trigger&quot;: true}]}, {&quot;name&quot;: &quot;resume_program&quot;, &quot;property&quot;: &quot;Text&quot;, &quot;expression&quot;: &quot;'RESUME FEED' if ch[0] else 'CYCLE START'&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:paused&quot;, &quot;trigger&quot;: true}]}, {&quot;name&quot;: &quot;resume_program_style&quot;, &quot;property&quot;: &quot;Style Class&quot;, &quot;expression&quot;: &quot;\&quot;active\&quot; if ch[0] else \&quot;inactive\&quot;&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:paused&quot;, &quot;trigger&quot;: true}]}]</string>
+              <string>[{&quot;name&quot;: &quot;probe_safety_lockout&quot;, &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;ch[0]['T'] == 0 or ch[0]['T'] != param(3014) or ch[1]&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;tooltable:current_tool&quot;, &quot;trigger&quot;: true}, {&quot;url&quot;: &quot;status:paused&quot;, &quot;trigger&quot;: true}, {&quot;url&quot;: &quot;status:task_mode&quot;, &quot;trigger&quot;: true}]}, {&quot;name&quot;: &quot;resume_program&quot;, &quot;property&quot;: &quot;Text&quot;, &quot;expression&quot;: &quot;'RESUME FEED' if ch[0] else 'CYCLE START'&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:paused&quot;, &quot;trigger&quot;: true}]}, {&quot;name&quot;: &quot;resume_program_style&quot;, &quot;property&quot;: &quot;Style Class&quot;, &quot;expression&quot;: &quot;\&quot;active\&quot; if ch[0] else \&quot;inactive\&quot;&quot;, &quot;channels&quot;: [{&quot;url&quot;: &quot;status:paused&quot;, &quot;trigger&quot;: true}]}]</string>
              </property>
              <property name="actionName" stdset="0">
               <string>program.run</string>
@@ -22764,6 +22764,7 @@ font: 11pt Probe Basic Bebas Mono;
    <class>Qt3D0</class>
    <extends>QWidget</extends>
    <header>qtpyvcp.widgets.display_widgets.designer_plugins</header>
+   <container>1</container>
   </customwidget>
   <customwidget>
    <class>NotificationWidget</class>
@@ -23887,12 +23888,12 @@ font: 11pt Probe Basic Bebas Mono;
   </property>
  </designerdata>
  <buttongroups>
-  <buttongroup name="gcodemdibtnGroup"/>
-  <buttongroup name="spindlerpmsourcebtnGroup"/>
   <buttongroup name="feedtypebtnGroup"/>
-  <buttongroup name="sidebartabGroup"/>
-  <buttongroup name="lathecontrolpointbtngroup"/>
   <buttongroup name="btngrpMdi"/>
+  <buttongroup name="gcodemdibtnGroup"/>
+  <buttongroup name="sidebartabGroup"/>
   <buttongroup name="rpmcontrolbtnGroup"/>
+  <buttongroup name="lathecontrolpointbtngroup"/>
+  <buttongroup name="spindlerpmsourcebtnGroup"/>
  </buttongroups>
 </ui>
