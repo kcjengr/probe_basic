@@ -671,7 +671,10 @@ class ProbeBasicLathe(VCPMainWindow):
             raise RuntimeError("QApplication instance is required for stylesheet application")
 
         with open(stylesheet_path, 'r', encoding='utf-8') as style_file:
-            app.setStyleSheet(style_file.read())
+            stylesheet = style_file.read()
+        # Setting it styles every widget again, also when nothing changed.
+        if app.styleSheet() != stylesheet:
+            app.setStyleSheet(stylesheet)
 
     def _on_tab_changed_refresh_views(self, index):
         if hasattr(self, "tabWidget") and self.tabWidget.widget(index) is getattr(self, "main_tab", None):
@@ -684,8 +687,8 @@ class ProbeBasicLathe(VCPMainWindow):
         return self.tabWidget.currentWidget() is self.main_tab
 
     def _current_program_file(self):
-        fname = str(self._status_plugin.file)
-        return fname if fname else None
+        # No program is loaded until the status plugin has seen one.
+        return self._status_plugin.file.value or None
 
     def _program_file_signature(self, fname):
         if not fname:

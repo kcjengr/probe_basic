@@ -367,7 +367,10 @@ class ProbeBasic(VCPMainWindow):
             return
         try:
             with open(stylesheet_path, 'r', encoding='utf-8') as style_file:
-                app.setStyleSheet(style_file.read())
+                stylesheet = style_file.read()
+            # Setting it styles every widget again, also when nothing changed.
+            if app.styleSheet() != stylesheet:
+                app.setStyleSheet(stylesheet)
         except Exception:
             LOG.exception("Failed to load theme stylesheet: %s", stylesheet_path)
 
