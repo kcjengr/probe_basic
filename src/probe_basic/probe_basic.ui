@@ -27805,7 +27805,7 @@ border-radius: 1px;
                   <string>02.0f</string>
                  </property>
                  <property name="pinType" stdset="0">
-                  <string>u32</string>
+                  <string>uint</string>
                  </property>
                 </widget>
                </item>
@@ -27879,7 +27879,7 @@ border-radius: 1px;
                   <string>02.0f</string>
                  </property>
                  <property name="pinType" stdset="0">
-                  <string>u32</string>
+                  <string>uint</string>
                  </property>
                 </widget>
                </item>
@@ -27953,7 +27953,7 @@ border-radius: 1px;
                   <string>02.0f</string>
                  </property>
                  <property name="pinType" stdset="0">
-                  <string>u32</string>
+                  <string>uint</string>
                  </property>
                 </widget>
                </item>
@@ -28585,7 +28585,7 @@ QPushButton:checked {
               <bool>true</bool>
              </property>
              <property name="rules" stdset="0">
-              <string>[{&quot;channels&quot;: [{&quot;url&quot;: &quot;status:gcodes?text&quot;, &quot;trigger&quot;: true}], &quot;property&quot;: &quot;Checked&quot;, &quot;expression&quot;: &quot;'G43' in ch[0]&quot;, &quot;name&quot;: &quot;G43&quot;}, {&quot;channels&quot;: [{&quot;url&quot;: &quot;status:tool_in_spindle&quot;, &quot;trigger&quot;: false}, {&quot;url&quot;: &quot;status:interp_state&quot;, &quot;trigger&quot;: true}, {&quot;url&quot;: &quot;status:homed&quot;, &quot;trigger&quot;: true}], &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;ch[0] != 0&quot;, &quot;name&quot;: &quot;disable if no tool loaded&quot;}]</string>
+              <string>[{&quot;channels&quot;: [{&quot;url&quot;: &quot;status:gcodes?text&quot;, &quot;trigger&quot;: true}], &quot;property&quot;: &quot;Checked&quot;, &quot;expression&quot;: &quot;'G43' in ch[0]&quot;, &quot;name&quot;: &quot;G43&quot;}, {&quot;channels&quot;: [{&quot;url&quot;: &quot;status:tool_in_spindle&quot;, &quot;trigger&quot;: true}, {&quot;url&quot;: &quot;status:interp_state&quot;, &quot;trigger&quot;: true}, {&quot;url&quot;: &quot;status:homed&quot;, &quot;trigger&quot;: true}], &quot;property&quot;: &quot;Enable&quot;, &quot;expression&quot;: &quot;ch[0] != 0&quot;, &quot;name&quot;: &quot;disable if no tool loaded&quot;}]</string>
              </property>
              <property name="MDICommand" stdset="0">
               <string>G43</string>
@@ -30428,7 +30428,7 @@ border-radius: 1px;
                   <string>.0f</string>
                  </property>
                  <property name="pinType" stdset="0">
-                  <string>float</string>
+                  <string>real</string>
                  </property>
                  <property name="pinBaseName" stdset="0">
                   <string>spindle-encoder-rpm</string>
@@ -30883,6 +30883,7 @@ font: 11pt Probe Basic Bebas Mono;
    <class>Qt3D0</class>
    <extends>QWidget</extends>
    <header>qtpyvcp.widgets.display_widgets.designer_plugins</header>
+   <container>1</container>
   </customwidget>
   <customwidget>
    <class>NotificationWidget</class>
@@ -32293,18 +32294,18 @@ font: 11pt Probe Basic Bebas Mono;
   </property>
  </designerdata>
  <buttongroups>
-  <buttongroup name="btngrpMdi"/>
+  <buttongroup name="xycalbtnGroup"/>
   <buttongroup name="settertabGroup"/>
   <buttongroup name="sidebartabGroup"/>
-  <buttongroup name="probetabGroup"/>
-  <buttongroup name="probepagewcsbtnGroup"/>
-  <buttongroup name="spindlerpmsourcebtnGroup"/>
-  <buttongroup name="tooloffsetdirbtnGroup"/>
-  <buttongroup name="gcodemdibtnGroup"/>
-  <buttongroup name="customwcsbtnGroup"/>
-  <buttongroup name="proberoutinebtnGroup"/>
-  <buttongroup name="mainorthoperspbtnGroup"/>
   <buttongroup name="probehelpGroup"/>
-  <buttongroup name="xycalbtnGroup"/>
+  <buttongroup name="btngrpMdi"/>
+  <buttongroup name="mainorthoperspbtnGroup"/>
+  <buttongroup name="spindlerpmsourcebtnGroup"/>
+  <buttongroup name="probetabGroup"/>
+  <buttongroup name="customwcsbtnGroup"/>
+  <buttongroup name="gcodemdibtnGroup"/>
+  <buttongroup name="proberoutinebtnGroup"/>
+  <buttongroup name="probepagewcsbtnGroup"/>
+  <buttongroup name="tooloffsetdirbtnGroup"/>
  </buttongroups>
 </ui>
