@@ -6,43 +6,43 @@ os.environ.setdefault('QT_API', 'pyside6')
 # white triangle error indicator when those backends are unavailable.
 os.environ.setdefault('QSG_RHI_BACKEND', 'opengl')
 
-try:
-    # Try to get version from package metadata (for installed packages)
+def _get_version():
+    """Return the version number shown in the About window.
+
+    Run from a git checkout, the number comes from git: the one stored when the
+    checkout was installed does not change when it is updated. An installed
+    package has no checkout around it and uses the number of the package.
+    """
+    import re
+    import subprocess
     from importlib.metadata import version, PackageNotFoundError
-    try:
-        __version__ = version("probe-basic")
-        # If version is placeholder (editable install), use git version
-        if __version__ in ("0.0", "0.0.0"):
-            raise PackageNotFoundError
-    except PackageNotFoundError:
-        # Fall back to dunamai for development installations
+
+    checkout = os.path.realpath(__file__)
+    for _ in range(3):
+        checkout = os.path.dirname(checkout)
+
+    if os.path.exists(os.path.join(checkout, '.git')):
         try:
-            from dunamai import Version
-            from pathlib import Path
-            # Use this module's directory for git lookup
-            module_dir = Path(__file__).parent.parent.parent
-            # Use same pattern as poetry-dynamic-versioning in pyproject.toml
-            git_version = Version.from_git(path=module_dir, pattern=r"^v?(?P<base>\d+\.\d+\.\d+)")
-            # Format to match poetry-dynamic-versioning: base+distance.gcommit
-            if git_version.distance > 0:
-                __version__ = f"{git_version.base}+{git_version.distance}.g{git_version.commit}"
-            else:
-                __version__ = git_version.base
-        except Exception:
-            __version__ = "0.0.0+unknown"
-except ImportError:
-    # Python < 3.8 fallback
+            described = subprocess.run(
+                ['git', 'describe', '--tags', '--long',
+                 '--match', 'v[0-9]*', '--match', '[0-9]*'],
+                cwd=checkout, capture_output=True, text=True, timeout=5, check=True).stdout
+        except (OSError, subprocess.SubprocessError):
+            return "0.0.0+unknown"
+        # release tag, changes since then, commit: v1.0.4-19-g4d5b6ebc
+        parts = re.match(r'v?(\d+\.\d+\.\d+)\S*?-(\d+)-g(\w+)$', described.strip())
+        if parts is None:
+            return "0.0.0+unknown"
+        base, distance, commit = parts.groups()
+        return base if distance == '0' else f"{base}+{distance}.g{commit}"
+
     try:
-        from dunamai import Version
-        from pathlib import Path
-        module_dir = Path(__file__).parent.parent.parent
-        git_version = Version.from_git(path=module_dir, pattern=r"^v?(?P<base>\d+\.\d+\.\d+)")
-        if git_version.distance > 0:
-            __version__ = f"{git_version.base}+{git_version.distance}.g{git_version.commit}"
-        else:
-            __version__ = git_version.base
-    except Exception:
-        __version__ = "0.0.0+unknown"
+        return version("probe-basic")
+    except PackageNotFoundError:
+        return "0.0.0+unknown"
+
+
+__version__ = _get_version()
 
 import qtpyvcp
 
