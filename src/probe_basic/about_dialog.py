@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+import linuxcnc
 from PySide6 import QtWidgets
 
 try:
@@ -54,6 +55,7 @@ class AboutDialog(QtWidgets.QDialog):
             f"<html><head/><body><p align=\"center\">"
             f"<span style=\" font-weight:600;\">ProbeBasic</span><br/>"
             f"Version: {__version__}<br/>"
+            f"LinuxCNC version: {linuxcnc.version}<br/>"
             f"https://kcjengr.github.io/probe_basic/"
             f"</p></body></html>"
         )
