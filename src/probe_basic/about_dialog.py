@@ -17,7 +17,7 @@ try:
             from dunamai import Version
             from pathlib import Path
             module_dir = Path(__file__).parent.parent.parent
-            git_version = Version.from_git(path=module_dir, pattern=r"^(?P<base>\d+\.\d+\.\d+)")
+            git_version = Version.from_git(path=module_dir, pattern=r"^v?(?P<base>\d+\.\d+\.\d+)")
             if git_version.distance > 0:
                 __version__ = f"{git_version.base}+{git_version.distance}.g{git_version.commit}"
             else:
@@ -30,7 +30,7 @@ except ImportError:
         from dunamai import Version
         from pathlib import Path
         module_dir = Path(__file__).parent.parent.parent
-        git_version = Version.from_git(path=module_dir, pattern=r"^(?P<base>\d+\.\d+\.\d+)")
+        git_version = Version.from_git(path=module_dir, pattern=r"^v?(?P<base>\d+\.\d+\.\d+)")
         if git_version.distance > 0:
             __version__ = f"{git_version.base}+{git_version.distance}.g{git_version.commit}"
         else:
