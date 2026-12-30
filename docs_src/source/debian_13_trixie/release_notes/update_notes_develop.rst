@@ -274,6 +274,7 @@ The program on the main screen is drawn by a new backplot. It uses Qt Quick 3D i
 - The machine box shows machine positions and the program box shows its size.
 - **Show Work Origins** in the VIEW menu marks each work offset the program uses with its name.
 - **Show G53 Moves** in the VIEW menu, turned off, hides the rapids to and from machine positions (G53, G28, G30). **Show Rapids**, turned off, hides all rapids. Both are on again after a restart.
+- **Antialiasing** in the VIEW menu sets how smooth the lines and edges are: Off, 2x, 4x or 8x. **Contact Shading** darkens the places where the tool, spindle and machine model parts meet. It is off at first, shows mostly on machines with a 3D model, and can double the time to draw a picture. Both settings are kept after a restart.
 - A linear axis on the table does not move the drawn path or the machine model.
 
 VTK is not needed any more. ``sudo apt autoremove`` removes it.
