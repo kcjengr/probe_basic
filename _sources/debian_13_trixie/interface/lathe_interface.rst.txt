@@ -39,6 +39,8 @@ Tool Table
 .. image:: ../../images/lathe/05_Tool_Table.png
    :align: center
 
+:doc:`tool_orientations_lathe` shows every orientation (Q) with its front and back angles.
+
 Probing
 -------
 .. image:: ../../images/lathe/06_Probing.png
