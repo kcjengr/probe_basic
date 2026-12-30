@@ -367,6 +367,14 @@ net tool-number    iocontrol.0.tool-prep-number  =&gt;  qtpyvcp_manualtoolchange
 </section>
 <section id="what-is-new">
 <h3>What Is New<a class="headerlink" href="#what-is-new" title="Link to this heading"></a></h3>
+<section id="linuxcnc-2-9-and-2-10">
+<h4>LinuxCNC 2.9 and 2.10<a class="headerlink" href="#linuxcnc-2-9-and-2-10" title="Link to this heading"></a></h4>
+<p>The same Probe Basic package runs on LinuxCNC 2.9 and on the 2.10 pre-release, so LinuxCNC can be changed in either direction without changing Probe Basic. Your own configuration can need these changes before it starts on 2.10:</p>
+<ul class="simple">
+<li><p>Delete the line <code class="docutils literal notranslate"><span class="pre">REMAP=M26</span> <span class="pre">modalgroup=6</span> <span class="pre">ngc=m26</span></code> from the INI if it is there. LinuxCNC 2.10 builds newer than 2.10.0-pre2 have an M26 of their own and do not start when an INI remaps it. The <code class="docutils literal notranslate"><span class="pre">m26.ngc</span></code> that comes with Probe Basic is empty, so the line can be deleted on 2.9 too. If you have put code of your own in it, remap that code to a different M number.</p></li>
+<li><p>Carousel HAL files copied from an earlier <code class="docutils literal notranslate"><span class="pre">atc_sim</span></code> load number converters that 2.10 has renamed: <code class="docutils literal notranslate"><span class="pre">conv_float_s32</span></code> is now <code class="docutils literal notranslate"><span class="pre">conv_real_sint</span></code>, <code class="docutils literal notranslate"><span class="pre">conv_float_u32</span></code> is <code class="docutils literal notranslate"><span class="pre">conv_real_uint</span></code> and <code class="docutils literal notranslate"><span class="pre">conv_s32_float</span></code> is <code class="docutils literal notranslate"><span class="pre">conv_sint_real</span></code>. The present <code class="docutils literal notranslate"><span class="pre">atc_sim</span></code> loads them through <code class="docutils literal notranslate"><span class="pre">hal_converters.tcl</span></code>, which works on both versions.</p></li>
+</ul>
+</section>
 <section id="new-backplot">
 <h4>New backplot<a class="headerlink" href="#new-backplot" title="Link to this heading"></a></h4>
 <p>The program on the main screen is drawn by a new backplot. It uses Qt Quick 3D in place of VTK.</p>
@@ -458,6 +466,7 @@ net tool-number    iocontrol.0.tool-prep-number  =&gt;  qtpyvcp_manualtoolchange
 <section id="other-changes">
 <h4>Other changes<a class="headerlink" href="#other-changes" title="Link to this heading"></a></h4>
 <ul class="simple">
+<li><p>Probe Basic starts faster, the lathe most of all.</p></li>
 <li><p>The probe lockout follows <strong>Probe Tool #</strong> on the PROBING tab, where it was tied to T99. While that tool is in the spindle, CYCLE START is off, and on the mill FWD and REV too. With 0 entered there is no lockout. A move held with the probe in the spindle can be resumed.</p></li>
 <li><p>CYCLE START in MDI mode no longer switches off the feed hold input (<code class="docutils literal notranslate"><span class="pre">motion.feed-hold</span></code>). With a program loaded, the first press starts the program.</p></li>
 <li><p>A probe calibration that is refused keeps the offset already saved.</p></li>
@@ -469,6 +478,7 @@ net tool-number    iocontrol.0.tool-prep-number  =&gt;  qtpyvcp_manualtoolchange
 <li><p>The lathe samples have more tools in their tool tables, and the metric lathe sample uses round metric values.</p></li>
 <li><p>The release notes link on the STATUS tab works again.</p></li>
 <li><p>The plot shows the tool again, on mill and lathe.</p></li>
+<li><p>Lathe inserts, drills and taps are drawn correctly in every tool orientation. The orientations are shown in <a class="reference internal" href="../interface/tool_orientations_lathe.html"><span class="doc">Lathe Tool Orientations</span></a>.</p></li>
 <li><p>A program saved again by a CAM program or an editor is read again by the plot and the editor, every time.</p></li>
 <li><p>The E-stop button stays on E-stop while a physical E-stop is still pressed.</p></li>
 <li><p>The toolpath turns back when the rotation of a work offset is set back to 0.</p></li>
