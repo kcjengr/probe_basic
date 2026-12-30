@@ -284,4 +284,5 @@ Related Documentation
 - **machine_config.rst**: MASTER_TOOL_OFFSET_MODE setting details
 - **update_notes.rst**: Master Tool Promotion feature documentation
 - **lathe_interface.rst**: Overview of lathe interface tabs and layout
+- :doc:`tool_orientations_lathe`: Every tool orientation, with its front and back angles
 - **probe_basic_parameters.rst**: Parameter reference for touch-off values
