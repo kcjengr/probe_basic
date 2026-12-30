@@ -257,6 +257,14 @@ Step 8: Lathe tool call and probing routines
 What Is New
 ~~~~~~~~~~~
 
+LinuxCNC 2.9 and 2.10
+^^^^^^^^^^^^^^^^^^^^^
+
+The same Probe Basic package runs on LinuxCNC 2.9 and on the 2.10 pre-release, so LinuxCNC can be changed in either direction without changing Probe Basic. Your own configuration can need these changes before it starts on 2.10:
+
+- Delete the line ``REMAP=M26 modalgroup=6 ngc=m26`` from the INI if it is there. LinuxCNC 2.10 builds newer than 2.10.0-pre2 have an M26 of their own and do not start when an INI remaps it. The ``m26.ngc`` that comes with Probe Basic is empty, so the line can be deleted on 2.9 too. If you have put code of your own in it, remap that code to a different M number.
+- Carousel HAL files copied from an earlier ``atc_sim`` load number converters that 2.10 has renamed: ``conv_float_s32`` is now ``conv_real_sint``, ``conv_float_u32`` is ``conv_real_uint`` and ``conv_s32_float`` is ``conv_sint_real``. The present ``atc_sim`` loads them through ``hal_converters.tcl``, which works on both versions.
+
 New backplot
 ^^^^^^^^^^^^
 
@@ -370,6 +378,7 @@ Each sample has its metric version in a folder beside it: ``probe_basic_mm``, ``
 Other changes
 ^^^^^^^^^^^^^
 
+- Probe Basic starts faster, the lathe most of all.
 - The probe lockout follows **Probe Tool #** on the PROBING tab, where it was tied to T99. While that tool is in the spindle, CYCLE START is off, and on the mill FWD and REV too. With 0 entered there is no lockout. A move held with the probe in the spindle can be resumed.
 - CYCLE START in MDI mode no longer switches off the feed hold input (``motion.feed-hold``). With a program loaded, the first press starts the program.
 - A probe calibration that is refused keeps the offset already saved.
@@ -381,6 +390,7 @@ Other changes
 - The lathe samples have more tools in their tool tables, and the metric lathe sample uses round metric values.
 - The release notes link on the STATUS tab works again.
 - The plot shows the tool again, on mill and lathe.
+- Lathe inserts, drills and taps are drawn correctly in every tool orientation. The orientations are shown in :doc:`/debian_13_trixie/interface/tool_orientations_lathe`.
 - A program saved again by a CAM program or an editor is read again by the plot and the editor, every time.
 - The E-stop button stays on E-stop while a physical E-stop is still pressed.
 - The toolpath turns back when the rotation of a work offset is set back to 0.
