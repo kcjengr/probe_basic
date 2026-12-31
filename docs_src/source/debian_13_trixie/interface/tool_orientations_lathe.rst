@@ -7,7 +7,7 @@ The orientation (**Q - ORIENTATION** on the **TOOL TABLE** tab) says where the t
 .. raw:: html
    :file: tool_orientations_lathe/overview.html
 
-In these pictures, up is X+, away from the centerline, and right is Z+, away from the chuck. The picture on the **TOOL TABLE** tab and the figure in the `LinuxCNC lathe manual <https://linuxcnc.org/docs/stable/html/lathe/lathe-user.html#sec:lathe-tool-orientation>`_ have X+ pointing down, so they are upside down to these. The numbers are the same.
+In these pictures, down is X+, away from the centerline, and right is Z+, away from the chuck. The picture on the **TOOL TABLE** tab and the figure in the `LinuxCNC lathe manual <https://linuxcnc.org/docs/stable/html/lathe/lathe-user.html#sec:lathe-tool-orientation>`_ are drawn the same way up. On a lathe set up for a back tool post (``BACK_TOOL_LATHE = 1``), the backplot has X+ pointing up instead, so it is upside down to these pictures. The orientations and angles are the same.
 
 .. note::
 
@@ -17,7 +17,7 @@ In these pictures, up is X+, away from the centerline, and right is Z+, away fro
 Front and Back Angle
 --------------------
 
-**I - FRONT ANGLE** and **J - BACK ANGLE** are the directions of the two edges that meet at the tip. Both are measured from Z+, turning toward X+. Outside tools come out below 180°, inside tools above 180°.
+**I - FRONT ANGLE** and **J - BACK ANGLE** are the directions of the two edges that meet at the tip. Both are measured clockwise from Z+. Outside tools come out below 180°, inside tools above 180°.
 
 .. raw:: html
    :file: tool_orientations_lathe/angles.html
@@ -42,7 +42,7 @@ The same goes for a straight threading insert. With Q2 the control point is at t
 Q1: Outside, Feeding Away From the Chuck
 ----------------------------------------
 
-The tool sits up and to the left of the control point. Used for left-hand turning holders, and for turning up to a shoulder that faces the chuck.
+The tool sits down and to the left of the control point. Used for left-hand turning holders, and for turning up to a shoulder that faces the chuck.
 
 .. raw:: html
    :file: tool_orientations_lathe/q1.html
@@ -53,7 +53,7 @@ The tool sits up and to the left of the control point. Used for left-hand turnin
 Q2: Outside, Feeding Toward the Chuck
 -------------------------------------
 
-The tool sits up and to the right of the control point. Used for right-hand turning and facing holders, the everyday outside tool.
+The tool sits down and to the right of the control point. Used for right-hand turning and facing holders, the everyday outside tool.
 
 .. raw:: html
    :file: tool_orientations_lathe/q2.html
@@ -64,7 +64,7 @@ The tool sits up and to the right of the control point. Used for right-hand turn
 Q3: Inside, Feeding Toward the Chuck
 ------------------------------------
 
-The tool sits down and to the right of the control point. Used for right-hand boring bars, the everyday inside tool.
+The tool sits up and to the right of the control point. Used for right-hand boring bars, the everyday inside tool.
 
 .. raw:: html
    :file: tool_orientations_lathe/q3.html
@@ -75,7 +75,7 @@ The tool sits down and to the right of the control point. Used for right-hand bo
 Q4: Inside, Feeding Away From the Chuck
 ---------------------------------------
 
-The tool sits down and to the left of the control point. Used for left-hand boring bars, and for back boring behind a shoulder.
+The tool sits up and to the left of the control point. Used for left-hand boring bars, and for back boring behind a shoulder.
 
 .. raw:: html
    :file: tool_orientations_lathe/q4.html
@@ -97,7 +97,7 @@ The tool sits to the left, centered on the control point. Used for work on a fac
 Q6: Outside, Pointing at the Centerline
 ---------------------------------------
 
-The tool sits straight up, centered on the control point. Used for neutral outside tools, such as a V insert for profiling, and for a grooving tool set from its middle.
+The tool sits straight down, centered on the control point. Used for neutral outside tools, such as a V insert for profiling, and for a grooving tool set from its middle.
 
 .. raw:: html
    :file: tool_orientations_lathe/q6.html
@@ -119,7 +119,7 @@ The tool sits to the right, centered on the control point. Used for face groovin
 Q8: Inside, Pointing Away From the Centerline
 ---------------------------------------------
 
-The tool sits straight down, centered on the control point. Used for neutral inside tools, and for an inside grooving tool set from its middle.
+The tool sits straight up, centered on the control point. Used for neutral inside tools, and for an inside grooving tool set from its middle.
 
 .. raw:: html
    :file: tool_orientations_lathe/q8.html
